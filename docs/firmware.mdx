@@ -1,0 +1,53 @@
+---
+title: Firmware
+description: The JellyRover V1 ESP32 sketch, with the phone joystick page built in, and the settings to fill in during the build.
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import firmware from '!!raw-loader!@site/firmware/v1/JellyRover/JellyRover.ino';
+
+export const Download = () => (
+  <a className="button button--primary" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(firmware)} download="JellyRover.ino">
+    Download JellyRover.ino
+  </a>
+);
+
+# Firmware
+
+This is one Arduino sketch with the phone page built in, so there's no separate app to install. It runs the Wi-Fi network, the joystick page, the four motors, the encoders and speed control, the battery monitor and all the software safety rules. At the top are the settings you fill in during stages 5, 7 and 9.
+
+<Download />
+
+The source lives in the repo at `firmware/v1/JellyRover/JellyRover.ino`. This page always shows that exact file.
+
+## What it does
+
+- Wi-Fi network **JellyRover**, page at `192.168.4.1`
+- Joystick, speed slider, ARM and STOP, battery, wheel RPM
+- Skid-steer mixing with smooth acceleration
+- Per-wheel speed control from the encoders (stage 9)
+- Serial bench commands for testing one wheel at a time
+
+## Software safety rules
+
+- Disarmed at power-on. Nothing moves until you tap ARM.
+- Stops if no command arrives for 300 ms
+- Disarms if the phone disconnects or the page is hidden
+- Disarms below 15.0 V (held for 2 s) and refuses to re-arm
+- The LED blinks slowly when disarmed, stays solid when armed, and blinks fast when the battery is low
+
+## Settings you fill in
+
+| Setting | Stage | What to put |
+|---|---|---|
+| `COUNTS_PER_WHEEL_REV` | [5](./stages/05-motor-check.mdx), [7](./stages/07-electronics.mdx) | Encoder counts for one wheel turn, measured. Expect about 2464. |
+| `invertMotor`, `invertEncoder` | [7](./stages/07-electronics.mdx) | Flip per wheel until every wheel goes forward and counts up. |
+| `BATT_CAL` | [7](./stages/07-electronics.mdx) | Multimeter reading ÷ the `b` reading. |
+| `MAX_WHEEL_RPM`, `USE_PID`, `KP`, `KI` | [9](./stages/09-speed-control.mdx) | Measured max RPM (about 85), then tune. |
+| `AP_PASS` | any time | Your own Wi-Fi password, at least 8 characters. |
+
+## The code
+
+<CodeBlock language="cpp" title="firmware/v1/JellyRover/JellyRover.ino" showLineNumbers>
+  {firmware}
+</CodeBlock>

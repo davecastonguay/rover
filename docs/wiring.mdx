@@ -1,0 +1,42 @@
+---
+title: Wiring
+description: The power and control wiring for JellyRover V1, every connection with a tick box, and the box layout.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import WiringTable from '@site/src/components/WiringTable';
+import {powerWiring} from './_drawings/v1';
+import {VERSION} from './_data/version';
+import {wiring} from './_data/wiring';
+
+# Wiring
+
+Thick lines carry motor power. Dashed lines are low-voltage control. The fuse, master switch and e-stop work without the ESP32.
+
+<Drawing svg={powerWiring} minWidth={640} />
+
+## Every connection
+
+Work down this table in [stage 4](./stages/04-power-safety.mdx) (power and safety) and [stage 7](./stages/07-electronics.mdx) (electronics), and tick each wire as you connect it. **SW+**, **MOT+** and **GND** are three 5-way WAGO lever connectors inside the box. Label both ends of every wire with tape.
+
+<WiringTable version={VERSION} rows={wiring} />
+
+The MDD10A terminal names in the table (VB+, VB−, M1A, M1B, PWM1, DIR1, GND) follow Cytron's labels. If your board prints them differently, match them by position on the silkscreen and check with the multimeter.
+
+## Inside the box: layout
+
+- Screw a 6 mm plywood tray (about 230 × 160 mm) to the bottom of the box, and mount everything on the tray. You can then lift the whole tray out to work on it.
+- **Left half:** both MDD10A boards (84.5 × 62 mm each), one behind the other, on M3 nylon standoffs, power terminals facing the WAGO buses.
+- **Right half:** the ESP32 on its screw-terminal breakout board, the perfboard next to it, and the two bucks on standoffs.
+- **Rear wall:** the relay socket and the three WAGO buses. PG9 gland for battery power, PG7 for the e-stop cable.
+- **Side walls:** two PG7 glands each (12.5 mm holes, 30 mm above the bottom), one per motor cable, nearest its motor.
+- Leave a drip loop under each gland, with the cable dipping below the hole before it rises, so water drips off instead of running in.
+- Keep the ESP32's USB port reachable for flashing, near the lid.
+
+## Wire gauges, fusing and connectors
+
+- 14 AWG from the battery to the fuse, switch, relay and driver inputs. 18 AWG to the motors and bucks. 22 AWG for signals.
+- Main fuse 10 A. The four JGB37-3530 motors draw under 2 A together when driving and about 5 A if all four stall at once. Use a 2 A fuse on the buck feed.
+- Crimp ferrules on every stranded wire that goes into a screw terminal. Solder and heat-shrink every wire you extend.
+- XT60 at the battery adapter: female (the shrouded side) on the adapter side, because that side is live.
+- Zip-tie cables to the extrusion every 10–15 cm, with a little slack at each motor.

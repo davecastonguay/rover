@@ -1,0 +1,4 @@
+# Journal authors. Add one entry per builder, then use the key in a post's `authors:` list.
+dave:
+  name: Dave
+  title: Dad, chief wirer

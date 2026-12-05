@@ -1,0 +1,28 @@
+---
+title: "Stage 4 · Power and safety"
+sidebar_label: "4 · Power and safety"
+---
+
+import StageDone from '@site/src/components/StageDone';
+import {VERSION} from '../_data/version';
+
+# Stage 4 · Power and safety
+
+<div className="jr-meta">One weekend day · the most careful stage · wiring P1–P13, C1–C4 · no ESP32 or motors connected yet</div>
+
+1. Cut the plywood tray for inside the box (about 230 × 160 mm). Mount both MDD10As on the tray with M3 nylon standoffs, then the two bucks, the relay socket and the three WAGO buses (SW+, MOT+, GND), using the layout under [Inside the box](../wiring.mdx#inside-the-box-layout).
+2. Wire P1–P12 from the [wiring table](../wiring.mdx). Crimp a ferrule on every end that goes into a screw terminal. Leave the motors disconnected.
+3. Wire the e-stop: C1–C4. Fit the diode the right way round: the stripe goes to pin 86.
+4. **Before any battery:** with the multimeter on continuity, check there's no short between SW+ and GND, or between MOT+ and GND.
+5. Master switch off, fuse out. Insert the battery. Put in the fuse. Switch on.
+6. Adjust the bucks with the multimeter: turn the brass screw on the 12 V buck until it reads 12.0 V, and on the 5 V buck until it reads 5.1 V. Do this before anything is connected to their outputs.
+7. Check the relay clicks on when the e-stop is up, and MOT+ reads battery voltage (18–20 V). Slap the e-stop. The relay clicks off and MOT+ drops to 0 V. Twist to release and it clicks back on.
+8. Switch the master off: everything reads 0 V.
+
+:::danger Safety
+
+Remove the battery whenever you change wiring. A DeWalt pack can deliver well over 50 A into a short, which melts wire instantly, and that's why the fuse is right at the adapter.
+
+:::
+
+<StageDone version={VERSION} stage={4}>the master switch kills everything, the e-stop kills MOT+, and the bucks read 12.0 V and 5.1 V.</StageDone>

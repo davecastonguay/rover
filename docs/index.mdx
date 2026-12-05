@@ -1,0 +1,57 @@
+---
+title: The rover
+sidebar_label: Overview
+slug: /
+description: What JellyRover V1 is, its key numbers, and the design decisions behind it.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import {topView} from './_drawings/v1';
+
+# JellyRover V1 build book
+
+Everything to build JellyRover V1 from scratch: what to buy, every cut and hole with its measurement, every wire, the complete firmware, and the order to do it in. Follow the stages from top to bottom and test at each checkpoint.
+
+<div className="jr-facts">
+  <div><b>~$600</b><span>estimated parts, CAD before tax</span></div>
+  <div><b>~1.8 km/h</b><span>top speed, built for torque</span></div>
+  <div><b>~6 kg</b><span>target weight, plus ~3 kg cargo</span></div>
+  <div><b>11 stages</b><span>0–7 before Christmas, 8–10 together</span></div>
+</div>
+
+## What you're building
+
+It's a 500 × 400 mm rectangle of 2020 aluminum extrusion with four cross members. Two posts on each side carry a removable cargo deck 140 mm above the frame. A motor hangs under each corner of the side rails, with its wheel just outside the frame. The electronics live in one sealed box in the middle. The battery clicks in at the back, and the red e-stop sits on the back of the cargo deck where you can slap it.
+
+<Drawing
+  svg={topView}
+  caption="Top view, millimetres, front at the top. Grey is extrusion, tan is the 6 mm lower deck, dark squares are the 140 mm posts, dashed blue shows the motors hanging under the rails, and the long dashed outline is the cargo deck above. Circles in the deck are the motor-cable holes."
+/>
+
+## Key numbers, and why each choice was made
+
+| Choice | Why |
+|---|---|
+| **Motors: JGB37-3530, 24 V, 107 RPM** | Rated 3.5 kg·cm, stall 12 kg·cm. On the DeWalt's 18–20 V they turn about 85 RPM free and about 72 RPM under load. |
+| **Speed: about 1.8 km/h** | 72 RPM on a 130 mm wheel. Slow, but it pushes with about 2.2 kg of force from four wheels. A 6 kg rover needs roughly 1.5–2.5 kg to turn in place on grass. |
+| **24 V motors on a 20 V battery** | A 12 V motor would be overdriven and overheat. The 24 V version simply runs a little slower and cooler. |
+| **Weight: keep it near 6 kg** | Lighter means longer battery runs and less load on the motor shafts. The plywood decks, instead of aluminum plate, keep weight down. |
+| **Ground clearance: about 50 mm** | The axle is 65 mm up and the gearbox hangs below it. 150 mm wheels are a later upgrade. |
+| **Load on the motor shafts** | Each wheel sits directly on its motor's 6 mm shaft. That's fine for the rover plus about 3 kg of cargo if the coupler sits tight to the bracket. For 5 kg and rough ground, add the V1.5 bearing upgrade. |
+| **E-stop switches a relay** | The button breaks the coil of a 40 A relay, which carries the motor power. It works even if the ESP32 crashes. |
+| **Stock motor brackets** | These replace the custom aluminum plates and save a weekend. |
+| **Wheelbase 380 mm, track ~460 mm** | A shorter wheelbase than track width makes skid turning easier. |
+| **Cross members inset 20 mm** | Every joint gets a bracket on both sides, which makes the frame stiffer. The rail ends act as bumpers. |
+
+## Assumptions
+
+- You have basic hand tools, a soldering iron and a multimeter.
+- You're in Quebec or Ontario (parts are sourced from Canadian stores and AliExpress).
+- Stages 0–7 are built before Christmas, and stages 8–10 are built together.
+
+## How to use this book
+
+1. Read [What's new in V1](./changes.md) for the final design decisions.
+2. Order everything on the [shopping list](./shopping.mdx), ticking items as you go.
+3. Work through the [build stages](./stages/00-get-ready.mdx) in order. Each one ends with a **Done when** test: tick it when it passes.
+4. Watch your [progress](./progress.mdx), and write what actually happened in the [journal](/journal).

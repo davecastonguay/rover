@@ -1,0 +1,36 @@
+---
+title: Shopping list
+description: Every part to buy for JellyRover V1, with must-have specs, where to buy and a tick box for each order.
+---
+
+import PartsList from '@site/src/components/PartsList';
+import {VERSION} from './_data/version';
+import {parts} from './_data/parts';
+
+# Shopping list
+
+Prices are approximate CAD before tax and shipping. Before you pay, check each listing against the **Must-have spec** column. Tick items as you order them; the ticks are saved in this browser and count on the [Progress](./progress.mdx) page.
+
+<PartsList version={VERSION} parts={parts} />
+
+:::warning Shipping risk
+
+Orders placed on AliExpress by 26 Nov should arrive around 9–19 Dec, which is why the motors and wheels go on in stage 6, after the frame and power system. Everything needed before then (frame hardware, power and safety parts, drivers) comes from Amazon.ca, Canadian stores or local shops. If the AliExpress motors haven't shipped by 1 Dec, buy the same JGB37-3530 24 V 107 RPM from [Abra Electronics](https://abra-electronics.com/electromechanical/motors/gear-motors/metal-gearmotors/jgb37-3530-series/) in Canada.
+
+:::
+
+## Fastener count
+
+What the hardware lines above cover:
+
+| Use | Brackets | M5 T-nuts | Screws |
+|---|--:|--:|---|
+| 8 frame joints (4 cross members × 2 ends), bracket on each side | 16 | 32 | 32 × M5 × 8 button head |
+| 4 posts to side rails, front and back of each post | 8 | 16 | 16 × M5 × 8 |
+| 2 upper bars to post tops, inside corner | 4 | 8 | 8 × M5 × 8 |
+| 4 motor brackets to rail bottoms | – | 8 | 8 × M5 × 10 + washers |
+| Lower deck to cross members | – | 8 | 8 × M5 × 16 + washers |
+| Cargo deck to upper bars | – | 4 | 4 × M5 × 16 + washers |
+| Motors into brackets | – | – | 6 × M3 × 6 per motor, usually supplied |
+| Box, adapter, switch, e-stop to plywood | – | – | ~16 × #6 × ½" pan-head wood screws |
+| **Total, plus spares** | **28 → buy 40** | **76 → buy 100** | The M5 kit plus a box of wood screws |

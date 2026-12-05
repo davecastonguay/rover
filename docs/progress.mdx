@@ -1,0 +1,17 @@
+---
+title: Build progress
+sidebar_label: Progress
+description: Stages passed, parts ordered and wires connected for this rover version.
+---
+
+import Progress from '@site/src/components/Progress';
+import {VERSION, VERSION_LABEL} from './_data/version';
+import {parts} from './_data/parts';
+import {wiring} from './_data/wiring';
+import {stages} from './_data/stages';
+
+# {VERSION_LABEL} progress
+
+Tick boxes on the [shopping list](./shopping.mdx), the [wiring table](./wiring.mdx) and the end of each build stage. They add up here.
+
+<Progress version={VERSION} parts={parts} wiring={wiring} stages={stages} />

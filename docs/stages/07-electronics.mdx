@@ -1,0 +1,22 @@
+---
+title: "Stage 7 · Electronics"
+sidebar_label: "7 · Electronics"
+---
+
+import StageDone from '@site/src/components/StageDone';
+import {VERSION} from '../_data/version';
+
+# Stage 7 · Electronics
+
+<div className="jr-meta">1–2 evenings · ESP32 on breakout, perfboard, wiring L1–L5, S1–S8, M1–M4, E1–E4</div>
+
+1. Finish the perfboard: a 3V3 rail and a GND rail. Add 8 × 10 kΩ pull-ups (each encoder signal to 3V3), 4 × 10 kΩ pull-downs (each PWM line to GND), and screw terminals for the encoder wires. Add the battery divider (P13): 100 kΩ from the SW+ wire to a node, 15 kΩ and 0.1 µF from the node to GND, and the node to GPIO32. With the battery in, the node reads about battery voltage × 0.13, for example 2.5 V at 19.5 V.
+2. Mount the ESP32 breakout and the perfboard on the tray. Wire L1–L5 (logic power), then S1–S8 (driver signals), then M1–M4 (motors), then E1–E4 (encoders), ticking each line off in the [wiring table](../wiring.mdx).
+3. Upload the firmware over USB, with the battery out.
+4. Put the rover on a box so all four wheels are off the ground. Insert the battery and switch on. The blue LED on the ESP32 blinks slowly, which means disarmed.
+5. Direction test, from the Serial Monitor: `m 0 0.3` through `m 3 0.3`. Each wheel should turn **forward** (the top of the tire moving toward the front). If one goes backward, flip its `invertMotor` in the firmware's wheel table and re-upload.
+6. Encoder test: `z`, then `m 0 0.3`, then `c`. That wheel's count should go up. If it goes down, flip its `invertEncoder`. Repeat for all four.
+7. Set `COUNTS_PER_WHEEL_REV` to the number from stage 5. Set `BATT_CAL`: type `b`, compare with the multimeter on SW+, and use meter ÷ reading. Re-upload.
+8. Close the box. Your part before Christmas is done here.
+
+<StageDone version={VERSION} stage={7}>with the wheels in the air, all four run forward on `m n 0.3`, all four counts go up, and the battery reading matches the meter within 0.2 V.</StageDone>

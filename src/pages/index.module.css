@@ -1,0 +1,10 @@
+.hero { padding: 4rem 0 3rem; background: var(--jr-paper); border-bottom: 1px solid var(--jr-line); }
+.eyebrow { font-family: var(--ifm-font-family-monospace); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--jr-muted); margin: 0 0 .5rem; }
+.title { font-size: clamp(2.6rem, 7vw, 4.2rem); font-stretch: 80%; margin: 0 0 1rem; }
+.lead { font-size: 1.15rem; color: var(--jr-muted); max-width: 62ch; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.card { display: block; background: var(--jr-paper); border: 1px solid var(--jr-line); border-radius: 6px; padding: 18px 20px; color: inherit; }
+.card:hover { border-color: var(--ifm-color-primary); text-decoration: none; color: inherit; }
+.card h3 { margin: 0 0 6px; color: var(--ifm-color-primary); }
+.card p { margin: 0; font-size: .95rem; color: var(--jr-muted); }

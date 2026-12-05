@@ -1,0 +1,28 @@
+---
+title: "Stage 5 · Motor check on the bench"
+sidebar_label: "5 · Motor check on the bench"
+---
+
+import StageDone from '@site/src/components/StageDone';
+import {VERSION} from '../_data/version';
+
+# Stage 5 · Motor check on the bench
+
+<div className="jr-meta">One evening when the motors arrive · motors still loose, not on the frame · ESP32 on USB</div>
+
+1. Upload the [firmware](../firmware.mdx) to the ESP32 from the computer. Open Serial Monitor at 115200 baud with line ending "Newline". You should see "JellyRover V1 starting".
+2. Battery out. Connect GPIO25 → MDD10A #1 PWM1, GPIO26 → DIR1, and ESP32 GND → the MDD10A's GND pin. Connect one motor's red and white wires to M1A and M1B.
+3. Connect that motor's encoder: blue to ESP32 3V3, black to GND, yellow to GPIO34, green to GPIO35, with a 10 kΩ pull-up from each signal to 3V3 (a breadboard is fine for now).
+4. Insert the battery and switch on. Type `m 0 0.3`. The motor turns slowly for 3 seconds. Try `m 0 -0.3` for the other way.
+5. Measure counts per wheel turn. Put a tape flag on the shaft. Type `z`, turn the shaft exactly 10 turns by hand, then type `c`. Divide the FL count by 10 and write it down: that's **COUNTS_PER_WHEEL_REV**. Expect about 2464 for the 107 RPM motor.
+6. Measure the current: put the multimeter (10 A range) in series with the motor's red wire. Expect about 0.1 A running free and about 1.3 A during a one-second gentle stall with your hand on the shaft.
+7. Move the motor wires and encoder to each of the other 3 motors in turn and repeat. If one is faulty, open a return now; that's why you bought a spare.
+8. Battery out. Disconnect the temporary wires.
+
+:::tip Write it in the journal
+
+Record each motor's counts per turn and current in a [journal entry](/journal). Stage 7 and stage 9 need these numbers.
+
+:::
+
+<StageDone version={VERSION} stage={5}>every motor runs both ways on command, its count goes up one way and down the other, and you've written down counts per turn and current.</StageDone>

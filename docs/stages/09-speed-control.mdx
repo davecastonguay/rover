@@ -1,0 +1,24 @@
+---
+title: "Stage 9 · Straight driving: speed control"
+sidebar_label: "9 · Straight driving: speed control"
+---
+
+import StageDone from '@site/src/components/StageDone';
+import {VERSION} from '../_data/version';
+
+# Stage 9 · Straight driving: speed control
+
+<div className="jr-meta">Together · 1–2 evenings · firmware settings</div>
+
+1. Measure the maximum wheel speed. With the wheels in the air and a full battery, type `z`, then `m 0 1.0`, then after it stops, `c`. Max RPM = count ÷ COUNTS_PER_WHEEL_REV ÷ 3 × 60. Expect about 85. Put a slightly lower round number in `MAX_WHEEL_RPM`.
+2. Set `USE_PID = true` and re-upload. The phone page now shows each wheel's RPM.
+3. Drive straight across the floor at 60%. If it still drifts, or the wheels shudder, adjust: shuddering means lower KP and KI by half; sluggish or drifting means raise KI by half. Change one at a time.
+4. Mark a 5 m line in the driveway and drive it. The rover should stay within about 20 cm of the line.
+
+:::tip Write it in the journal
+
+Record the final `MAX_WHEEL_RPM`, `KP` and `KI` in the [journal](/journal), so the next version starts from values that worked.
+
+:::
+
+<StageDone version={VERSION} stage={9}>it drives straight without steering corrections, and all four RPMs on the phone stay close to each other.</StageDone>

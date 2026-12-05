@@ -1,0 +1,41 @@
+# One tag per rover version, plus topic tags. Add new ones here before using them.
+v1:
+  permalink: /v1
+  label: V1
+  description: Entries about building JellyRover V1
+v1-5:
+  permalink: /v1-5
+  label: V1.5
+  description: Entries about JellyRover V1.5
+v2:
+  permalink: /v2
+  label: V2
+  description: Entries about JellyRover V2
+parts:
+  permalink: /parts
+  label: Parts
+  description: Ordering, deliveries and returns
+frame:
+  permalink: /frame
+  label: Frame
+  description: Cutting and assembling the frame
+electronics:
+  permalink: /electronics
+  label: Electronics
+  description: Power, wiring, ESP32 and motors
+firmware:
+  permalink: /firmware
+  label: Firmware
+  description: Code, settings and tuning
+driving:
+  permalink: /driving
+  label: Driving
+  description: Test drives and shakedowns
+lessons:
+  permalink: /lessons
+  label: Lessons
+  description: Something we'd do differently next time
+milestone:
+  permalink: /milestone
+  label: Milestone
+  description: A stage passed or a version finished

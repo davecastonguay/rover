@@ -1,0 +1,20 @@
+---
+title: "Stage 0 · Get ready"
+sidebar_label: "0 · Get ready"
+---
+
+import StageDone from '@site/src/components/StageDone';
+import {VERSION} from '../_data/version';
+
+# Stage 0 · Get ready
+
+<div className="jr-meta">One evening · computer, USB-C data cable</div>
+
+1. Install the Arduino IDE 2 from arduino.cc.
+2. File › Preferences › Additional boards manager URLs: paste `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools › Board › Boards Manager: install **esp32 by Espressif Systems**, version 3.x.
+4. Tools › Manage Libraries: install **WebSockets** by Markus Sattler and **ESP32Encoder** by Kevin Harrington.
+5. Download the [firmware](../firmware.mdx) and save it in a folder named `JellyRover`, as `JellyRover.ino`. It's also in the repo at `firmware/v1/JellyRover/`.
+6. Print the [wiring table](../wiring.mdx) and the stage checklists. Clear a bench and put out a tray for screws.
+
+<StageDone version={VERSION} stage={0}>the sketch compiles with Tools › Board set to "ESP32 Dev Module" (Sketch › Verify). You don't need the board for this.</StageDone>

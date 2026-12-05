@@ -1,0 +1,48 @@
+---
+title: Cut list and how to cut
+sidebar_label: Cut list
+description: The 12 extrusion pieces and two plywood decks for JellyRover V1, with cutting and drilling methods.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import {barCuts} from './_drawings/v1';
+
+# Cut list and how to cut
+
+You need 12 pieces of extrusion from 4 of the 1220 mm VEVOR bars, plus two plywood panels. The other 6 bars are spare for V2.
+
+| Piece | Qty | Length | Used for |
+|---|--:|--:|---|
+| `R` | 2 | 500 mm | Side rails (left and right) |
+| `X` | 4 | 360 mm | Cross members between the rails (400 − 2 × 20) |
+| `P` | 4 | 140 mm | Posts for the cargo deck |
+| `U` | 2 | 400 mm | Upper bars across the post tops |
+| `D1` | 1 | 500 × 358 mm | Lower deck, 6 mm plywood or HDPE (2 mm smaller than the 360 mm gap so it drops in) |
+| `D2` | 1 | 400 × 240 mm | Cargo deck, 6 mm plywood |
+
+<Drawing svg={barCuts} caption="How to cut the four bars, drawn to scale." />
+
+## Cutting the extrusion
+
+1. Clamp the bar to the bench or in a vise between two scraps of wood so the slots don't crush.
+2. Measure from the factory end and mark the length with a fine marker. With the combination square, carry the line around all four faces.
+3. Cut on the waste side of the line, about 1 mm long. Let the hacksaw do the work, with long, steady strokes. A drop of WD-40 or candle wax on the blade helps.
+4. File the end down to the line. Check it with the square across two faces. A square end is what makes the frame flat.
+5. Deburr the cut edges and the slot openings so T-nuts slide in. Blow or brush the chips out of the slots.
+6. Pieces that work together must match each other more than they must hit the exact number. Stand the two R rails end to end against a flat block and compare. Do the same for the four X pieces, the four P posts and the two U bars. File the long ones until each set matches within 0.5 mm.
+7. Label every piece on masking tape: R-left, R-right, X-front, X-mid1, X-mid2, X-rear, and so on.
+
+:::danger Safety
+
+Wear safety glasses. Aluminum chips are sharp, and they get into the slots and everywhere else.
+
+:::
+
+## Cutting and drilling the decks
+
+1. Cut D1 to 500 × 358 mm and D2 to 400 × 240 mm. Sand the edges.
+2. **D1 mounting holes, 5.5 mm (8).** Measure from the front edge and the left edge. They're at 30, 170, 330 and 470 mm from the front, each at 40 and 318 mm from the left. Those are the centrelines of the four cross members.
+3. **D1 motor-cable holes, 16 mm (4)**, drilled with the step bit: (50, 95), (308, 95), (50, 405) and (308, 405), written as (from left, from front). Sand them smooth so they don't cut the cables.
+4. **D2 holes, 5.5 mm (4):** 40 mm and 200 mm from the front edge, each 60 mm and 340 mm from the left edge. These line up with the two U bars.
+5. Optional: paint or varnish both decks so they don't swell in wet grass.
+6. Don't drill the holes for the box, adapter or switch yet. You'll mark those from the real parts in [stage 3](./stages/03-decks.mdx).

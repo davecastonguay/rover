@@ -1,0 +1,25 @@
+---
+title: What's new in V1
+sidebar_label: What's new
+description: The design decisions for this rover version, and what changed from the previous one.
+---
+
+# What's new in V1
+
+V1 is the first JellyRover. Each later version of this book starts with this page, listing what changed from the version before it and why.
+
+## Final design decisions
+
+- **Motors:** JGB37-3530, 24 V, 107 RPM, with encoder. That's about 3 times the torque of the JGB37-520, so the rover is slower (about 1.8 km/h) but strong enough to turn on grass with cargo.
+- **Wheels:** 130 mm wheels with brass hex couplers for the 6 mm shaft, from one AliExpress listing.
+- **Parts:** AliExpress first, with direct product links. Parts needed before AliExpress can deliver come from Amazon.ca or local stores.
+- **Build order:** the frame and power system come first, and the motors and wheels go on when AliExpress delivers (about 9–19 Dec).
+- **Main fuse:** 10 A, sized for these motors.
+- **Shaft load:** V1 mounts each wheel straight on its motor shaft, with the coupler tight to the bracket. The bearing upgrade, which takes the weight off the shafts, is planned as V1.5 with its parts listed.
+
+## History of this edition
+
+| Date | Change |
+|---|---|
+| 25 Nov 2026 | Final V1 edition: JGB37-3530 107 RPM motors, AliExpress-first parts, stages ordered around delivery dates, 10 A main fuse. Reviewed end to end for consistent numbers, stage references and wiring. |
+| 5 Dec 2026 | Moved from the single-page artifact to this website. |
