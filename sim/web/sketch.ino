@@ -121,6 +121,9 @@ extern const char INDEX_HTML[];
 const int SIM_UP = 21, SIM_DOWN = 22, SIM_LEFT = 15, SIM_RIGHT = 33;
 const int SIM_ARM = 12, SIM_LOST = 0;
 const float SIM_SPEED = 0.5;                // like the phone's speed slider at 50 %
+const uint32_t PWM_HZ = 1000;               // slower PWM keeps the simulator fast
+#else
+const uint32_t PWM_HZ = 20000;              // 20 kHz: silent motors
 bool simKeyboard = false;                   // true when the keyboard armed the rover
 #endif
 
@@ -267,9 +270,7 @@ void sendTelemetry() {
 void simKeyboardRemote() {
   static uint32_t t = 0;
   static bool armWasUp = true;
-  if (millis() - t < 50) return;
-  t = millis();
-  bool armUp = digitalRead(SIM_ARM);
+  bool armUp = digitalRead(SIM_ARM);        // checked every loop so short taps count
   if (armWasUp && !armUp) {                 // A pressed
     if (armed) { disarm("keyboard stop"); simKeyboard = false; }
     else if (battLow) Serial.println("Battery low: swap the battery");
@@ -277,6 +278,8 @@ void simKeyboardRemote() {
   }
   armWasUp = armUp;
   if (!armed) simKeyboard = false;
+  if (millis() - t < 50) return;
+  t = millis();
   if (!simKeyboard || !digitalRead(SIM_LOST)) return;   // Q held: send nothing
   joyY = (digitalRead(SIM_UP) ? 0 : 1) - (digitalRead(SIM_DOWN) ? 0 : 1);
   joyX = (digitalRead(SIM_RIGHT) ? 0 : 1) - (digitalRead(SIM_LEFT) ? 0 : 1);
@@ -326,7 +329,7 @@ void setup() {
   for (int i = 0; i < 4; i++) {
     pinMode(wheels[i].dir, OUTPUT);
     digitalWrite(wheels[i].dir, LOW);
-    ledcAttach(wheels[i].pwm, 20000, 10);     // 20 kHz, 10-bit (0..1023)
+    ledcAttach(wheels[i].pwm, PWM_HZ, 10);    // 10-bit (0..1023)
     ledcWrite(wheels[i].pwm, 0);
   }
   pinMode(PIN_LED, OUTPUT);

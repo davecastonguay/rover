@@ -31,8 +31,8 @@
 #include "wokwi-api.h"
 
 #define MAX_CHIPS 8
-#define TICK_US 100           // model step. Fast enough for 1 encoder edge per step
-#define DRAW_EVERY 500        // redraw the screen every 50 ms
+#define TICK_US 1000          // motor model step: 1 ms
+#define DRAW_EVERY 50         // redraw the screen every 50 ms
 #define FB_W 80
 #define FB_H 32
 
@@ -45,8 +45,10 @@ typedef struct {
   float duty;
   // Motor model
   float rpm;      // motor frame, signed
-  float acc;      // fractional encoder counts
   int phase;      // 0..3 quadrature state
+  bool edgeRunning;
+  uint64_t lastEdgeAt, nextEdgeAt;
+  timer_t edgeTimer;
   uint32_t ticks;
   buffer_t fb;
   uint32_t fbw, fbh;
@@ -162,6 +164,34 @@ static void step_encoder(chip_t *c, int dirSign) {
   pin_write(c->b, SEQ_B[c->phase]);
 }
 
+// Encoder edges get their own one-shot timer, spaced by the current speed.
+// Called after each edge and every model tick (so speeding up is not
+// stuck behind a long wait that was planned while the wheel was slow).
+static void schedule_edge(chip_t *c) {
+  uint64_t now = get_sim_nanos();
+  float cps = fabsf_(c->rpm) / 60.0f * attr_read_float(c->aCpr);   // counts per second
+  if (cps < 0.5f) {
+    if (c->edgeRunning) timer_stop(c->edgeTimer);
+    c->edgeRunning = false;
+    return;
+  }
+  uint64_t due = c->lastEdgeAt + (uint64_t)(1e9f / cps);
+  if (due < now + 1000) due = now + 1000;
+  if (c->edgeRunning && due >= c->nextEdgeAt) return;   // already planned sooner
+  c->edgeRunning = true;
+  c->nextEdgeAt = due;
+  timer_start_ns(c->edgeTimer, due - now, false);
+}
+
+static void on_edge(void *user_data) {
+  chip_t *c = user_data;
+  c->edgeRunning = false;
+  c->lastEdgeAt = get_sim_nanos();
+  if (c->rpm > 0) step_encoder(c, +1);
+  else if (c->rpm < 0) step_encoder(c, -1);
+  schedule_edge(c);
+}
+
 static void on_tick(void *user_data) {
   chip_t *c = user_data;
   const float dt = TICK_US / 1e6f;
@@ -192,13 +222,8 @@ static void on_tick(void *user_data) {
   c->rpm += (target - c->rpm) * (dt / tau);
   if (fabsf_(c->rpm) < 0.05f && target == 0) c->rpm = 0;
 
-  // Encoder edges: at most one per tick (100 us, plenty for 85 RPM x 2464)
-  float cpr = attr_read_float(c->aCpr);
-  c->acc += c->rpm / 60.0f * cpr * dt;
-  if (c->acc >= 1.0f) { c->acc -= 1.0f; step_encoder(c, +1); }
-  else if (c->acc <= -1.0f) { c->acc += 1.0f; step_encoder(c, -1); }
-  if (c->acc > 4) c->acc = 4;
-  if (c->acc < -4) c->acc = -4;
+  // Encoder edges run on their own timer while the wheel turns
+  schedule_edge(c);
 
   if (++c->ticks >= DRAW_EVERY) { c->ticks = 0; draw(c); }
 }
@@ -226,6 +251,8 @@ void chip_init(void) {
   c->fb = framebuffer_init(&c->fbw, &c->fbh);
   draw(c);
 
+  const timer_config_t ec = { .user_data = c, .callback = on_edge };
+  c->edgeTimer = timer_init(&ec);
   const timer_config_t tc = { .user_data = c, .callback = on_tick };
   timer_t t = timer_init(&tc);
   timer_start(t, TICK_US, true);
