@@ -1,0 +1,41 @@
+name: Firmware and simulator
+
+on:
+  pull_request:
+    paths: ['firmware/**', 'sim/**', '.github/workflows/firmware.yml']
+  push:
+    branches: [develop]
+    paths: ['firmware/**', 'sim/**', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Web simulator sketch is up to date
+        run: python3 sim/make-web-sketch.py --check
+
+      - name: Build the encoder-motor chip
+        run: |
+          sudo apt-get install -y -q clang lld
+          sim/chips/build.sh
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Install the ESP32 core and libraries
+        run: |
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli lib install WebSockets ESP32Encoder
+
+      - name: Compile the rover firmware
+        run: arduino-cli compile --fqbn esp32:esp32:esp32 --warnings default firmware/v1/JellyRover
+
+      - name: Compile the simulator firmware (-DWOKWI_SIM)
+        run: |
+          arduino-cli compile --fqbn esp32:esp32:esp32 --warnings default \
+            --build-property "compiler.cpp.extra_flags=-DWOKWI_SIM" \
+            --output-dir sim-build firmware/v1/JellyRover
+

@@ -1,0 +1,3 @@
+# Wokwi installs these from the Arduino Library Manager
+WebSockets
+ESP32Encoder
