@@ -121,10 +121,10 @@ extern const char INDEX_HTML[];
 const int SIM_UP = 21, SIM_DOWN = 22, SIM_LEFT = 15, SIM_RIGHT = 33;
 const int SIM_ARM = 12, SIM_LOST = 0;
 const float SIM_SPEED = 0.5;                // like the phone's speed slider at 50 %
+bool simKeyboard = false;                   // true when the keyboard armed the rover
 const uint32_t PWM_HZ = 1000;               // slower PWM keeps the simulator fast
 #else
 const uint32_t PWM_HZ = 20000;              // 20 kHz: silent motors
-bool simKeyboard = false;                   // true when the keyboard armed the rover
 #endif
 
 // ---------------- Motors ----------------
