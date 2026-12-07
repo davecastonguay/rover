@@ -22,7 +22,7 @@ const sidebars = {
       type: 'category',
       label: 'Reference',
       collapsed: false,
-      items: ['firmware', 'troubleshooting', 'timeline', 'roadmap'],
+      items: ['firmware', 'simulator', 'troubleshooting', 'timeline', 'roadmap'],
     },
   ],
 };

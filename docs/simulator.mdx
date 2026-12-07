@@ -1,0 +1,48 @@
+---
+title: Simulator
+description: Run the real V1 firmware and electronics in the Wokwi simulator, in your browser, before the rover is built.
+---
+
+import sketch from '!!raw-loader!@site/sim/web/sketch.ino';
+import diagramJson from '@site/sim/diagram.json';
+import libraries from '!!raw-loader!@site/sim/libraries.txt';
+import chipC from '!!raw-loader!@site/sim/chips/encoder-motor.chip.c';
+import chipJsonData from '@site/sim/chips/encoder-motor.chip.json';
+
+export const diagram = JSON.stringify(diagramJson, null, 2) + '\n';
+export const chipJson = JSON.stringify(chipJsonData, null, 2) + '\n';
+
+export const File = ({name, text}) => (
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--sm"
+     href={'data:text/plain;charset=utf-8,' + encodeURIComponent(text)} download={name}>
+    {name}
+  </a>
+);
+
+# Simulator
+
+Run the **real rover firmware** on a virtual ESP32 at [wokwi.com](https://wokwi.com), with the V1 electronics around it: four fake encoder motors, the driver signals as LEDs, the e-stop and relay, a battery knob and a logic analyzer. Drive it with the keyboard, press the e-stop, drain the battery and check every safety rule before the hardware is built.
+
+It tests the code, the remote and the safety logic. It can't test real power (battery sag, current, fuses) or physics (torque, weight, grass): do those on the bench.
+
+## The 5 files
+
+<File name="sketch.ino" text={sketch} />
+<File name="diagram.json" text={diagram} />
+<File name="libraries.txt" text={libraries} />
+<File name="encoder-motor.chip.c" text={chipC} />
+<File name="encoder-motor.chip.json" text={chipJson} />
+
+## Run it at wokwi.com (free)
+
+1. Download the 5 files above.
+2. Open [wokwi.com/projects/new/esp32](https://wokwi.com/projects/new/esp32).
+3. Click the small **▾** arrow right of the file tabs, choose **Upload file(s)...**, and pick `libraries.txt`, `encoder-motor.chip.c` and `encoder-motor.chip.json`.
+4. Open your `sketch.ino` in a text editor, copy all, click in Wokwi's **sketch.ino** tab, press Ctrl+A (Mac: Cmd+A) and paste. Do the same for **diagram.json**.
+5. Press the green **▶**. The first build takes a minute or two.
+6. When the Serial Monitor says `keyboard remote ready`, click the circuit and press **A** to arm, then hold the **arrow keys** to drive. Hold **Q** to fake a lost phone signal.
+7. Sign in and click **Save** so next time you only press ▶.
+
+## More
+
+The full guide is in the repo at [`sim/README.md`](https://github.com/davecastonguay/rover/blob/develop/sim/README.md): what every part stands for, a 10-step test checklist to do together, the real phone page in your browser (paid Wokwi plan), and running it from VS Code.

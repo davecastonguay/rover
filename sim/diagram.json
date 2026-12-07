@@ -153,9 +153,7 @@
       "id": "relay",
       "top": -200,
       "left": -130,
-      "attrs": {
-        "transistor": "pnp"
-      }
+      "attrs": {}
     },
     {
       "type": "wokwi-led",
@@ -173,7 +171,7 @@
       "top": 320,
       "left": -150,
       "attrs": {
-        "value": "809"
+        "value": "760"
       }
     },
     {
@@ -514,7 +512,7 @@
     ],
     [
       "estop:1",
-      "esp:3V3",
+      "esp:5V",
       "red",
       []
     ],
@@ -544,7 +542,7 @@
     ],
     [
       "relay:COM",
-      "esp:3V3",
+      "esp:5V",
       "red",
       []
     ],

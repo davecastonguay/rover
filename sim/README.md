@@ -45,7 +45,8 @@ You need: a computer with Chrome, Edge or Firefox. A free Wokwi account lets you
 save the project; without one you can still run it.
 
 1. Download these 5 files from this repo (on GitHub open each file and click
-   the **Download raw file** button, top right of the file):
+   the **Download raw file** button, top right of the file). Use the branch
+   `develop` once this is merged.
    - `sim/web/sketch.ino`
    - `sim/diagram.json`
    - `sim/libraries.txt`
@@ -53,12 +54,14 @@ save the project; without one you can still run it.
    - `sim/chips/encoder-motor.chip.json`
 2. Go to **https://wokwi.com/projects/new/esp32**. You get an empty ESP32 project
    with a `sketch.ino` and a `diagram.json` tab.
-3. Click the small **▾ arrow** to the right of the file tabs and choose
-   **Upload file(s)...**. Select all 5 files. Say yes when it asks to replace
-   `sketch.ino` and `diagram.json`.
-4. Check the tabs: `sketch.ino`, `diagram.json`, `libraries.txt`,
-   `encoder-motor.chip.c` and `encoder-motor.chip.json`. The circuit should now
-   show the ESP32 with four motor chips, LEDs, the relay and the buttons.
+3. Click the small **▾ arrow** to the right of the file tabs, choose
+   **Upload file(s)...** and pick these 3 files: `libraries.txt`,
+   `encoder-motor.chip.c` and `encoder-motor.chip.json`. They appear as new tabs.
+4. The upload doesn't replace the two files that are already there, so paste them:
+   open your downloaded `sketch.ino` in a text editor, copy everything, click in
+   the **sketch.ino** tab, press **Ctrl+A** (Mac: **Cmd+A**) and paste.
+   Do the same for **diagram.json**. The circuit now shows the ESP32 with the four
+   motor chips, the LEDs, the relay and the buttons (scroll or zoom out to see it all).
 5. Press the green **▶ Start the simulation** button. The first build takes
    a minute or two (free accounts wait in a queue).
 6. The **Serial Monitor** opens at the bottom. Wait for
@@ -67,8 +70,8 @@ save the project; without one you can still run it.
    screens should show green bars and about +42 RPM.
 8. Click **Save** (top left) if you're signed in, so next time you only press ▶.
 
-After you change the firmware, upload the new `sim/web/sketch.ino` again
-(step 3, only that file).
+After you change the firmware, paste the new `sim/web/sketch.ino` again
+(step 4, only that file).
 
 ### Optional: the real phone page in your browser
 
@@ -139,6 +142,16 @@ Changed the firmware? Build again (step 5) and restart the simulator.
 10. **Speed control (stage 9)**: with `COUNTS_PER_WHEEL_REV = 2464` and
     `USE_PID = true`, drag a wheel's **Load** slider up while driving. Without PID
     that wheel slows down; with PID it holds its speed better.
+
+## If something looks wrong
+
+- **Lines like `E (231) gpio: gpio_pullup_en ... input-only pad has no internal PU`
+  at boot** are harmless: the encoder library asks for pull-ups on pins 34 to 39,
+  which don't have any. The real rover has the 10 kΩ pull-ups on the perfboard.
+- **The simulation speed (top right) is far below 100 %.** Close other tabs and
+  keep the Wokwi tab in front; the browser slows down hidden tabs. Everything
+  still works, only slower.
+- **Keys do nothing.** Click an empty spot of the circuit first, so it has the keyboard.
 
 ## Files
 
