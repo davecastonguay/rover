@@ -21,6 +21,10 @@
 //   z                            zero encoder counts
 //   b                            print battery voltage
 //   Wheel numbers: 0 = FL, 1 = RL, 2 = FR, 3 = RR
+//
+//  Simulator: sim/README.md runs this same file in Wokwi. The simulator
+//  build defines WOKWI_SIM; every "#ifdef WOKWI_SIM" block below is for the
+//  simulator only and is left out of the real rover's build.
 // =====================================================================
 
 #include <WiFi.h>
@@ -104,6 +108,19 @@ WebServer server(80);
 WebSocketsServer ws(81);
 
 extern const char INDEX_HTML[];
+
+#ifdef WOKWI_SIM
+// ---------------- Simulator only: keyboard remote ----------------
+// Buttons in the Wokwi diagram, pressed with the keyboard: arrows drive,
+// A arms / disarms, hold Q to fake a lost phone signal (no commands sent).
+const int SIM_UP = 21, SIM_DOWN = 22, SIM_LEFT = 15, SIM_RIGHT = 33;
+const int SIM_ARM = 12, SIM_LOST = 0;
+const float SIM_SPEED = 0.5;                // like the phone's speed slider at 50 %
+bool simKeyboard = false;                   // true when the keyboard armed the rover
+const uint32_t PWM_HZ = 1000;               // slower PWM keeps the simulator fast
+#else
+const uint32_t PWM_HZ = 20000;              // 20 kHz: silent motors
+#endif
 
 // ---------------- Motors ----------------
 void setMotor(int i, float cmd) {
@@ -243,6 +260,29 @@ void sendTelemetry() {
   ws.broadcastTXT(out);
 }
 
+#ifdef WOKWI_SIM
+// Acts like the phone: arms, then sends a drive command every 50 ms.
+void simKeyboardRemote() {
+  static uint32_t t = 0;
+  static bool armWasUp = true;
+  bool armUp = digitalRead(SIM_ARM);        // checked every loop so short taps count
+  if (armWasUp && !armUp) {                 // A pressed
+    if (armed) { disarm("keyboard stop"); simKeyboard = false; }
+    else if (battLow) Serial.println("Battery low: swap the battery");
+    else { joyX = 0; joyY = 0; lastCmdMs = millis(); armed = true; simKeyboard = true; Serial.println("Armed (keyboard)"); }
+  }
+  armWasUp = armUp;
+  if (!armed) simKeyboard = false;
+  if (millis() - t < 50) return;
+  t = millis();
+  if (!simKeyboard || !digitalRead(SIM_LOST)) return;   // Q held: send nothing
+  joyY = (digitalRead(SIM_UP) ? 0 : 1) - (digitalRead(SIM_DOWN) ? 0 : 1);
+  joyX = (digitalRead(SIM_RIGHT) ? 0 : 1) - (digitalRead(SIM_LEFT) ? 0 : 1);
+  joySpeed = SIM_SPEED;
+  lastCmdMs = millis();
+}
+#endif
+
 // ---------------- Serial bench commands ----------------
 void handleSerial() {
   static char line[40];
@@ -284,7 +324,7 @@ void setup() {
   for (int i = 0; i < 4; i++) {
     pinMode(wheels[i].dir, OUTPUT);
     digitalWrite(wheels[i].dir, LOW);
-    ledcAttach(wheels[i].pwm, 20000, 10);     // 20 kHz, 10-bit (0..1023)
+    ledcAttach(wheels[i].pwm, PWM_HZ, 10);    // 10-bit (0..1023)
     ledcWrite(wheels[i].pwm, 0);
   }
   pinMode(PIN_LED, OUTPUT);
@@ -298,6 +338,26 @@ void setup() {
     enc[i].clearCount();
   }
 
+#ifdef WOKWI_SIM
+  // The simulator can't host its own network, so join Wokwi's instead.
+  const int simPins[] = {SIM_UP, SIM_DOWN, SIM_LEFT, SIM_RIGHT, SIM_ARM, SIM_LOST};
+  for (int p : simPins) pinMode(p, INPUT_PULLUP);
+  WiFi.mode(WIFI_STA);
+  WiFi.begin("Wokwi-GUEST", "", 6);
+  Serial.print("Simulator: joining Wokwi-GUEST");
+  for (int i = 0; i < 100 && WiFi.status() != WL_CONNECTED; i++) { delay(100); Serial.print("."); }
+  Serial.print(" IP ");
+  Serial.println(WiFi.localIP());
+  Serial.println("Simulator: keyboard remote ready. Click the circuit, A = arm/stop, arrows = drive, hold Q = lost signal.");
+  Serial.println("Simulator: phone page at http://localhost:8180 (VS Code) or http://localhost:9080 (IoT Gateway)");
+  // Forwarded ports: the page's WebSocket is on the next port up (8181 / 9081)
+  // instead of 81. On the real rover the page is unchanged.
+  server.on("/", []() {
+    String page = INDEX_HTML;
+    page.replace("':81/'", "':'+(location.port&&location.port!='80'?+location.port+1:81)+'/'");
+    server.send(200, "text/html", page);
+  });
+#else
   WiFi.mode(WIFI_AP);
   WiFi.softAP(AP_SSID, AP_PASS);
   Serial.print("Wi-Fi \"");
@@ -306,6 +366,7 @@ void setup() {
   Serial.println(WiFi.softAPIP());
 
   server.on("/", []() { server.send(200, "text/html", INDEX_HTML); });
+#endif
   server.onNotFound([]() { server.send(404, "text/plain", "Not found"); });
   server.begin();
   ws.begin();
@@ -316,6 +377,9 @@ void loop() {
   server.handleClient();
   ws.loop();
   handleSerial();
+#ifdef WOKWI_SIM
+  simKeyboardRemote();
+#endif
 
   static uint32_t tCtrl = 0, tBatt = 0, tTel = 0;
   uint32_t now = millis();

@@ -1,0 +1,26 @@
+{
+  "name": "Encoder Motor",
+  "author": "JellyRover",
+  "pins": [
+    "PWM",
+    "DIR",
+    "PWR",
+    "GND",
+    "B",
+    "A"
+  ],
+  "controls": [
+    {
+      "id": "load",
+      "label": "Load (0 = wheels in the air, 100 = stalled)",
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "display": {
+    "width": 80,
+    "height": 32
+  }
+}

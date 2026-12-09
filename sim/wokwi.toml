@@ -1,0 +1,21 @@
+# Wokwi for VS Code. Build first (PlatformIO: "Build"), then F1 > "Wokwi: Start Simulator".
+[wokwi]
+version = 1
+firmware = '.pio/build/sim/firmware.bin'
+elf = '.pio/build/sim/firmware.elf'
+# Logic analyzer capture, written when the simulation stops
+vcdFile = 'jellyrover.vcd'
+
+# Fake encoder motors
+[[chip]]
+name = 'encoder-motor'
+binary = 'chips/encoder-motor.chip.wasm'
+
+# Phone page: http://localhost:8180  (its WebSocket uses 8181)
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"
+
+[[net.forward]]
+from = "localhost:8181"
+to = "target:81"
