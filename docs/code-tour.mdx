@@ -1,0 +1,105 @@
+---
+title: Code tour
+description: Read the V1 firmware together, one part at a time, as each build stage uses it. Each stop has a small change to try.
+---
+
+# Code tour
+
+The [firmware](./firmware.mdx) arrives finished, so the rover drives even if you never open it. This page is how you learn what it does: at each stage, read the part of the code that the stage uses, then try a small change and see what happens.
+
+Read with the sketch open in the Arduino IDE. Each stop names the **section heading** to look for. The sketch is split by comment lines like `// ---------------- Motors ----------------`, so press Ctrl+F (⌘F on a Mac) and search for the heading word.
+
+:::tip How to experiment safely
+
+- Change **one thing**, upload, watch, then put it back or keep it on purpose.
+- Before an experiment, save a copy of the sketch with File › Save As (for example `JellyRover-try`), so the original stays clean.
+- Leave the lines under **Fixed safety values** alone unless a stop below says otherwise. The hardware e-stop always works, whatever the code does.
+- V1.1 is the first version where you write your own code. Everything here is practice for it.
+
+:::
+
+## Stop 1 · The shape of a sketch (stage 0)
+
+**Read:** the comment block at the top, then **Setup and loop** near the bottom.
+
+Every Arduino sketch has two functions. `setup()` runs once when the board powers on. `loop()` then runs forever, thousands of times a second. Look at what `setup()` does in order: it turns the motors **off first**, before anything else, then starts the serial port, the encoders, the Wi-Fi network and the web server.
+
+`loop()` doesn't wait for anything. It checks the clock with `millis()` and does each job when its time comes:
+
+| Every | It calls | What that does |
+|---|---|---|
+| 20 ms (50 times a second) | `controlStep()` | Reads the encoders and drives the motors |
+| 100 ms | `readBattery()` | Measures the battery voltage |
+| 200 ms | `sendTelemetry()` | Sends battery and RPM to the phone |
+| every pass | `handleSerial()`, `ws.loop()` | Listens to the computer and the phone |
+
+**Try it:** in `setup()`, change `"JellyRover V1 starting"` to your own message. You can't upload yet, so just press Verify (✓) to check it still compiles.
+
+## Stop 2 · Motors and bench commands (stage 5)
+
+**Read:** **Pins**, then **Motors**, then **Serial bench commands**.
+
+The `Wheel` table lists, for each wheel, the two pins that drive it (`pwm` and `dir`) and the two pins its encoder talks on (`encA`, `encB`). `setMotor()` takes a number from −1 (full reverse) to 1 (full forward). It sets the direction pin from the **sign** and the PWM pin from the **size**: 1023 is full power.
+
+`handleSerial()` reads one line from the Serial Monitor and looks at its first letter: `m` spins a wheel, `c` prints counts, `z` zeroes them, `b` prints the battery. That's how the stage 5 tests work.
+
+**Try it:**
+
+1. In `handleSerial()`, find `benchUntil = millis() + 3000;` and make the bench test last 1.5 seconds instead of 3. Upload and run `m 0 0.3`.
+2. Add your own command. Copy the `else if (line[0] == 'b') { … }` block, change `'b'` to `'h'`, and make it print a help line:
+   `Serial.println("m <wheel> <speed>, c, z, b, h");`
+
+## Stop 3 · Encoders and the battery (stage 7)
+
+**Read:** **State**, **Battery**, and the first part of **Control loop**.
+
+Each encoder counts up as its wheel turns forward. `controlStep()` takes the change in count since the last step and turns it into RPM: counts ÷ counts per wheel turn × (60 ÷ time step). That's why `COUNTS_PER_WHEEL_REV` stays 0 until you've measured it: with 0, the code can't do the sum, so it reports 0 RPM.
+
+`readBattery()` reads the voltage on GPIO32, which is the battery seen through the 100 kΩ / 15 kΩ divider, and multiplies it back up by 115 ÷ 15. The line `battV = battV * 0.9f + v * 0.1f` is a **smoother**: each new reading only counts for 10%, so one noisy reading can't trigger a false low-battery cut.
+
+**Try it:**
+
+1. Work it out on paper first: with a 19.5 V battery, what voltage reaches the pin? (19.5 × 15 ÷ 115 ≈ 2.54 V.) Then check it with `b`, which prints both numbers.
+2. In `loop()`, find the LED line at the end. `(now / 600) % 2` blinks once every 1.2 s while disarmed. Change 600 to 150 and watch the blue LED.
+
+## Stop 4 · From joystick to wheels (stage 8)
+
+**Read:** **WebSocket messages**, then the rest of **Control loop**, then glance at **The phone page**.
+
+The phone sends short text messages: `A` to arm, `S` to stop, and `D x y s` 20 times a second (every 50 ms) while you drive. `onWs()` reads them and stores the joystick in `joyX`, `joyY` and `joySpeed`.
+
+`controlStep()` then does **skid-steer mixing**: left wheels = forward + turn, right wheels = forward − turn. If either side goes over 1, both are scaled down so the turn keeps its shape. Work one out: joystick fully forward and half right (y = 1, x = 0.5) gives left 1.5 and right 0.5. Both are divided by 1.5, so the left wheels go at 1 and the right at 0.33. That's a curve to the right.
+
+Now find the safety rules in the code. Each stop method you tested in stage 8 is a line here:
+
+| What you did | Where it is in the code |
+|---|---|
+| Let go of the joystick | The phone sends `D 0 0 …`, and the targets become 0 |
+| Turned the phone's Wi-Fi off | `CMD_TIMEOUT_MS`: no command for 300 ms → `disarm()` |
+| Locked the phone | The page sees it's hidden and sends `S`. If the connection drops, `WStype_DISCONNECTED` → `disarm()` as well. |
+| Pressed STOP | `S` → `disarm()` |
+| Hit the e-stop | Not in the code at all. It cuts the motor power directly. |
+
+**Try it:**
+
+1. `RAMP_PER_S` is how fast the wheels can speed up. Change 2.5 to 1.0, upload, and drive: starts become gentle, and stopping is still instant because the code skips the ramp when the target is 0. Put it back afterwards.
+2. The phone page is a web page stored inside the sketch, in `INDEX_HTML` at the bottom. Find `--acc:#4cc2cc` in its `<style>` and change it to another colour, such as `#f0a948` (amber), to recolour the joystick knob. Upload, then reload the page on the phone.
+
+## Stop 5 · Speed control (stage 9)
+
+**Read:** the `USE_PID` part of **Control loop**.
+
+Without speed control, the code sends each wheel a power level and hopes for the best. A wheel on carpet and a wheel on tile will turn at different speeds, so the rover drifts. With `USE_PID` on, each wheel has a **target RPM** (command × `MAX_WHEEL_RPM`), and the code compares it with the measured RPM every 20 ms:
+
+- `err` is how far off the wheel is.
+- `KP * err` pushes harder right away when the wheel is slow. That's the **P**.
+- `integ` adds up the error over time, so a wheel that stays a little slow gets more and more help. `KI * integ` is the **I**. It's clamped to ±40 so it can't pile up forever.
+
+**Try it,** with the wheels in the air or on a clear floor:
+
+1. Set `KI = 0` and drive straight across the floor at 60%. Without the I part, small differences between wheels don't get corrected, and you'll often see a slow drift.
+2. Set `KP` to 4 times its value. The wheels start to shudder: they overcorrect, then correct the correction. That's what "too much gain" looks like. Put back the values you tuned in stage 9.
+
+## What comes next
+
+In [V1.1](./roadmap.md), the firmware is split into tabs. The core you've just read stays in its own tabs, and a new `behaviour.ino` tab is yours. The first program you write there makes the rover drive exactly 1 m and turn exactly 90°, using the encoder maths from stop 3.

@@ -52,11 +52,11 @@ When V1 passes its last stage:
 1. Freeze the V1 book: `npm run docusaurus docs:version 1`.
    This copies `docs/` to `versioned_docs/version-1/`, including its data, drawings and the firmware link.
 2. In `docusaurus.config.js`, under `docs.versions`, set the labels:
-   `current: {label: 'V1.5 (building)'}` and `'1': {label: 'V1'}`.
-3. Start V1.5 in `docs/`:
-   - `docs/_data/version.js`: set `VERSION = 'v1.5'` so progress ticks start fresh.
-   - Copy `firmware/v1/` to `firmware/v1.5/`, and change the import path in `docs/firmware.mdx`.
-   - Rewrite `docs/changes.md` as "What's new in V1.5": every change and why.
+   `current: {label: 'V1.1 (building)'}` and `'1': {label: 'V1'}`.
+3. Start the next version (V1.1 comes next, see the roadmap) in `docs/`:
+   - `docs/_data/version.js`: set `VERSION = 'v1.1'` so progress ticks start fresh.
+   - Copy `firmware/v1/` to `firmware/v1_1/`, and change the import path in `docs/firmware.mdx`.
+   - Rewrite `docs/changes.md` as "What's new in V1.1": every change and why.
    - Update the parts, wiring, stages and drawings.
 4. Update `src/pages/evolution.mdx` and add a journal entry with a photo.
 5. Tag the release in git: `git tag v1`.
