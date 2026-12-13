@@ -123,4 +123,5 @@ These are decided when the V2 build book is written:
 - **Wander mode:** how it chooses a direction, and how you start and stop it from the phone.
 - **Outdoor range:** VL53L1X range drops in bright sunlight. Test one sensor outdoors during V1.1 to see whether 1.2 m still works.
 - **Sensor library:** Pololu VL53L1X (simple) is the first choice. Check that it works with Arduino-ESP32 3.x.
+- **Simulator:** the V1 [Simulator](./simulator.mdx) keyboard remote uses GPIO21, 22, 15, 33, 12 and 0, which are exactly the pins V2 needs. That's fine on the real rover (simulator-only code), but a V2 simulator needs those keys moved, for example to the I²C bus, or driven from the serial port.
 - **Exact parts and links:** chosen in spring 2027 from what AliExpress has then.

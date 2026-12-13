@@ -14,6 +14,7 @@ Read with the sketch open in the Arduino IDE. Each stop names the **section head
 - Change **one thing**, upload, watch, then put it back or keep it on purpose.
 - Before an experiment, save a copy of the sketch with File › Save As (for example `JellyRover-try`), so the original stays clean.
 - Leave the lines under **Fixed safety values** alone unless a stop below says otherwise. The hardware e-stop always works, whatever the code does.
+- No rover yet, or want to try something risky first? Most experiments also work in the [Simulator](./simulator.mdx): paste your changed code into its `sketch.ino` tab and use its Serial Monitor. The phone-page exercise needs the real rover (or Wokwi's paid plan).
 - V1.1 is the first version where you write your own code. Everything here is practice for it.
 
 :::
@@ -32,6 +33,8 @@ Every Arduino sketch has two functions. `setup()` runs once when the board power
 | 100 ms | `readBattery()` | Measures the battery voltage |
 | 200 ms | `sendTelemetry()` | Sends battery and RPM to the phone |
 | every pass | `handleSerial()`, `ws.loop()` | Listens to the computer and the phone |
+
+You'll also see blocks between `#ifdef WOKWI_SIM` and `#endif`. They're only built for the [Simulator](./simulator.mdx) (a keyboard remote, slower PWM, joining Wokwi's Wi-Fi), and the real rover's build leaves them out. Skip over them while reading.
 
 **Try it:** in `setup()`, change `"JellyRover V1 starting"` to your own message. You can't upload yet, so just press Verify (✓) to check it still compiles.
 
