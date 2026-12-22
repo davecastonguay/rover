@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "author": "JellyRover",
+  "editor": "wokwi",
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {},
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 20,
+      "left": 160,
+      "attrs": {
+        "color": "blue",
+        "label": "Board LED (GPIO2)"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "estop",
+      "top": -170,
+      "left": -250,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": -200,
+      "left": -130,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledmot",
+      "top": -200,
+      "left": 60,
+      "attrs": {
+        "color": "red",
+        "label": "MOT+ (motor power)"
+      }
+    },
+    {
+      "type": "chip-encoder-motor",
+      "id": "mfl",
+      "top": -20,
+      "left": -420,
+      "attrs": {
+        "wheel": "0",
+        "mirrored": "0",
+        "maxRpm": "85",
+        "cpr": "2464"
+      }
+    },
+    {
+      "type": "chip-encoder-motor",
+      "id": "mrl",
+      "top": 170,
+      "left": -420,
+      "attrs": {
+        "wheel": "1",
+        "mirrored": "0",
+        "maxRpm": "85",
+        "cpr": "2464",
+        "reverse": "1"
+      }
+    },
+    {
+      "type": "chip-encoder-motor",
+      "id": "mfr",
+      "top": -20,
+      "left": 330,
+      "attrs": {
+        "wheel": "2",
+        "mirrored": "1",
+        "maxRpm": "85",
+        "cpr": "2464"
+      }
+    },
+    {
+      "type": "chip-encoder-motor",
+      "id": "mrr",
+      "top": 170,
+      "left": 330,
+      "attrs": {
+        "wheel": "3",
+        "mirrored": "1",
+        "maxRpm": "85",
+        "cpr": "2464"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "batt",
+      "top": 320,
+      "left": -150,
+      "attrs": {
+        "value": "760"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "led2:A",
+      "esp:2",
+      "blue",
+      []
+    ],
+    [
+      "led2:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "estop:1",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "estop:3",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "estop:2",
+      "relay:IN",
+      "purple",
+      []
+    ],
+    [
+      "relay:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relay:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "relay:COM",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relay:NO",
+      "ledmot:A",
+      "red",
+      []
+    ],
+    [
+      "ledmot:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:25",
+      "mfl:PWM",
+      "green",
+      []
+    ],
+    [
+      "esp:26",
+      "mfl:DIR",
+      "blue",
+      []
+    ],
+    [
+      "mfl:A",
+      "esp:34",
+      "gold",
+      []
+    ],
+    [
+      "mfl:B",
+      "esp:35",
+      "orange",
+      []
+    ],
+    [
+      "mfl:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mfl:PWR",
+      "relay:NO",
+      "red",
+      []
+    ],
+    [
+      "esp:27",
+      "mrl:PWM",
+      "green",
+      []
+    ],
+    [
+      "esp:14",
+      "mrl:DIR",
+      "blue",
+      []
+    ],
+    [
+      "mrl:A",
+      "esp:VP",
+      "gold",
+      []
+    ],
+    [
+      "mrl:B",
+      "esp:VN",
+      "orange",
+      []
+    ],
+    [
+      "mrl:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mrl:PWR",
+      "relay:NO",
+      "red",
+      []
+    ],
+    [
+      "esp:23",
+      "mfr:PWM",
+      "green",
+      []
+    ],
+    [
+      "esp:5",
+      "mfr:DIR",
+      "blue",
+      []
+    ],
+    [
+      "mfr:A",
+      "esp:16",
+      "gold",
+      []
+    ],
+    [
+      "mfr:B",
+      "esp:17",
+      "orange",
+      []
+    ],
+    [
+      "mfr:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mfr:PWR",
+      "relay:NO",
+      "red",
+      []
+    ],
+    [
+      "esp:18",
+      "mrr:PWM",
+      "green",
+      []
+    ],
+    [
+      "esp:19",
+      "mrr:DIR",
+      "blue",
+      []
+    ],
+    [
+      "mrr:A",
+      "esp:4",
+      "gold",
+      []
+    ],
+    [
+      "mrr:B",
+      "esp:13",
+      "orange",
+      []
+    ],
+    [
+      "mrr:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mrr:PWR",
+      "relay:NO",
+      "red",
+      []
+    ],
+    [
+      "batt:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "batt:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "batt:SIG",
+      "esp:32",
+      "violet",
+      []
+    ]
+  ]
+}

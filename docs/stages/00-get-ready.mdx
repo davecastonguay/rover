@@ -4,11 +4,30 @@ sidebar_label: "0 · Get ready"
 ---
 
 import StageDone from '@site/src/components/StageDone';
+import SimFiles from '@site/src/components/SimFiles';
 import {VERSION} from '../_data/version';
+import sketch from '!!raw-loader!@site/sim/lessons/stage0/stage0.ino';
+import startData from '@site/sim/lessons/stage0/diagram.json';
+import solutionData from '@site/sim/lessons/stage0/solution.json';
+import libraries from '!!raw-loader!@site/sim/libraries.txt';
+import chipC from '!!raw-loader!@site/sim/chips/encoder-motor.chip.c';
+import chipJsonData from '@site/sim/chips/encoder-motor.chip.json';
+
+export const start = JSON.stringify(startData, null, 2) + '\n';
+export const solution = JSON.stringify(solutionData, null, 2) + '\n';
+
+export const chipJson = JSON.stringify(chipJsonData, null, 2) + '\n';
 
 # Stage 0 · Get ready
 
-<div className="jr-meta">One evening · computer, USB-C data cable</div>
+Set up the computer and the simulator, and run your first sketch. No rover parts needed.
+
+## You need
+
+- **Time:** one evening
+- **Things:** a computer, a USB-C data cable (not a charge-only one)
+
+## 🔧 Set up the computer
 
 1. Install the Arduino IDE 2 from arduino.cc.
 2. File › Preferences › Additional boards manager URLs: paste `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
@@ -17,10 +36,82 @@ import {VERSION} from '../_data/version';
 5. Download the [firmware](../firmware.mdx) and save it in a folder named `JellyRover`, as `JellyRover.ino`. It's also in the repo at `firmware/v1/JellyRover/`.
 6. Print the [wiring table](../wiring.mdx) and the stage checklists. Clear a bench and put out a tray for screws.
 
-:::info Code tour
+## 💻 Set up the simulator (once)
 
-When this stage is done, read **Stop 1 · The shape of a sketch** in the [Code tour](../code-tour.mdx) together, and try its small change.
+[Wokwi](https://wokwi.com) runs a virtual ESP32 in your web browser, with virtual parts around it. You wire them by clicking, and run real code on it. You'll rehearse every electronics stage here before doing it for real, so mistakes cost nothing.
+
+It tests wiring, code and the safety logic. It **can't** test real power (battery sag, current, fuses) or physics (torque, weight, grass): those you do on the bench.
+
+1. Make a free account at [wokwi.com](https://wokwi.com), so you can save your work.
+2. Open [wokwi.com/projects/new/esp32](https://wokwi.com/projects/new/esp32). You get a project with a `sketch.ino` and a `diagram.json` tab. Rename it **JellyRover lessons** and click **Save**. You'll use this one project for every lesson.
+3. Download these 3 files. Click the small **▾** arrow right of the file tabs, choose **Upload file(s)...**, and pick all three. They're the fake motor that later lessons use, and the libraries the code needs.
+
+<SimFiles files={[
+  {name: 'libraries.txt', text: libraries},
+  {name: 'encoder-motor.chip.c', text: chipC},
+  {name: 'encoder-motor.chip.json', text: chipJson},
+]} />
+
+**How every lesson works:**
+
+1. Download the lesson's `sketch.ino` and `diagram.json`.
+2. Open each one in a text editor and copy all of it. In Wokwi, click in the tab with the same name, press Ctrl+A (Mac: Cmd+A) and paste.
+3. Draw the wires from the lesson's table: **click a pin, then click the pin it goes to**. Click a wire to select it, then press Delete to remove it or pick a colour. Hover over a pin to see its name.
+4. Press the green **▶**. The first build takes a minute or two. The Serial Monitor opens at the bottom: that's where the sketch talks to you, and where you type commands.
+5. Stuck? Paste the lesson's `solution.json` into the `diagram.json` tab to see the finished wiring.
+
+## 💻 Lesson: your first sketch
+
+<SimFiles files={[
+  {name: 'sketch.ino', text: sketch},
+  {name: 'diagram.json', label: 'diagram.json (start)', text: start},
+  {name: 'solution.json', label: 'solution.json (if stuck)', text: solution},
+]} />
+
+The circuit has the ESP32 and a blue LED standing in for the small blue LED on the real board. Draw **2 wires**:
+
+| From | To |
+|---|---|
+| LED long leg (A, the bent one) | ESP32 pin **2** |
+| LED short leg (C) | ESP32 **GND** |
+
+Press ▶. The LED blinks and the Serial Monitor counts the blinks.
+
+**Read it:** every Arduino sketch has two functions. `setup()` runs once when the board powers on. `loop()` then runs forever. `digitalWrite(PIN_LED, HIGH)` turns the pin on, `delay(500)` waits half a second.
+
+**Try it:** change `blinkMs` to 100, then 1000. Change the hello message to your own names. Press ▶ again after each change.
+
+## 📖 Read the real firmware
+
+Open `JellyRover.ino` in the Arduino IDE. The sketch is split by comment lines like `// ---------------- Motors ----------------`, so press Ctrl+F (⌘F on a Mac) and search for the heading word. Each later stage has a "Read the code" part that shows you the piece it uses.
+
+**Read:** the comment block at the top, then **Setup and loop** near the bottom.
+
+It has the same two functions as your blink sketch. Look at what `setup()` does in order: it turns the motors **off first**, before anything else, then starts the serial port, the encoders, the Wi-Fi network and the web server.
+
+`loop()` doesn't wait for anything, unlike your blink sketch's `delay()`. It checks the clock with `millis()` and does each job when its time comes:
+
+| Every | It calls | What that does |
+|---|---|---|
+| 20 ms (50 times a second) | `controlStep()` | Reads the encoders and drives the motors |
+| 100 ms | `readBattery()` | Measures the battery voltage |
+| 200 ms | `sendTelemetry()` | Sends battery and RPM to the phone |
+| every pass | `handleSerial()`, `ws.loop()` | Listens to the computer and the phone |
+
+You'll also see blocks between `#ifdef WOKWI_SIM` and `#endif`. They're only built for the simulator (a keyboard remote, slower PWM, joining Wokwi's Wi-Fi), and the real rover's build leaves them out. Skip over them while reading.
+
+**Try it:** in `setup()`, change `"JellyRover V1 starting"` to your own message, and press Verify (✓) to check it still compiles.
+
+:::tip How to experiment safely with the real firmware
+
+- Change **one thing**, upload, watch, then put it back or keep it on purpose.
+- Before an experiment, save a copy of the sketch with File › Save As (for example `JellyRover-try`), so the original stays clean.
+- Leave the lines under **Fixed safety values** alone unless a stage says otherwise. The hardware e-stop always works, whatever the code does.
+- Want to try something risky first? Paste your changed code into the simulator (from stage 8 on, the full rover circuit runs there). The phone-page experiment needs the real rover, or Wokwi's paid plan.
+- V1.1 is the first version where you write your own code. Everything in these "Read the code" parts is practice for it.
 
 :::
 
-<StageDone version={VERSION} stage={0}>the sketch compiles with Tools › Board set to "ESP32 Dev Module" (Sketch › Verify). You don't need the board for this.</StageDone>
+## ✅ Check
+
+<StageDone version={VERSION} stage={0}>the firmware compiles with Tools › Board set to "ESP32 Dev Module" (Sketch › Verify; you don't need the board for this), and your first sketch blinks the LED in the simulator.</StageDone>

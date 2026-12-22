@@ -8,7 +8,22 @@ import {VERSION} from '../_data/version';
 
 # Stage 9 · Straight driving: speed control
 
-<div className="jr-meta">Together · 1–2 evenings · firmware settings</div>
+## You need
+
+- Together
+- 1–2 evenings
+- Firmware settings
+
+## 💻 Try it in the simulator
+
+In your stage 8 simulator project, near the top of `sketch.ino`:
+
+1. Set `COUNTS_PER_WHEEL_REV = 2464` (the simulator's motors give exactly 2464 counts per wheel turn, like the real ones should) and press ▶. The RPM readings now appear.
+2. Drive, then click a wheel's chip and drag its **Load** slider up. Without speed control, that wheel slows down.
+3. Set `USE_PID = true`, press ▶, and do it again: with speed control, the wheel holds its speed much better.
+4. Try the experiments in "Read the code" below here first, where nothing can shudder loose.
+
+## 🔧 Build it
 
 1. Measure the maximum wheel speed. With the wheels in the air and a full battery, type `z`, then `m 0 1.0`, then after it stops, `c`. Max RPM = count ÷ COUNTS_PER_WHEEL_REV ÷ 3 × 60. Expect about 85. Put a slightly lower round number in `MAX_WHEEL_RPM`.
 2. Set `USE_PID = true` and re-upload. The phone page now shows each wheel's RPM.
@@ -21,10 +36,23 @@ Record the final `MAX_WHEEL_RPM`, `KP` and `KI` in the [journal](/journal), so t
 
 :::
 
-:::info Code tour
+## 📖 Read the code
 
-When this stage is done, read **Stop 5 · Speed control** in the [Code tour](../code-tour.mdx) together, and try its small change.
+In the real firmware, read the `USE_PID` part of **Control loop**.
 
-:::
+Without speed control, the code sends each wheel a power level and hopes for the best. A wheel on carpet and a wheel on tile will turn at different speeds, so the rover drifts. With `USE_PID` on, each wheel has a **target RPM** (command × `MAX_WHEEL_RPM`), and the code compares it with the measured RPM every 20 ms:
+
+- `err` is how far off the wheel is.
+- `KP * err` pushes harder right away when the wheel is slow. That's the **P**.
+- `integ` adds up the error over time, so a wheel that stays a little slow gets more and more help. `KI * integ` is the **I**. It's clamped to ±40 so it can't pile up forever.
+
+**Try it,** with the wheels in the air or on a clear floor:
+
+1. Set `KI = 0` and drive straight across the floor at 60%. Without the I part, small differences between wheels don't get corrected, and you'll often see a slow drift.
+2. Set `KP` to 4 times its value. The wheels start to shudder: they overcorrect, then correct the correction. That's what "too much gain" looks like. Put back the values you tuned in this stage.
+
+**What comes next:** in [V1.1](../roadmap.md), the firmware is split into tabs. The core you've read stays in its own tabs, and a new `behaviour.ino` tab is yours. The first program you write there makes the rover drive exactly 1 m and turn exactly 90°, using the encoder maths from stage 7.
+
+## ✅ Check
 
 <StageDone version={VERSION} stage={9}>it drives straight without steering corrections, and all four RPMs on the phone stay close to each other.</StageDone>

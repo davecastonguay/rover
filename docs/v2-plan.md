@@ -26,7 +26,7 @@ The rover sees what's in front of it and **slows and stops on its own**, while y
 
 | Step | What | Why first |
 |---|---|---|
-| V1 | Build, drive, tune. Read the [Code tour](./code-tour.mdx) at stages 5–9. | You learn the code you'll be adding to. |
+| V1 | Rehearse each stage in the simulator, then build, drive and tune. Each stage's "Read the code" part explains the firmware. | You learn the code you'll be adding to. |
 | V1.1 | Firmware only: split into tabs, write `behaviour.ino` for the first time (drive 1 m, turn 90°, log telemetry). | Wheel speed and distance are measurable, which V2's slow-down needs. And V1.1 is a small, safe first program. |
 | V2 | Spring 2027. Order from AliExpress first, with enough lead time that no Amazon fallback is needed. | |
 
@@ -123,5 +123,5 @@ These are decided when the V2 build book is written:
 - **Wander mode:** how it chooses a direction, and how you start and stop it from the phone.
 - **Outdoor range:** VL53L1X range drops in bright sunlight. Test one sensor outdoors during V1.1 to see whether 1.2 m still works.
 - **Sensor library:** Pololu VL53L1X (simple) is the first choice. Check that it works with Arduino-ESP32 3.x.
-- **Simulator:** the V1 [Simulator](./simulator.mdx) keyboard remote uses GPIO21, 22, 15, 33, 12 and 0, which are exactly the pins V2 needs. That's fine on the real rover (simulator-only code), but a V2 simulator needs those keys moved, for example to the I²C bus, or driven from the serial port.
+- **Simulator:** the V1 simulator's keyboard remote ([stage 8](./stages/08-first-drive.mdx)) uses GPIO21, 22, 15, 33, 12 and 0, which are exactly the pins V2 needs. That's fine on the real rover (simulator-only code), but a V2 simulator needs those keys moved, for example to the I²C bus, or driven from the serial port.
 - **Exact parts and links:** chosen in spring 2027 from what AliExpress has then.

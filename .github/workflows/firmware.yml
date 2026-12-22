@@ -17,6 +17,9 @@ jobs:
       - name: Web simulator sketch is up to date
         run: python3 sim/make-web-sketch.py --check
 
+      - name: Lesson circuits are up to date
+        run: python3 sim/lessons/make-lessons.py --check
+
       - name: Build the encoder-motor chip
         run: |
           sudo apt-get install -y -q clang lld
@@ -39,3 +42,8 @@ jobs:
             --build-property "compiler.cpp.extra_flags=-DWOKWI_SIM" \
             --output-dir sim-build firmware/v1/JellyRover
 
+      - name: Compile the simulator lesson sketches
+        run: |
+          for d in sim/lessons/stage*/; do
+            arduino-cli compile --fqbn esp32:esp32:esp32 --warnings default "$d"
+          done

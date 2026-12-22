@@ -25,7 +25,7 @@ Drives from the phone, built for torque.
 
 - **Features:** phone joystick over Wi-Fi, 4-wheel skid steer, encoders with speed control, battery monitor, five ways to stop
 - **Hardware:** 2020 frame, 4 × JGB37-3530 motors, 2 × MDD10A, ESP32, DeWalt 20 V, e-stop
-- **You'll learn:** wiring power safely, measuring with a multimeter, tuning speed control, reading the code with the [Code tour](./code-tour.mdx)
+- **You'll learn:** wiring power safely, measuring with a multimeter, tuning speed control, rehearsing every electronics stage in the simulator, reading the code at each stage
 - **Cost:** ~$600
 - **Pins:** 18 GPIO used. Free: 21/22 (kept for I²C), 33, 15, 12
 
@@ -165,7 +165,7 @@ The ESP32-WROOM-32 has a fixed number of usable pins, and V2 uses the last of th
 
 | Version | What you learn to do yourselves |
 |---|---|
-| V1 | Read the code and change settings ([Code tour](./code-tour.mdx)) |
+| V1 | Wire it in the simulator, read the code and change settings ([stage 0](./stages/00-get-ready.mdx) onward) |
 | V1.1 | Write your first functions: exact moves from encoder counts |
 | V2 | Read sensors and write the rover's first decisions |
 | V3 | Steer toward a heading and a GPS point |

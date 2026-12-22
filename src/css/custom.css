@@ -115,3 +115,6 @@ h1 { font-weight: 800; }
 .jr-card h3 { margin: 4px 0 6px; }
 .jr-card ul { padding-left: 1.1rem; font-size: .9rem; }
 .jr-card li { margin-bottom: 4px; }
+
+/* Simulator download buttons */
+.jr-simfiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1rem; }

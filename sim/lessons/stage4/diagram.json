@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "author": "JellyRover",
+  "editor": "wokwi",
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  },
+  "dependencies": {},
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 20,
+      "left": 160,
+      "attrs": {
+        "color": "blue",
+        "label": "Board LED (GPIO2)"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "estop",
+      "top": -170,
+      "left": -250,
+      "attrs": {
+        "value": "",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": -200,
+      "left": -130,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledmot",
+      "top": -200,
+      "left": 60,
+      "attrs": {
+        "color": "red",
+        "label": "MOT+ (motor power)"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "led2:A",
+      "esp:2",
+      "blue",
+      []
+    ],
+    [
+      "led2:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ]
+}

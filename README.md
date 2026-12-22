@@ -8,11 +8,12 @@ Live site: https://davecastonguay.github.io/rover/
 
 | Path | What it is |
 |---|---|
-| `docs/` | The build book for the version being built now (V1). One page per topic and per build stage. |
+| `docs/` | The build book for the version being built now (V1). One page per topic and per build stage. Each stage page has the same parts: You need, Try it in the simulator, Build it, Read the code, Check. |
 | `docs/_data/` | The data behind the tables: `parts.js` (shopping list), `wiring.js`, `stages.js`, and `version.js` (the version name). |
 | `docs/_drawings/` | The SVG drawings. |
 | `versioned_docs/` | Frozen build books of finished versions (created when a version is released). |
 | `firmware/v1/JellyRover/` | The Arduino sketch. Open this folder in the Arduino IDE. The site shows this exact file. |
+| `sim/` | The Wokwi simulator: the full V1 circuit (`diagram.json`), the fake motor chip, and `sim/lessons/` with one lesson per electronics stage. See `sim/README.md`. |
 | `blog/` | The build journal. One folder per entry, with its photos. |
 | `src/pages/evolution.mdx` | The version timeline. |
 | `src/components/` | Tick boxes, parts list, wiring table and progress page. Ticks are saved in the browser. |

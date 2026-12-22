@@ -1,5 +1,12 @@
 # JellyRover V1 simulator (Wokwi)
 
+> **Following the build book?** Each electronics stage on the website has a
+> simulator lesson (stages 0, 4, 5, 7) where you wire the parts yourself, and
+> stages 8–9 use the full circuit described here. The lesson files are in
+> `sim/lessons/stageN/`: a small sketch, the starting `diagram.json`, and
+> `solution.json`. The circuits are made from `diagram.json` by
+> `python3 sim/lessons/make-lessons.py` (CI fails if they're out of date).
+
 Run the **real rover firmware** on a virtual ESP32 in your web browser, with the
 V1 electronics around it, before the hardware is built. You can drive it with
 the keyboard, watch the motors and encoders respond, press the e-stop, drain the
@@ -162,6 +169,7 @@ Changed the firmware? Build again (step 5) and restart the simulator.
 | `chips/encoder-motor.chip.wasm` | The same chip, prebuilt for VS Code. Rebuild with `chips/build.sh` |
 | `web/sketch.ino` | The firmware with `#define WOKWI_SIM` on top, for wokwi.com. Made by `python3 sim/make-web-sketch.py`; CI fails if it's out of date |
 | `libraries.txt` | Libraries for wokwi.com |
+| `lessons/` | The build-book lessons: one folder per stage, plus `make-lessons.py` |
 | `platformio.ini`, `wokwi.toml` | VS Code build and simulator settings |
 
 ## Simulator-only changes in the firmware

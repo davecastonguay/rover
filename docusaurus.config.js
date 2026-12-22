@@ -81,7 +81,6 @@ const config = {
           {type: 'docSidebar', sidebarId: 'book', position: 'left', label: 'Build book'},
           {type: 'doc', docId: 'progress', position: 'left', label: 'Progress'},
           {to: '/journal', label: 'Journal', position: 'left'},
-          {to: '/evolution', label: 'Evolution', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right'},
           {href: 'https://github.com/davecastonguay/rover', label: 'GitHub', position: 'right'},
         ],
@@ -93,9 +92,10 @@ const config = {
             title: 'Build book',
             items: [
               {label: 'Overview', to: '/book'},
+              {label: 'How to follow', to: '/book/how-to'},
               {label: 'Shopping list', to: '/book/shopping'},
               {label: 'Build stages', to: '/book/stages/get-ready'},
-              {label: 'Firmware', to: '/book/firmware'},
+              {label: 'Wiring', to: '/book/wiring'},
             ],
           },
           {

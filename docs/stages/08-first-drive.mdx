@@ -5,10 +5,62 @@ sidebar_label: "8 · First drive from the iPhone"
 
 import StageDone from '@site/src/components/StageDone';
 import {VERSION} from '../_data/version';
+import SimFiles from '@site/src/components/SimFiles';
+import sketch from '!!raw-loader!@site/sim/web/sketch.ino';
+import diagramData from '@site/sim/diagram.json';
+
+export const diagram = JSON.stringify(diagramData, null, 2) + '\n';
 
 # Stage 8 · First drive from the iPhone
 
-<div className="jr-meta">Together · one evening · wheels in the air first, then the floor</div>
+## You need
+
+- Together
+- One evening
+- Wheels in the air first, then the floor
+
+## 💻 Try it in the simulator
+
+From here on, the simulator runs the **real rover firmware** on the **whole V1 circuit**: four motors, the driver signals as LEDs, the e-stop and relay, the battery knob and a logic analyzer. You drive it with the keyboard instead of the phone, and test every stop method before the real first drive.
+
+<SimFiles files={[
+  {name: 'sketch.ino', label: 'sketch.ino (the real firmware)', text: sketch},
+  {name: 'diagram.json', label: 'diagram.json (full circuit, already wired)', text: diagram},
+]} />
+
+Paste both into your **JellyRover lessons** project, as in [stage 0](./00-get-ready.mdx#-set-up-the-simulator-once). This circuit comes already wired: you wired every part of it in stages 4–7.
+
+| On screen | Stands in for |
+|---|---|
+| 4 Encoder Motor chips | MDD10A channel + motor + encoder. Each has a **Load** slider (click the chip) to fake grass or a hill. |
+| Green PWM and blue DIR LEDs | The driver signal wires. Right-side DIR LEDs are off when going forward, because those motors face the other way. |
+| Slide switch + relay, red MOT+ LED | The e-stop, the relay and motor power |
+| Knob | The battery: starts at about 20 V, full turn about 25 V |
+| Arrow, A and Q buttons | Your phone (simulator only) |
+| Logic analyzer | Records the FL and FR signals |
+
+**Drive it:** click once on an empty part of the circuit so it has the keyboard. **A** arms (press again to stop and disarm), **arrows** drive at 50 % (up + right curves), hold **Q** to fake a lost phone signal.
+
+**Test checklist:**
+
+1. **Disarmed at start:** after boot, the arrows do nothing and all screens show 0.
+2. **Arm and drive:** A, then up. All four bars go green. Release: they stop.
+3. **Spin:** A, then right arrow. Left wheels green, right wheels orange.
+4. **Smooth start:** the RPM climbs over about half a second instead of jumping.
+5. **Lost signal:** drive, then hold Q. Within 0.3 s the Serial Monitor says `Disarmed: no command for 300 ms` and the wheels stop.
+6. **E-stop:** drive, then flip the slide switch to the right. MOT+ goes out, the screens show **OFF**, and the ESP32 still thinks it's armed (same as the real wiring). Flip it back and the wheels spin again.
+7. **Low battery:** turn the knob down until `b` shows under 15 V. After 2 s: `Disarmed: battery low`, and A refuses to arm.
+8. **Bench commands:** `m 0 0.3` spins only FL for 3 s, and `c` prints the counts.
+
+:::note Simulator notes
+
+- Lines like `E (231) gpio: gpio_pullup_en ... input-only pad has no internal PU` at boot are harmless. The real rover has the 10 kΩ pull-ups on the perfboard.
+- If the simulation speed (top right) is far below 100 %, close other tabs and keep the Wokwi tab in front. Everything still works, only slower.
+- The real phone page can run in your browser too, with a paid Wokwi plan or Wokwi for VS Code. See [`sim/README.md`](https://github.com/davecastonguay/rover/blob/develop/sim/README.md), which also explains every part of the circuit.
+
+:::
+
+## 🔧 Build it
 
 1. Switch on. On the iPhone, go to Settings › Wi-Fi and join **JellyRover** (password `jellyrover1` unless you changed it). If iOS warns there's no internet, choose to stay connected.
 2. In Safari, open `http://192.168.4.1`. Use Share › Add to Home Screen so it opens full-screen like an app.
@@ -16,10 +68,29 @@ import {VERSION} from '../_data/version';
 4. Safety checks, all with wheels in the air: **STOP** stops it. Letting go of the joystick stops it. Locking the phone stops and disarms it. Turning off the phone's Wi-Fi stops it within half a second. The e-stop button stops it.
 5. On the floor: drive in a living room or basement. Practise turning in place. At 100% it moves at a slow walk, about 1.8 km/h.
 
-:::info Code tour
+## 📖 Read the code
 
-When this stage is done, read **Stop 4 · From joystick to wheels** in the [Code tour](../code-tour.mdx) together, and try its small change.
+In the real firmware, read **WebSocket messages**, then the rest of **Control loop**, then glance at **The phone page**.
 
-:::
+The phone sends short text messages: `A` to arm, `S` to stop, and `D x y s` 20 times a second (every 50 ms) while you drive. `onWs()` reads them and stores the joystick in `joyX`, `joyY` and `joySpeed`. (In the simulator, the keyboard remote fills in the same three values.)
+
+`controlStep()` then does **skid-steer mixing**: left wheels = forward + turn, right wheels = forward − turn. If either side goes over 1, both are scaled down so the turn keeps its shape. Work one out: joystick fully forward and half right (y = 1, x = 0.5) gives left 1.5 and right 0.5. Both are divided by 1.5, so the left wheels go at 1 and the right at 0.33. That's a curve to the right.
+
+Now find the safety rules in the code. Each stop method you tested is a line here:
+
+| What you did | Where it is in the code |
+|---|---|
+| Let go of the joystick | The phone sends `D 0 0 …`, and the targets become 0 |
+| Turned the phone's Wi-Fi off | `CMD_TIMEOUT_MS`: no command for 300 ms → `disarm()` |
+| Locked the phone | The page sees it's hidden and sends `S`. If the connection drops, `WStype_DISCONNECTED` → `disarm()` as well. |
+| Pressed STOP | `S` → `disarm()` |
+| Hit the e-stop | Not in the code at all. It cuts the motor power directly. |
+
+**Try it:**
+
+1. `RAMP_PER_S` is how fast the wheels can speed up. Change 2.5 to 1.0, upload, and drive: starts become gentle, and stopping is still instant because the code skips the ramp when the target is 0. Put it back afterwards. (Try it in the simulator first: watch the RPM climb.)
+2. The phone page is a web page stored inside the sketch, in `INDEX_HTML` at the bottom. Find `--acc:#4cc2cc` in its `<style>` and change it to another colour, such as `#f0a948` (amber), to recolour the joystick knob. Upload, then reload the page on the phone.
+
+## ✅ Check
 
 <StageDone version={VERSION} stage={8}>it drives indoors from the phone and every one of the five stop methods works.</StageDone>

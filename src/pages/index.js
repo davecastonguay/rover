@@ -1,20 +1,42 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
+import {useTicks} from '@site/src/components/store';
+import {VERSION} from '@site/docs/_data/version';
+import {stages} from '@site/docs/_data/stages';
 import styles from './index.module.css';
 
-const cards = [
-  {to: '/book', title: 'Build book', text: 'The rover, the design decisions and the key numbers. Start here.'},
-  {to: '/book/shopping', title: 'Shopping list', text: 'Every part, the spec to check, where to buy it, and a tick box.'},
-  {to: '/book/stages/get-ready', title: 'Build stages', text: '11 stages in order, each ending with a test you must pass.'},
-  {to: '/book/wiring', title: 'Wiring', text: 'The diagram and every connection, ticked off as you go.'},
-  {to: '/book/firmware', title: 'Firmware', text: 'The ESP32 sketch with the phone joystick page built in.'},
-  {to: '/book/progress', title: 'Progress', text: 'Stages passed, parts ordered, wires connected.'},
-  {to: '/journal', title: 'Journal', text: 'What actually happened: measurements, problems, photos.'},
-  {to: '/evolution', title: 'Evolution', text: 'From V1 onward: every version and what changed.'},
-];
+// The first stage whose "Check" isn't ticked yet, from the ticks saved in this browser.
+function useNextStage() {
+  const {ticks} = useTicks(VERSION);
+  const next = stages.find((s) => !ticks['stage:' + s.n]);
+  const started = stages.some((s) => ticks['stage:' + s.n]);
+  return {next, started};
+}
 
 export default function Home() {
+  const {next, started} = useNextStage();
+  const cards = [
+    {
+      to: '/book/how-to',
+      title: 'Start here',
+      text: 'How the stages, the simulator and the workshop fit together.',
+    },
+    next
+      ? {
+          to: '/book/' + next.doc,
+          title: started ? 'Continue' : 'First stage',
+          text: `Stage ${next.n} · ${next.title}`,
+          primary: true,
+        }
+      : {to: '/book/stages/outdoor', title: 'All done', text: 'Every stage passed. That is JellyRover V1!', primary: true},
+    {
+      to: '/book/progress',
+      title: 'Progress',
+      text: 'Stages passed, parts ordered, wires connected.',
+    },
+  ];
+
   return (
     <Layout title="Home" description="Everything to build JellyRover, version by version.">
       <header className={styles.hero}>
@@ -22,28 +44,25 @@ export default function Home() {
           <p className={styles.eyebrow}>Father-and-son robotics build</p>
           <h1 className={styles.title}>JellyRover</h1>
           <p className={styles.lead}>
-            A four-wheel, phone-driven cargo rover on an aluminum frame. This site holds every step
-            and everything you need to know to build it, and it grows with each new version.
+            A four-wheel, phone-driven cargo rover on an aluminum frame. Rehearse each step in the
+            simulator, then build it for real. This site holds every step, and it grows with each
+            new version.
           </p>
-          <div className={styles.buttons}>
-            <Link className="button button--primary button--lg" to="/book">
-              Open the V1 build book
-            </Link>
-            <Link className="button button--secondary button--lg" to="/book/progress">
-              See progress
-            </Link>
-          </div>
         </div>
       </header>
       <main className="container margin-vert--xl">
         <div className={styles.grid}>
           {cards.map((c) => (
-            <Link key={c.to} to={c.to} className={styles.card}>
+            <Link key={c.title} to={c.to} className={c.primary ? `${styles.card} ${styles.primary}` : styles.card}>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </Link>
           ))}
         </div>
+        <p className={styles.more}>
+          Also: <Link to="/journal">the build journal</Link> · <Link to="/book/roadmap">future versions</Link> ·{' '}
+          <Link to="/evolution">evolution</Link>
+        </p>
       </main>
     </Layout>
   );

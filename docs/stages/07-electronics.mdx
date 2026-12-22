@@ -5,10 +5,52 @@ sidebar_label: "7 · Electronics"
 
 import StageDone from '@site/src/components/StageDone';
 import {VERSION} from '../_data/version';
+import SimFiles from '@site/src/components/SimFiles';
+import sketch from '!!raw-loader!@site/sim/lessons/stage7/stage7.ino';
+import startData from '@site/sim/lessons/stage7/diagram.json';
+import solutionData from '@site/sim/lessons/stage7/solution.json';
+
+export const start = JSON.stringify(startData, null, 2) + '\n';
+export const solution = JSON.stringify(solutionData, null, 2) + '\n';
 
 # Stage 7 · Electronics
 
-<div className="jr-meta">1–2 evenings · ESP32 on breakout, perfboard, wiring L1–L5, S1–S8, M1–M4, E1–E4</div>
+## You need
+
+- 1–2 evenings
+- ESP32 on breakout, perfboard, wiring L1–L5, S1–S8, M1–M4, E1–E4
+
+## 💻 Try it in the simulator
+
+Wire all four wheels and the battery divider virtually, then find which way each wheel really turns, the same job as steps 5–6 below.
+
+<SimFiles files={[
+  {name: 'sketch.ino', text: sketch},
+  {name: 'diagram.json', label: 'diagram.json (start)', text: start},
+  {name: 'solution.json', label: 'solution.json (if stuck)', text: solution},
+]} />
+
+Paste `sketch.ino` and the start `diagram.json` into your **JellyRover lessons** project, as in [stage 0](./00-get-ready.mdx#-set-up-the-simulator-once).
+
+FL is already wired from stage 5. Wire **RL, FR and RR the same way** (6 wires each), then the battery knob (3 wires), **21 wires** in all:
+
+| Wheel | PWM | DIR | A | B | Real wires |
+|---|---|---|---|---|---|
+| RL | 27 | 14 | VP (36) | VN (39) | S3, S4, E2 |
+| FR | 23 | 5 | 16 | 17 | S5, S6, E3 |
+| RR | 18 | 19 | 4 | 13 | S7, S8, E4 |
+
+Each chip also gets **GND → ESP32 GND** and **PWR → relay NO**. The battery knob stands in for the battery and its 100k/15k divider: **VCC → 3V3, GND → GND, SIG → 32**.
+
+**Try it:**
+
+1. The sketch's wheel table starts with every `invertMotor` and `invertEncoder` set to `false`, as if you didn't know which way anything turns. Press ▶ and type `t`. Each wheel runs in turn.
+2. Watch the screens. A wheel with an **orange** bar turns backward: flip its `invertMotor`, press ▶, run `t` again.
+3. Then read the counts: a wheel whose count goes **down** needs its `invertEncoder` flipped. One of the motors has its encoder wired "backwards" inside, like a real motor whose colours don't match the listing. Find it!
+4. When all four show green and count up, compare your table with the firmware's wheel table. The right-side motors face the other way, which is why they start inverted there.
+5. Type `b` and turn the knob. Set `BATT_CAL` so the reading matches what you expect, the same as you'll do with the multimeter.
+
+## 🔧 Build it
 
 1. Finish the perfboard: a 3V3 rail and a GND rail. Add 8 × 10 kΩ pull-ups (each encoder signal to 3V3), 4 × 10 kΩ pull-downs (each PWM line to GND), and screw terminals for the encoder wires. Add the battery divider (P13): 100 kΩ from the SW+ wire to a node, 15 kΩ and 0.1 µF from the node to GND, and the node to GPIO32. With the battery in, the node reads about battery voltage × 0.13, for example 2.5 V at 19.5 V.
 2. Mount the ESP32 breakout and the perfboard on the tray. Wire L1–L5 (logic power), then S1–S8 (driver signals), then M1–M4 (motors), then E1–E4 (encoders), ticking each line off in the [wiring table](../wiring.mdx).
@@ -17,12 +59,21 @@ import {VERSION} from '../_data/version';
 5. Direction test, from the Serial Monitor: `m 0 0.3` through `m 3 0.3`. Each wheel should turn **forward** (the top of the tire moving toward the front). If one goes backward, flip its `invertMotor` in the firmware's wheel table and re-upload.
 6. Encoder test: `z`, then `m 0 0.3`, then `c`. That wheel's count should go up. If it goes down, flip its `invertEncoder`. Repeat for all four.
 7. Set `COUNTS_PER_WHEEL_REV` to the number from stage 5. Set `BATT_CAL`: type `b`, compare with the multimeter on SW+, and use meter ÷ reading. Re-upload.
-8. Close the box. Your part before Christmas is done here.
+8. Close the box. If it hasn't arrived yet, the tray can stay on the bench until it does (see the [timeline](../timeline.md)).
 
-:::info Code tour
+## 📖 Read the code
 
-When this stage is done, read **Stop 3 · Encoders and the battery** in the [Code tour](../code-tour.mdx) together, and try its small change.
+In the real firmware, read **State**, **Battery**, and the first part of **Control loop**.
 
-:::
+Each encoder counts up as its wheel turns forward. `controlStep()` takes the change in count since the last step and turns it into RPM: counts ÷ counts per wheel turn × (60 ÷ time step). That's why `COUNTS_PER_WHEEL_REV` stays 0 until you've measured it: with 0, the code can't do the sum, so it reports 0 RPM.
+
+`readBattery()` reads the voltage on GPIO32, which is the battery seen through the 100 kΩ / 15 kΩ divider, and multiplies it back up by 115 ÷ 15. The line `battV = battV * 0.9f + v * 0.1f` is a **smoother**: each new reading only counts for 10%, so one noisy reading can't trigger a false low-battery cut.
+
+**Try it:**
+
+1. Work it out on paper first: with a 19.5 V battery, what voltage reaches the pin? (19.5 × 15 ÷ 115 ≈ 2.54 V.) Then check it with `b`, which prints both numbers.
+2. In `loop()`, find the LED line at the end. `(now / 600) % 2` blinks once every 1.2 s while disarmed. Change 600 to 150 and watch the blue LED.
+
+## ✅ Check
 
 <StageDone version={VERSION} stage={7}>with the wheels in the air, all four run forward on `m n 0.3`, all four counts go up, and the battery reading matches the meter within 0.2 V.</StageDone>

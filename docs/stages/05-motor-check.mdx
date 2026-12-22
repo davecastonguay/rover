@@ -5,10 +5,53 @@ sidebar_label: "5 · Motor check on the bench"
 
 import StageDone from '@site/src/components/StageDone';
 import {VERSION} from '../_data/version';
+import SimFiles from '@site/src/components/SimFiles';
+import sketch from '!!raw-loader!@site/sim/lessons/stage5/stage5.ino';
+import startData from '@site/sim/lessons/stage5/diagram.json';
+import solutionData from '@site/sim/lessons/stage5/solution.json';
+
+export const start = JSON.stringify(startData, null, 2) + '\n';
+export const solution = JSON.stringify(solutionData, null, 2) + '\n';
 
 # Stage 5 · Motor check on the bench
 
-<div className="jr-meta">One evening when the motors arrive · motors still loose, not on the frame · ESP32 on USB</div>
+## You need
+
+- One evening when the motors arrive
+- Motors still loose, not on the frame
+- ESP32 on USB
+
+## 💻 Try it in the simulator
+
+Wire one motor and its encoder virtually, and learn the bench commands you'll use for real.
+
+<SimFiles files={[
+  {name: 'sketch.ino', text: sketch},
+  {name: 'diagram.json', label: 'diagram.json (start)', text: start},
+  {name: 'solution.json', label: 'solution.json (if stuck)', text: solution},
+]} />
+
+Paste `sketch.ino` and the start `diagram.json` into your **JellyRover lessons** project, as in [stage 0](./00-get-ready.mdx#-set-up-the-simulator-once).
+
+The **Encoder Motor** chip stands in for one MDD10A channel, one motor and its encoder. Its little screen shows the wheel's RPM: a green bar means it pushes the rover forward, orange means backward, **OFF** means no motor power. The e-stop and relay from stage 4 are already wired. Draw these **6 wires**, the same as the real FL wheel:
+
+| From | To | Real wire |
+|---|---|---|
+| ESP32 25 | Chip PWM | S1: MDD10A #1 PWM1 |
+| ESP32 26 | Chip DIR | S2: MDD10A #1 DIR1 |
+| Chip A | ESP32 34 | E1: encoder yellow |
+| Chip B | ESP32 35 | E1: encoder green |
+| Chip GND | ESP32 GND | L3: common signal ground |
+| Chip PWR | Relay NO | P7: MOT+ to the driver |
+
+**Try it:**
+
+1. Press ▶ and type `t`. The sketch spins the motor and checks your wiring. It tells you exactly which wire to look at if something's wrong.
+2. `m 0 0.3` spins the wheel for 3 s, and `m 0 -0.3` the other way. `c` prints the count, `z` zeroes it. These are the same commands as the real firmware.
+3. Type `r` and read the RPM on the chip's screen. Work out counts per wheel turn = counts per second × 60 ÷ RPM. You should get about 2464, the number you'll measure for real in step 5 below.
+4. Flip the e-stop switch while the motor spins: the screen shows OFF.
+
+## 🔧 Build it
 
 1. Upload the [firmware](../firmware.mdx) to the ESP32 from the computer. Open Serial Monitor at 115200 baud with line ending "Newline". You should see "JellyRover V1 starting".
 2. Battery out. Connect GPIO25 → MDD10A #1 PWM1, GPIO26 → DIR1, and ESP32 GND → the MDD10A's GND pin. Connect one motor's red and white wires to M1A and M1B.
@@ -25,10 +68,20 @@ Record each motor's counts per turn and current in a [journal entry](/journal). 
 
 :::
 
-:::info Code tour
+## 📖 Read the code
 
-When this stage is done, read **Stop 2 · Motors and bench commands** in the [Code tour](../code-tour.mdx) together, and try its small change.
+In the real firmware, read **Pins**, then **Motors**, then **Serial bench commands**. Your simulator sketch had smaller versions of the same pieces.
 
-:::
+The `Wheel` table lists, for each wheel, the two pins that drive it (`pwm` and `dir`) and the two pins its encoder talks on (`encA`, `encB`). `setMotor()` takes a number from −1 (full reverse) to 1 (full forward). It sets the direction pin from the **sign** and the PWM pin from the **size**: 1023 is full power.
+
+`handleSerial()` reads one line from the Serial Monitor and looks at its first letter: `m` spins a wheel, `c` prints counts, `z` zeroes them, `b` prints the battery. That's how this stage's tests work.
+
+**Try it:**
+
+1. In `handleSerial()`, find `benchUntil = millis() + 3000;` and make the bench test last 1.5 seconds instead of 3. Upload and run `m 0 0.3`.
+2. Add your own command. Copy the `else if (line[0] == 'b') { … }` block, change `'b'` to `'h'`, and make it print a help line:
+   `Serial.println("m <wheel> <speed>, c, z, b, h");`
+
+## ✅ Check
 
 <StageDone version={VERSION} stage={5}>every motor runs both ways on command, its count goes up one way and down the other, and you've written down counts per turn and current.</StageDone>

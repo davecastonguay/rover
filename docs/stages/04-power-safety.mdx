@@ -5,10 +5,68 @@ sidebar_label: "4 · Power and safety"
 
 import StageDone from '@site/src/components/StageDone';
 import {VERSION} from '../_data/version';
+import SimFiles from '@site/src/components/SimFiles';
+import sketch from '!!raw-loader!@site/sim/lessons/stage4/stage4.ino';
+import startData from '@site/sim/lessons/stage4/diagram.json';
+import solutionData from '@site/sim/lessons/stage4/solution.json';
+
+export const start = JSON.stringify(startData, null, 2) + '\n';
+export const solution = JSON.stringify(solutionData, null, 2) + '\n';
 
 # Stage 4 · Power and safety
 
-<div className="jr-meta">One weekend day · the most careful stage · wiring P1–P13, C1–C4 · no ESP32 or motors connected yet</div>
+## You need
+
+- One weekend day
+- The most careful stage
+- Wiring P1–P13, C1–C4
+- No ESP32 or motors connected yet
+
+## 💻 Try it in the simulator
+
+Wire the e-stop and the relay virtually first, and see the e-stop cut motor power **without the ESP32**.
+
+<SimFiles files={[
+  {name: 'sketch.ino', text: sketch},
+  {name: 'diagram.json', label: 'diagram.json (start)', text: start},
+  {name: 'solution.json', label: 'solution.json (if stuck)', text: solution},
+]} />
+
+Paste `sketch.ino` and the start `diagram.json` into your **JellyRover lessons** project, as in [stage 0](./00-get-ready.mdx#-set-up-the-simulator-once).
+
+| In the simulator | Stands in for |
+|---|---|
+| Slide switch | The mushroom e-stop (NC contact) |
+| Relay module | The 40 A relay |
+| Red MOT+ LED | Motor power after the relay (the MOT+ bus) |
+| ESP32 5V pin | The 12 V buck that feeds the e-stop |
+
+The board LED from stage 0 is already wired. Draw these **8 wires**:
+
+| From | To | Real wire |
+|---|---|---|
+| Switch pin 1 | ESP32 5V | C1: buck 12 V + to the e-stop |
+| Switch pin 3 | ESP32 GND | (simulator only: makes "pressed" a clean off) |
+| Switch pin 2 (middle) | Relay IN | C2: e-stop to relay pin 86 |
+| Relay VCC | ESP32 5V | Relay coil + |
+| Relay GND | ESP32 GND | C3: relay pin 85 to buck − |
+| Relay COM | ESP32 5V | P5: SW+ to relay pin 30 |
+| Relay NO | MOT+ LED long leg (A) | P6: relay pin 87 to the MOT+ bus |
+| MOT+ LED short leg (C) | ESP32 GND | |
+
+**Try it:**
+
+1. Press ▶. Switch to the **left** = e-stop released: MOT+ lights up. **Right** = pressed: MOT+ goes out.
+2. Type `x` in the Serial Monitor. The ESP32 freezes like a crash, and its LED stops blinking. Flip the switch again: MOT+ still goes on and off. That's why the real e-stop switches a relay instead of telling the ESP32: it works even if the code crashes.
+
+## 🔧 Build it
+
+:::note Box not here yet?
+
+Build everything on the tray (step 1) on the bench, outside the box. Do steps 2–8 with the tray on the bench. Lower the tray into the box when it arrives, and run P3/P4 and the e-stop cable through the glands then. Recheck step 4 (no shorts) after moving it.
+
+:::
+
 
 1. Cut the plywood tray for inside the box (about 230 × 160 mm). Mount both MDD10As on the tray with M3 nylon standoffs, then the two bucks, the relay socket and the three WAGO buses (SW+, MOT+, GND), using the layout under [Inside the box](../wiring.mdx#inside-the-box-layout).
 2. Wire P1–P12 from the [wiring table](../wiring.mdx). Crimp a ferrule on every end that goes into a screw terminal. Leave the motors disconnected.
@@ -24,5 +82,7 @@ import {VERSION} from '../_data/version';
 Remove the battery whenever you change wiring. A DeWalt pack can deliver well over 50 A into a short, which melts wire instantly, and that's why the fuse is right at the adapter.
 
 :::
+
+## ✅ Check
 
 <StageDone version={VERSION} stage={4}>the master switch kills everything, the e-stop kills MOT+, and the bucks read 12.0 V and 5.1 V.</StageDone>
