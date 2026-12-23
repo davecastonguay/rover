@@ -330,7 +330,7 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
-  Serial.println("\nJellyRover V1 startingggg");
+  Serial.println("\nJellyRover V1 starting");
 
   ESP32Encoder::useInternalWeakPullResistors = puType::none;  // external 10k pull-ups
   for (int i = 0; i < 4; i++) {
