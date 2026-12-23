@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 import {useTicks} from './store';
 
 const fmt = (v) => '$' + v.toLocaleString('en-CA', {maximumFractionDigits: 0});
@@ -57,6 +58,9 @@ export default function PartsList({parts, version}) {
                   <label htmlFor={id}>{it.n}</label>
                   {it.crit && <span className="jr-tag crit">critical</span>}
                   {it.opt && <span className="jr-tag">optional</span>}
+                  <Link className="jr-whatis" to={'/book/parts-guide#' + it.id} title="What is this part and what is it for?">
+                    what is it?
+                  </Link>
                 </td>
                 <td className="num">{it.q}</td>
                 <td className="num">{fmt(it.q * it.p)}</td>

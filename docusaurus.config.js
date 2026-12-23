@@ -79,6 +79,7 @@ const config = {
         logo: {alt: 'JellyRover', src: 'img/favicon.svg'},
         items: [
           {type: 'docSidebar', sidebarId: 'book', position: 'left', label: 'Build book'},
+          {type: 'doc', docId: 'shopping', position: 'left', label: 'Parts'},
           {type: 'doc', docId: 'progress', position: 'left', label: 'Progress'},
           {to: '/journal', label: 'Journal', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right'},
@@ -94,6 +95,7 @@ const config = {
               {label: 'Overview', to: '/book'},
               {label: 'How to follow', to: '/book/how-to'},
               {label: 'Shopping list', to: '/book/shopping'},
+              {label: "What's this part?", to: '/book/parts-guide'},
               {label: 'Build stages', to: '/book/stages/get-ready'},
               {label: 'Wiring', to: '/book/wiring'},
             ],

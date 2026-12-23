@@ -11,9 +11,9 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Buy',
-      collapsed: true,
-      items: ['shopping', 'tools'],
+      label: 'Parts and tools',
+      collapsed: false,
+      items: ['shopping', 'parts-guide', 'tools'],
     },
     {
       type: 'category',

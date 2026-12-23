@@ -60,7 +60,8 @@ export default function Home() {
           ))}
         </div>
         <p className={styles.more}>
-          Also: <Link to="/journal">the build journal</Link> · <Link to="/book/roadmap">future versions</Link> ·{' '}
+          Also: <Link to="/book/shopping">shopping list</Link> · <Link to="/book/parts-guide">what's this part?</Link> ·{' '}
+          <Link to="/journal">the build journal</Link> · <Link to="/book/roadmap">future versions</Link> ·{' '}
           <Link to="/evolution">evolution</Link>
         </p>
       </main>

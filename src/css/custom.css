@@ -159,3 +159,6 @@ h1 { font-weight: 800; }
 .jr-thumb .pic svg .tire.new, .jr-thumb .pic svg .estop.new, .jr-thumb .pic svg .post.new { fill: var(--jr-warn); }
 .jr-thumb .pic svg path.new { fill: none; stroke: var(--jr-warn); }
 .jr-thumb .num { font-family: var(--ifm-font-family-monospace); font-size: .75rem; }
+
+/* "what is it?" link next to each part on the shopping list */
+.jr-whatis { margin-left: 6px; font-size: .75rem; white-space: nowrap; }
