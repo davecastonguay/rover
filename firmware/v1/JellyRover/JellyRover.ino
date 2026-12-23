@@ -1,5 +1,5 @@
 // =====================================================================
-//  JellyRover V1 firmware  (ESP32-WROOM-32 DevKitC, Arduino-ESP32 core 3.x)
+//  JellyRover V1 firmware  (ESP32-WROOM-32 DevKitC, Arduino-ESP32 core 3.x or 4.x)
 //
 //  What it does
 //   - Creates a Wi-Fi network "JellyRover". Join it on the iPhone and open
@@ -330,7 +330,7 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
-  Serial.println("\nJellyRover V1 starting");
+  Serial.println("\nJellyRover V1 startingggg");
 
   ESP32Encoder::useInternalWeakPullResistors = puType::none;  // external 10k pull-ups
   for (int i = 0; i < 4; i++) {

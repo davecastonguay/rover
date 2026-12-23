@@ -4,7 +4,7 @@
 #define WOKWI_SIM
 
 // =====================================================================
-//  JellyRover V1 firmware  (ESP32-WROOM-32 DevKitC, Arduino-ESP32 core 3.x)
+//  JellyRover V1 firmware  (ESP32-WROOM-32 DevKitC, Arduino-ESP32 core 3.x or 4.x)
 //
 //  What it does
 //   - Creates a Wi-Fi network "JellyRover". Join it on the iPhone and open
