@@ -144,16 +144,17 @@ export const W = [
 ];
 
 // Rover view cables: [id, kind, comps, points, wire, note]
+const CAB = 'The motor’s own cable, extended by soldering each wire with heat-shrink. Make the joints outside the box, before the gland.';
 export const R = [
-  ['P1','bat',['adapter','xt','fuse10'],[[424,640],[424,606],[352,606]],'14 AWG','Adapter + through the XT60 to the 10 A fuse.'],
-  ['P2','bat',['fuse10','msw'],[[316,606],[306,606],[306,690]],'14 AWG red','About 15 cm.'],
-  ['P3','bat',['msw','gBat'],[[290,716],[272,716],[272,588],[326,588],[326,568]],'14 AWG red','Into the box through the PG9 gland, to the SW+ bus.'],
-  ['P4','gnd',['adapter','xt','gBat'],[[396,640],[396,582],[334,582],[334,568]],'14 AWG black','Adapter − through the XT60 and the PG9 gland to the GND bus.'],
-  ['C1','ctl',['estop','gEs'],[[470,600],[530,600],[530,568]],'22 AWG, 2-core','The e-stop cable carries C1 and C2 between the box and the cargo deck.'],
-  ['FL cable','cab',['mFL','gFL'],[[300,236],[300,264],[244,264],[244,401],[260,401]],'6-wire motor cable','Up through the 16 mm deck hole, then into the left-front gland.'],
-  ['RL cable','cab',['mRL','gRL'],[[300,664],[300,636],[244,636],[244,481],[260,481]],'6-wire motor cable','Up through the rear-left deck hole into the left-rear gland.'],
-  ['FR cable','cab',['mFR','gFR'],[[520,236],[520,264],[576,264],[576,401],[560,401]],'6-wire motor cable','Up through the deck hole into the right-front gland.'],
-  ['RR cable','cab',['mRR','gRR'],[[520,664],[520,636],[576,636],[576,481],[560,481]],'6-wire motor cable','Up through the deck hole into the right-rear gland.'],
+  ['P1','bat',['adapter','xt','fuse10'],[[424,640],[424,606],[352,606]],'14 AWG','Adapter + through the XT60 to the 10 A fuse.','Adapter lead soldered into the female XT60 (heat-shrink). The male XT60 is soldered to the fuse-holder lead. Unplug here.'],
+  ['P2','bat',['fuse10','msw'],[[316,606],[306,606],[306,690]],'14 AWG red','About 15 cm.','Fuse-holder lead soldered to the 14 AWG wire (heat-shrink). Crimped ring or spade terminal on switch terminal 1.'],
+  ['P3','bat',['msw','gBat'],[[290,716],[272,716],[272,588],[326,588],[326,568]],'14 AWG red','Into the box through the PG9 gland, to the SW+ bus.','Ring or spade terminal on switch terminal 2. WAGO lever on the SW+ bus inside the box.'],
+  ['P4','gnd',['adapter','xt','gBat'],[[396,640],[396,582],[334,582],[334,568]],'14 AWG black','Adapter − through the XT60 and the PG9 gland to the GND bus.','Adapter lead soldered into the female XT60. The male XT60 is soldered to the black wire. WAGO lever on the GND bus.'],
+  ['C1','ctl',['estop','gEs'],[[470,600],[530,600],[530,568]],'22 AWG, 2-core','The e-stop cable carries C1 and C2 between the box and the cargo deck.','Screw terminals on the e-stop contact block, with ferrules. Inside the box, see C1 and C2.'],
+  ['FL cable','cab',['mFL','gFL'],[[300,236],[300,264],[244,264],[244,401],[260,401]],'6-wire motor cable','Up through the 16 mm deck hole, then into the left-front gland.',CAB],
+  ['RL cable','cab',['mRL','gRL'],[[300,664],[300,636],[244,636],[244,481],[260,481]],'6-wire motor cable','Up through the rear-left deck hole into the left-rear gland.',CAB],
+  ['FR cable','cab',['mFR','gFR'],[[520,236],[520,264],[576,264],[576,401],[560,401]],'6-wire motor cable','Up through the deck hole into the right-front gland.',CAB],
+  ['RR cable','cab',['mRR','gRR'],[[520,664],[520,636],[576,636],[576,481],[560,481]],'6-wire motor cable','Up through the deck hole into the right-rear gland.',CAB],
 ];
 
 // First build: no encoders, a breadboard instead of the perfboard.
@@ -431,11 +432,32 @@ export function highlight(svg, sel) {
   svg.querySelectorAll('.c').forEach(g => g.classList.toggle('on', comps.has(g.dataset.c)));
 }
 
-const row = (id, k, here, there, wire, note) =>
-  `<tr class="k-${k}"><td><i></i>${esc(id)}</td><td>${here ? esc(here) + ' → ' : ''}${esc(there)}<div class="note">${esc(wire)}${note ? ' · ' + esc(note) : ''}</div></td></tr>`;
+// How each wire end is connected, from the kind of part it lands on.
+const cap = t => t[0].toUpperCase() + t.slice(1);
+export function howEnd(p, far) {
+  const comp = compOf(p), pin = p.split('.')[1];
+  if (comp === 'swb' || comp === 'motb' || comp === 'gndb') return 'WAGO lever: strip 11 mm, push in, close the lever';
+  if (comp === 'mdd1' || comp === 'mdd2') return /^(VB|M)/.test(pin) ? 'screw terminal, with a crimped ferrule' : 'female jumper (Dupont) on the header pin';
+  if (comp === 'esp') return 'breakout screw terminal (ferrule on stranded wire)';
+  if (comp === 'buck12' || comp === 'buck5') return 'soldered to the pad (or its screw terminal, if it has one)';
+  if (comp === 'rly') return pin === '30' || pin === '87' ? 'the relay socket’s own lead, straight in' : 'solder splice to the socket lead, heat-shrink';
+  if (comp === 'fuse2') return pin === 'in' ? 'soldered to the fuse-holder lead, heat-shrink' : 'both buck wires soldered onto the fuse-holder lead, heat-shrink';
+  if (comp === 'perf') return /^(FL|RL|FR|RR)[+\-ab]$/.test(pin) ? 'perfboard screw terminal' : 'soldered to the perfboard';
+  if (comp === 'bb') return 'pushed into the breadboard (solid wire or jumper pin)';
+  if (comp[0] === 'g') {
+    if (far && far[0] === 'm') return 'motor wire, extended by soldering outside the box (heat-shrink), through the gland';
+    if (far === 'msw') return 'ring or spade terminal on the master switch, through the gland';
+    if (far === 'adapter') return 'XT60 at the adapter, through the gland';
+    if (far === 'estop') return 'screw terminal on the e-stop contact (ferrule), through the gland';
+  }
+  return '';
+}
+const row = (id, k, here, there, wire, note, how) =>
+  `<tr class="k-${k}"><td><i></i>${esc(id)}</td><td>${here ? esc(here) + ' → ' : ''}${esc(there)}<div class="note">${esc(wire)}${note ? ' · ' + esc(note) : ''}</div>${how ? `<div class="how">${how}</div>` : ''}</td></tr>`;
+const how2 = (l1, t1, l2, t2) => `<b>${l1}:</b> ${esc(cap(t1))}. <b>${l2}:</b> ${esc(cap(t2))}.`;
 
 export function panelHTML(sel, ver, guide) {
-  if (!sel) return `<h3>Tap a part or a wire</h3><p class="empty">Its details show here: where it sits, what it does, and every wire that touches it, with the wire IDs from the wiring table.</p><p class="empty">Or pick a part from the list below the drawing.</p>`;
+  if (!sel) return `<h3>Tap a part or a wire</h3><p class="empty">Its details show here: where it sits, what it does, and every wire that touches it, with the wire IDs from the wiring table and how each end is connected (WAGO lever, screw terminal, solder, XT60, jumper…).</p><p class="empty">Or pick a part from the list below the drawing.</p>`;
   const WS = wiresFor(ver);
   let h = '';
   if (sel.t === 'c') {
@@ -445,25 +467,25 @@ export function panelHTML(sel, ver, guide) {
     if (c.only && c.only !== ver) h += `<p class="note">Not used in this version: switch to “${esc(VERSIONS[c.only])}”.</p>`;
     if (c.part) h += `<p><a href="${guide}${c.part}">What is it? (parts guide)</a></p>`;
     const rows = [];
-    for (const r of R.filter(r => r[2].includes(sel.id))) rows.push(row(r[0], r[1], '', r[2].filter(x => x !== sel.id).map(x => C[x].n).join(', '), r[4], r[5]));
+    for (const r of R.filter(r => r[2].includes(sel.id))) rows.push(row(r[0], r[1], '', r[2].filter(x => x !== sel.id).map(x => C[x].n).join(', '), r[4], r[5], '<b>How:</b> ' + esc(r[6])));
     for (const w of WS.filter(w => [compOf(w[2]), compOf(w[3]), w[7]].includes(sel.id))) {
       const [id, k, a, b, , wire, note, far] = w;
-      let here = '', there;
-      if (sel.id === far) there = pinLabel(b);
-      else if (compOf(a) === sel.id) { here = pinMap[a].lab; there = pinLabel(b) + (far && compOf(b).startsWith('g') ? ' → ' + C[far].n : ''); }
-      else { here = pinMap[b].lab; there = pinLabel(a) + (far ? ' (from ' + C[far].n + ')' : ''); }
-      rows.push(row(id, k, here, there, wire, note));
+      let here = '', there, hw;
+      if (sel.id === far) { there = pinLabel(b); hw = how2('This end', howEnd(a, far), 'Box end', howEnd(b)); }
+      else if (compOf(a) === sel.id) { here = pinMap[a].lab; there = pinLabel(b) + (far && compOf(b).startsWith('g') ? ' → ' + C[far].n : ''); hw = how2('Here', howEnd(a, far), 'Other end', howEnd(b, far)); }
+      else { here = pinMap[b].lab; there = pinLabel(a) + (far ? ' (from ' + C[far].n + ')' : ''); hw = how2('Here', howEnd(b, far), 'Other end', howEnd(a, far)); }
+      rows.push(row(id, k, here, there, wire, note, hw));
     }
-    if (sel.id === 'diode') rows.push(row('C4', 'ctl', '', 'Across relay pins 86 (stripe) and 85', '–', 'Fit it at the relay socket.'));
-    if (ver === 'first' && (MOTORS[sel.id] || Object.values(MOTORS).includes(sel.id))) rows.push(row('E', 'enc', '', 'Encoder wires (blue, black, yellow, green): not used in the first build', 'Fold them back and tape the ends', 'They connect to the perfboard in the final build.'));
+    if (sel.id === 'diode') rows.push(row('C4', 'ctl', '', 'Across relay pins 86 (stripe) and 85', '–', 'Fit it at the relay socket.', '<b>How:</b> soldered across the 86 and 85 socket leads, with heat-shrink over it.'));
+    if (ver === 'first' && (MOTORS[sel.id] || Object.values(MOTORS).includes(sel.id))) rows.push(row('E', 'enc', '', 'Encoder wires (blue, black, yellow, green): not used in the first build', 'Fold them back and tape the ends', 'They connect to the perfboard in the final build.', '<b>How:</b> taped back, not connected.'));
     if (rows.length) h += `<table><tbody>${rows.join('')}</tbody></table>`;
   } else {
     const segs = WS.filter(w => w[0] === sel.id), rs = R.filter(r => r[0] === sel.id);
     const first = segs[0] || rs[0];
     if (!first) return '';
     h += `<h3>Wire ${esc(sel.id)}</h3><span class="where">${esc(K[first[1]])}</span>`;
-    const rows = rs.map(r => row(r[0], r[1], '', r[2].map(x => C[x].n).join(' → '), r[4], r[5]))
-      .concat(segs.map(w => row(w[0], w[1], pinLabel(w[2]), pinLabel(w[3]), w[5], w[6])));
+    const rows = rs.map(r => row(r[0], r[1], '', r[2].map(x => C[x].n).join(' → '), r[4], r[5], '<b>How:</b> ' + esc(r[6])))
+      .concat(segs.map(w => row(w[0], w[1], pinLabel(w[2]), pinLabel(w[3]), w[5], w[6], how2('From', howEnd(w[2], w[7]), 'To', howEnd(w[3], w[7])))));
     h += `<table><tbody>${rows.join('')}</tbody></table>`;
   }
   return h + `<button class="clear" data-clear="1">Clear selection</button>`;

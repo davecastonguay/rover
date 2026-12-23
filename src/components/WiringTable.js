@@ -8,14 +8,14 @@ export default function WiringTable({rows, version}) {
   return (
     <table className="jr-table">
       <thead>
-        <tr><th></th><th>ID</th><th>From</th><th>To</th><th>Wire</th><th>Notes</th></tr>
+        <tr><th></th><th>ID</th><th>From</th><th>To</th><th>Wire</th><th>How it connects</th><th>Notes</th></tr>
       </thead>
       <tbody>
         {rows.map((r, i) => {
           if (r.g)
             return (
               <tr className="group" key={'g' + i}>
-                <td colSpan={6} dangerouslySetInnerHTML={{__html: r.g}} />
+                <td colSpan={7} dangerouslySetInnerHTML={{__html: r.g}} />
               </tr>
             );
           const id = 'wire:' + r.id;
@@ -34,6 +34,7 @@ export default function WiringTable({rows, version}) {
               <td>{r.from}</td>
               <td>{r.to}</td>
               <td>{r.wire}</td>
+              <td>{r.how || ''}</td>
               <td dangerouslySetInnerHTML={{__html: r.notes || ''}} />
             </tr>
           );

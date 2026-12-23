@@ -35,6 +35,21 @@ The MDD10A terminal names in the table (VB+, VB−, M1A, M1B, PWM1, DIR1, GND) f
 - Leave a drip loop under each gland, with the cable dipping below the hole before it rises, so water drips off instead of running in.
 - Keep the ESP32's USB port reachable for flashing, near the lid.
 
+## How connections are made
+
+The **How it connects** column above says this for every wire. There are six kinds:
+
+| Kind | Where | How |
+|---|---|---|
+| **WAGO lever** | The SW+, MOT+ and GND buses | Strip 11 mm, push the wire in, close the lever. No tools. |
+| **Screw terminal + ferrule** | MDD10A power and motor terminals, ESP32 breakout, e-stop contacts, perfboard encoder terminals | Crimp a ferrule on stranded wire, push it in, tighten. Tug to check. |
+| **Solder + heat-shrink** | Buck pads, fuse-holder leads, relay coil leads (86/85), the diode, motor-wire extensions, the perfboard | Slide heat-shrink on first, twist or tin, solder, shrink. |
+| **XT60 plug** | Between the battery adapter and the rest | Solder each wire into its cup, heat-shrink. Female (shrouded) half on the adapter, because that side is live. The only place you unplug power. |
+| **Ring or spade terminal** | The master switch | Crimp it on, then screw or push it onto the switch terminal. |
+| **Jumper or breadboard** | MDD10A signal header (female Dupont jumpers); first-build breadboard | Push on or push in. Tape them down so bumps can't pull them off. |
+
+The interactive [wiring layout](./wiring-layout.mdx) shows the same thing for each end when you tap a wire.
+
 ## Wire gauges, fusing and connectors
 
 - 14 AWG from the battery to the fuse, switch, relay and driver inputs. 18 AWG to the motors and bucks. 22 AWG for signals.
