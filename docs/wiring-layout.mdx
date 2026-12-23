@@ -1,0 +1,35 @@
+---
+title: Wiring layout
+hide_table_of_contents: true
+description: An interactive drawing of every part, connector and wire on JellyRover V1, where each one sits, in the first build (no encoders, breadboard) and the final build.
+---
+
+import WiringLayout from '@site/src/components/WiringLayout';
+
+# Wiring layout
+
+This page shows where every part sits: outside the box, through the glands, on the tray inside the box, or up on the cargo deck. Tap a part to light up every wire it touches, or tap a wire to see both of its ends. The IDs (P3, C2, S5…) match the [wiring table](./wiring.mdx).
+
+There are two versions of the inside of the box:
+
+- **First build: no encoders.** The motors' encoder wires aren't connected yet, so you need no perfboard. A half-size **breadboard** holds the 4 pull-downs on the PWM lines and the battery divider. The firmware drives without encoders as it ships (`COUNTS_PER_WHEEL_REV = 0`, `USE_PID = false`), so this is enough for stages 7 and 8.
+- **Final: with encoders.** The perfboard replaces the breadboard and adds the encoder terminals and their pull-ups. Speed control in [stage 9](./stages/09-speed-control.mdx) needs this.
+
+Everything outside the breadboard or perfboard is the same in both versions: power, e-stop, drivers, motors and the ESP32.
+
+<WiringLayout view="box" version="first" />
+
+## Moving from the first build to the final build
+
+Do this before [stage 9](./stages/09-speed-control.mdx), with the battery out.
+
+1. Build the perfboard as in [stage 7](./stages/07-electronics.mdx), step 1.
+2. Move the 4 PWM pull-downs and the battery divider from the breadboard to the perfboard. Rewire S1, S3, S5, S7, L5 and P13 to their perfboard spots, and add L4 (3V3).
+3. Untape the motors' encoder wires and connect them: E-pwr to the 3V3 and GND rails, E1–E4 to the encoder terminals, then from the perfboard to their ESP32 pins.
+4. Do stage 7's encoder test (step 6) and set `COUNTS_PER_WHEEL_REV` (step 7).
+
+:::note Drawn from the build book
+
+The drawings follow the layout under [Inside the box](./wiring.mdx#inside-the-box-layout) and the wiring table, not exact sizes. Terminal order on your MDD10A and buck boards may differ, so match them by the printed labels. Wire colours in the drawing show what a wire carries, not its insulation colour.
+
+:::

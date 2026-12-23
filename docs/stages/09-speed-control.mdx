@@ -28,6 +28,12 @@ In your stage 8 simulator project, near the top of `sketch.ino`:
 
 ## 🔧 Build it
 
+:::note Built the first version without encoders?
+
+Speed control needs the encoders. First [move to the final build](../wiring-layout.mdx#moving-from-the-first-build-to-the-final-build): perfboard, encoder wires, then stage 7's encoder test.
+
+:::
+
 1. Measure the maximum wheel speed. With the wheels in the air and a full battery, type `z`, then `m 0 1.0`, then after it stops, `c`. Max RPM = count ÷ COUNTS_PER_WHEEL_REV ÷ 3 × 60. Expect about 85. Put a slightly lower round number in `MAX_WHEEL_RPM`.
 2. Set `USE_PID = true` and re-upload. The phone page now shows each wheel's RPM.
 3. Drive straight across the floor at 60%. If it still drifts, or the wheels shudder, adjust: shuddering means lower KP and KI by half; sluggish or drifting means raise KI by half. Change one at a time.

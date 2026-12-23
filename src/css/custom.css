@@ -162,3 +162,98 @@ h1 { font-weight: 800; }
 
 /* "what is it?" link next to each part on the shopping list */
 .jr-whatis { margin-left: 6px; font-size: .75rem; white-space: nowrap; }
+
+/* Wiring layout (src/components/WiringLayout.js) */
+.jr-wl {
+  --bg: var(--jr-bg); --paper: var(--jr-paper); --ink: var(--jr-ink); --mut: var(--jr-muted); --line: var(--jr-line);
+  --acc: var(--jr-accent); --accs: var(--jr-accent-soft); --warn: var(--jr-warn); --warns: var(--jr-warn-soft);
+  --alu: var(--jr-alu); --wood: #e8d4b4; --dark: var(--jr-dark); --pcb: #e3f0e6; --pcbl: #3f7d4e; --term: #2f7d4b;
+  --k-bat: #d1342f; --k-mot: #a3236f; --k-gnd: #2a2f2e; --k-ctl: #d07400; --k-v5: #6c45c9; --k-v33: #1f66c9; --k-sig: #0b8a94; --k-enc: #2f8a3a; --k-cab: #68716f;
+  margin: 1rem 0 2rem;
+}
+[data-theme='dark'] .jr-wl {
+  --wood: #4a3c2a; --pcb: #1c3324; --pcbl: #6fbf82; --term: #2c6e45;
+  --k-bat: #ff6b62; --k-mot: #f07ac0; --k-gnd: #c9d2cf; --k-ctl: #f0a948; --k-v5: #b39cff; --k-v33: #78acff; --k-sig: #4cc2cc; --k-enc: #7bcf86; --k-cab: #8f9b98;
+}
+.jr-wl button { font-family: var(--ifm-font-family-base); color: var(--ink); cursor: pointer; }
+.jr-wl button:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+.jr-wl-tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 2px solid var(--acc); }
+.jr-wl-tabs button { font-weight: 600; font-size: 15px; border: 0; border-radius: 8px 8px 0 0; padding: 10px 16px; min-height: 44px; background: var(--accs); }
+.jr-wl-tabs button[aria-selected='true'] { background: var(--acc); color: #fff; }
+[data-theme='dark'] .jr-wl-tabs button[aria-selected='true'] { color: #111816; }
+.jr-wl-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0 10px; }
+.jr-wl-seg { display: flex; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; width: 100%; max-width: 560px; }
+.jr-wl-seg button { flex: 1; font-weight: 600; font-size: 14px; min-height: 44px; border: 0; background: var(--paper); padding: 6px 10px; }
+.jr-wl-seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.jr-wl-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; padding: 5px 10px; min-height: 34px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); }
+.jr-wl-chip i { width: 20px; height: 4px; border-radius: 2px; background: var(--c); }
+.jr-wl-chip[aria-pressed='false'] { opacity: .45; }
+.jr-wl-chip[aria-pressed='false'] i { background: var(--line); }
+.jr-wl-zoom { margin-left: auto; display: flex; gap: 4px; }
+.jr-wl-zoom button { font-family: var(--ifm-font-family-monospace); font-weight: 600; min-width: 44px; min-height: 34px; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; }
+.jr-wl-zoom button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.jr-wl-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 1300px) { .jr-wl-main { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .jr-wl-info { position: sticky; top: 72px; } }
+.jr-wl-stage { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: auto; max-height: 85vh; }
+.jr-wl-stage svg { display: block; width: 100%; height: auto; }
+.jr-wl-stage[data-z='2'] svg { width: 200%; }
+.jr-wl-stage[data-z='3'] svg { width: 300%; }
+.jr-wl-hint { font-size: 13px; color: var(--mut); margin: 6px 2px 0; }
+.jr-wl-info { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.jr-wl-info h3 { margin: 0; font-size: 1.3rem; }
+.jr-wl-info .where { display: inline-block; font-family: var(--ifm-font-family-monospace); font-size: 12px; background: var(--accs); color: var(--acc); border-radius: 99px; padding: 2px 9px; margin: 6px 0; }
+.jr-wl-info p { margin: 4px 0 8px; font-size: 15px; }
+.jr-wl-info table { display: table; width: 100%; font-size: 13px; margin: 0; }
+.jr-wl-info td { border: 0; border-top: 1px solid var(--line); padding: 5px 4px; vertical-align: top; }
+.jr-wl-info tr { background: none !important; }
+.jr-wl-info td:first-child { font-family: var(--ifm-font-family-monospace); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.jr-wl-info td i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 5px; }
+.jr-wl-info .note { color: var(--mut); font-size: 12px; }
+.jr-wl-info .empty { color: var(--mut); }
+.jr-wl-info button.clear { font-size: 13px; border: 1px solid var(--line); background: none; border-radius: 8px; padding: 6px 10px; min-height: 36px; margin-top: 10px; }
+.jr-wl-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 18px; }
+.jr-wl-group { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.jr-wl-group h4 { margin: 0 0 6px; }
+.jr-wl-group button { display: flex; width: 100%; text-align: left; justify-content: space-between; gap: 8px; font-size: 14px; background: none; border: 0; border-top: 1px solid var(--line); padding: 8px 2px; min-height: 40px; }
+.jr-wl-group button span { color: var(--mut); font-size: 12px; text-align: right; }
+.jr-wl-group button:hover { color: var(--acc); }
+.jr-wl svg text { font-family: var(--ifm-font-family-monospace); font-size: 12px; fill: var(--ink); }
+.jr-wl svg .t-s { font-size: 10.5px; fill: var(--mut); }
+.jr-wl svg .t-b { font-family: var(--ifm-heading-font-family); font-stretch: 85%; font-weight: 700; font-size: 16px; }
+.jr-wl svg .t-h { font-family: var(--ifm-heading-font-family); font-stretch: 85%; font-weight: 800; font-size: 15px; fill: var(--mut); }
+.jr-wl svg .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+.jr-wl svg .wall { fill: none; stroke: var(--ink); stroke-width: 3; }
+.jr-wl svg .tray { fill: var(--wood); stroke: var(--dark); stroke-width: 1; }
+.jr-wl svg .brd { fill: var(--pcb); stroke: var(--pcbl); stroke-width: 1.5; }
+.jr-wl svg .bbd { fill: var(--paper); stroke: var(--mut); stroke-width: 1.5; }
+.jr-wl svg .blk { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.jr-wl svg .wg { fill: var(--warns); stroke: var(--warn); stroke-width: 1.4; }
+.jr-wl svg .term { fill: var(--term); }
+.jr-wl svg .pin { fill: var(--paper); stroke: var(--dark); stroke-width: 1; }
+.jr-wl svg .pin.used { fill: var(--ink); stroke: var(--ink); }
+.jr-wl svg .gland { fill: var(--dark); stroke: var(--paper); stroke-width: 2; }
+.jr-wl svg .alu { fill: var(--alu); stroke: var(--dark); stroke-width: 1; }
+.jr-wl svg .deck { fill: var(--wood); stroke: var(--dark); stroke-width: 1; }
+.jr-wl svg .tire { fill: var(--dark); opacity: .85; }
+.jr-wl svg .hid { fill: none; stroke: var(--acc); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.jr-wl svg .cargo { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 10 5; }
+.jr-wl svg .hole { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.jr-wl svg .lead, .jr-wl svg .dim { stroke: var(--mut); stroke-width: 1; fill: none; }
+.jr-wl svg .estop { fill: var(--k-bat); }
+.jr-wl svg .gnd-line { stroke: var(--line); stroke-width: 2; }
+.jr-wl svg .w path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.jr-wl svg .w .ln { stroke: var(--c); stroke-width: 2; }
+.jr-wl svg .w.thick .ln { stroke-width: 3.6; }
+.jr-wl svg .w .hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; cursor: pointer; }
+.jr-wl svg .c { cursor: pointer; }
+.jr-wl svg .c:hover > .body { stroke-width: 2.6; }
+.jr-wl svg .w:hover .ln { stroke-width: 4; }
+.jr-wl svg.sel .w:not(.on) { opacity: .08; }
+.jr-wl svg.sel .c:not(.on) { opacity: .3; }
+.jr-wl svg.sel .w.on .ln { stroke-width: 3.4; }
+.jr-wl svg.sel .w.thick.on .ln { stroke-width: 5; }
+.jr-wl .k-bat { --c: var(--k-bat); } .jr-wl .k-mot { --c: var(--k-mot); } .jr-wl .k-gnd { --c: var(--k-gnd); }
+.jr-wl .k-ctl { --c: var(--k-ctl); } .jr-wl .k-v5 { --c: var(--k-v5); } .jr-wl .k-v33 { --c: var(--k-v33); }
+.jr-wl .k-sig { --c: var(--k-sig); } .jr-wl .k-enc { --c: var(--k-enc); } .jr-wl .k-cab { --c: var(--k-cab); }
+.jr-wl .hide-bat .w.k-bat, .jr-wl .hide-mot .w.k-mot, .jr-wl .hide-gnd .w.k-gnd, .jr-wl .hide-ctl .w.k-ctl, .jr-wl .hide-v5 .w.k-v5,
+.jr-wl .hide-v33 .w.k-v33, .jr-wl .hide-sig .w.k-sig, .jr-wl .hide-enc .w.k-enc, .jr-wl .hide-cab .w.k-cab { display: none; }

@@ -22,6 +22,7 @@ export const solution = JSON.stringify(solutionData, null, 2) + '\n';
 
 - 1–2 evenings
 - ESP32 on breakout, perfboard, wiring L1–L5, S1–S8, M1–M4, E1–E4
+- First build: a breadboard instead of the perfboard, and no E wires yet
 
 ## 💻 Try it in the simulator
 
@@ -54,6 +55,20 @@ Each chip also gets **GND → ESP32 GND** and **PWR → relay NO**. The battery 
 5. Type `b` and turn the knob. Set `BATT_CAL` so the reading matches what you expect, the same as you'll do with the multimeter.
 
 ## 🔧 Build it
+
+:::tip First build: no encoders, on a breadboard
+
+No perfboard yet? Build it simpler first. The [wiring layout](../wiring-layout.mdx) shows this version: pick **First build** there.
+
+- Instead of step 1, put on a half-size breadboard: 4 × 10 kΩ, each from a PWM line (S1, S3, S5, S7) to the blue GND rail, and the battery divider (100 kΩ from SW+ to a node, 15 kΩ and 0.1 µF from the node to GND, the node to GPIO32). Connect ESP32 GND to the GND rail (L5). Skip L4: nothing needs 3V3 yet.
+- Use solid 22 AWG from the breakout's screw terminals to the breadboard, and female-to-male jumpers from the breadboard to the MDD10A headers. DIR lines (S2, S4, S6, S8) go straight from the ESP32 to the drivers.
+- Stick the breadboard down with its adhesive back and tape over the jumpers, so bumps can't pull them out. Keep the SW+ rows away from the ESP32 wires.
+- Connect only each motor's red and white wires (M1–M4). Fold back the four encoder wires and tape the ends.
+- Skip step 6 (encoder test) and leave `COUNTS_PER_WHEEL_REV` at 0 in step 7. For this stage's check, all four wheels running forward and the battery reading are enough.
+
+Move to the final build before [stage 9](./09-speed-control.mdx): see [moving to the final build](../wiring-layout.mdx#moving-from-the-first-build-to-the-final-build).
+
+:::
 
 1. Finish the perfboard: a 3V3 rail and a GND rail. Add 8 × 10 kΩ pull-ups (each encoder signal to 3V3), 4 × 10 kΩ pull-downs (each PWM line to GND), and screw terminals for the encoder wires. Add the battery divider (P13): 100 kΩ from the SW+ wire to a node, 15 kΩ and 0.1 µF from the node to GND, and the node to GPIO32. With the battery in, the node reads about battery voltage × 0.13, for example 2.5 V at 19.5 V.
 2. Mount the ESP32 breakout and the perfboard on the tray. Wire L1–L5 (logic power), then S1–S8 (driver signals), then M1–M4 (motors), then E1–E4 (encoders), ticking each line off in the [wiring table](../wiring.mdx).

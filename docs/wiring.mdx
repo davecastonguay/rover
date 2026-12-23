@@ -11,6 +11,8 @@ import {wiring} from './_data/wiring';
 
 # Wiring
 
+To see where every part and wire sits in the box, and tap through each connection, open the interactive [wiring layout](./wiring-layout.mdx).
+
 Thick lines carry motor power. Dashed lines are low-voltage control. The fuse, master switch and e-stop work without the ESP32.
 
 <Drawing svg={powerWiring} minWidth={640} />
@@ -27,7 +29,7 @@ The MDD10A terminal names in the table (VB+, VB−, M1A, M1B, PWM1, DIR1, GND) f
 
 - Screw a 6 mm plywood tray (about 230 × 160 mm) to the bottom of the box, and mount everything on the tray. You can then lift the whole tray out to work on it.
 - **Left half:** both MDD10A boards (84.5 × 62 mm each), one behind the other, on M3 nylon standoffs, power terminals facing the WAGO buses.
-- **Right half:** the ESP32 on its screw-terminal breakout board, the perfboard next to it, and the two bucks on standoffs.
+- **Right half:** the ESP32 on its screw-terminal breakout board, the perfboard next to it (a breadboard in the [first build](./wiring-layout.mdx)), and the two bucks on standoffs.
 - **Rear wall:** the relay socket and the three WAGO buses. PG9 gland for battery power, PG7 for the e-stop cable.
 - **Side walls:** two PG7 glands each (12.5 mm holes, 30 mm above the bottom), one per motor cable, nearest its motor.
 - Leave a drip loop under each gland, with the cable dipping below the hole before it rises, so water drips off instead of running in.

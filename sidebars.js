@@ -25,7 +25,7 @@ const sidebars = {
       type: 'category',
       label: 'Reference',
       collapsed: true,
-      items: ['wiring', 'cut-list', 'firmware', 'troubleshooting'],
+      items: ['wiring', 'wiring-layout', 'cut-list', 'firmware', 'troubleshooting'],
     },
     {
       type: 'category',
