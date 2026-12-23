@@ -4,6 +4,7 @@ sidebar_label: "0 · Get ready"
 ---
 
 import StageDone from '@site/src/components/StageDone';
+import StageVisual from '@site/src/components/StageVisual';
 import SimFiles from '@site/src/components/SimFiles';
 import {VERSION} from '../_data/version';
 import sketch from '!!raw-loader!@site/sim/lessons/stage0/stage0.ino';
@@ -19,6 +20,8 @@ export const solution = JSON.stringify(solutionData, null, 2) + '\n';
 export const chipJson = JSON.stringify(chipJsonData, null, 2) + '\n';
 
 # Stage 0 · Get ready
+
+<StageVisual stage={0} />
 
 Set up the computer and the simulator, and run your first sketch. No rover parts needed.
 

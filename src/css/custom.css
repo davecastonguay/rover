@@ -118,3 +118,44 @@ h1 { font-weight: 800; }
 
 /* Simulator download buttons */
 .jr-simfiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1rem; }
+
+/* Stage-by-stage build drawings (src/components/buildViews.js) */
+.jr-drawing svg .post { fill: var(--jr-dark); }
+.jr-drawing svg .estop { fill: var(--jr-warn); }
+.jr-drawing svg .batt { fill: var(--jr-dark); fill-opacity: .5; stroke: var(--jr-dark); }
+.jr-drawing svg .wifi, .jr-drawing svg .arrow { fill: none; stroke: var(--jr-accent); stroke-width: 2.5; stroke-linecap: round; }
+.jr-drawing svg .cargo { fill: var(--jr-wood); fill-opacity: .2; stroke: var(--jr-ink); stroke-width: 1.4; stroke-dasharray: 10 4; }
+.jr-drawing svg .grass { fill: none; stroke: var(--jr-ok); stroke-width: 2; }
+.jr-drawing svg .new { fill: var(--jr-warn-soft); stroke: var(--jr-warn); stroke-width: 2.2; }
+.jr-drawing svg .tire.new, .jr-drawing svg .estop.new, .jr-drawing svg .post.new { fill: var(--jr-warn); }
+.jr-drawing svg path.new { fill: none; stroke: var(--jr-warn); }
+.jr-drawing svg .cargo.new { fill: var(--jr-warn-soft); fill-opacity: .5; stroke-dasharray: 10 4; }
+.jr-drawing svg text.lbl { font-family: var(--ifm-font-family-base); font-size: 15px; font-weight: 600; fill: var(--jr-warn); paint-order: stroke; stroke: var(--jr-paper); stroke-width: 5px; stroke-linejoin: round; }
+.jr-stageview svg { max-height: 520px; }
+
+.jr-strip { display: flex; gap: 4px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: .75rem; }
+.jr-thumb { flex: 1 0 52px; max-width: 74px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--jr-line); border-radius: 6px; background: var(--jr-paper); color: var(--jr-muted); text-decoration: none; }
+.jr-thumb:hover { border-color: var(--ifm-color-primary); text-decoration: none; }
+.jr-thumb.current { border: 2px solid var(--jr-warn); color: var(--jr-warn); }
+.jr-thumb.past { opacity: .85; }
+.jr-thumb .pic { width: 100%; aspect-ratio: 8 / 7; display: block; }
+.jr-thumb .pic svg { width: 100%; height: 100%; display: block; }
+.jr-thumb .pic svg .alu { fill: var(--jr-alu); stroke: var(--jr-dark); stroke-width: 2; }
+.jr-thumb .pic svg .wood { fill: var(--jr-wood); fill-opacity: .35; stroke: var(--jr-dark); stroke-width: 2; }
+.jr-thumb .pic svg .tire { fill: var(--jr-dark); }
+.jr-thumb .pic svg .part { fill: var(--jr-accent-soft); stroke: var(--jr-accent); stroke-width: 3; }
+.jr-thumb .pic svg .box { fill: var(--jr-bg); stroke: var(--jr-ink); stroke-width: 3; }
+.jr-thumb .pic svg .warnp { fill: var(--jr-warn-soft); stroke: var(--jr-warn); stroke-width: 3; }
+.jr-thumb .pic svg .hidden { fill: none; stroke: var(--jr-accent); stroke-width: 4; }
+.jr-thumb .pic svg .hole { fill: var(--jr-paper); stroke: var(--jr-ink); stroke-width: 2; }
+.jr-thumb .pic svg .pw, .jr-thumb .pic svg .lg { fill: none; stroke: var(--jr-ink); stroke-width: 4; }
+.jr-thumb .pic svg .post { fill: var(--jr-dark); }
+.jr-thumb .pic svg .estop { fill: var(--jr-warn); }
+.jr-thumb .pic svg .batt { fill: var(--jr-dark); fill-opacity: .5; }
+.jr-thumb .pic svg .wifi, .jr-thumb .pic svg .arrow { fill: none; stroke: var(--jr-accent); stroke-width: 6; }
+.jr-thumb .pic svg .cargo { fill: var(--jr-wood); fill-opacity: .25; stroke: var(--jr-ink); stroke-width: 3; }
+.jr-thumb .pic svg .grass { fill: none; stroke: var(--jr-ok); stroke-width: 5; }
+.jr-thumb .pic svg .new { fill: var(--jr-warn-soft); stroke: var(--jr-warn); stroke-width: 5; }
+.jr-thumb .pic svg .tire.new, .jr-thumb .pic svg .estop.new, .jr-thumb .pic svg .post.new { fill: var(--jr-warn); }
+.jr-thumb .pic svg path.new { fill: none; stroke: var(--jr-warn); }
+.jr-thumb .num { font-family: var(--ifm-font-family-monospace); font-size: .75rem; }
