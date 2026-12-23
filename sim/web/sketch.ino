@@ -18,7 +18,7 @@
 //  Libraries (Arduino IDE > Tools > Manage Libraries):
 //   - "WebSockets" by Markus Sattler
 //   - "ESP32Encoder" by Kevin Harrington
-//  Board: "ESP32 Dev Module" (Boards Manager: "esp32 by Espressif Systems" 3.x)
+//  Board: "ESP32 Dev Module" (Boards Manager: "esp32 by Espressif Systems" 3.x or 4.x, checked with 4.0.0)
 //
 //  Serial monitor at 115200 baud, line ending "Newline". Bench commands:
 //   m <wheel 0-3> <-1.0..1.0>   spin one wheel for 3 s   e.g.  m 0 0.2
@@ -335,7 +335,7 @@ void setup() {
   pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
-  Serial.println("\nJellyRover V1 starting");
+  Serial.println("\nJellyRover V1 startingggg");
 
   ESP32Encoder::useInternalWeakPullResistors = puType::none;  // external 10k pull-ups
   for (int i = 0; i < 4; i++) {
