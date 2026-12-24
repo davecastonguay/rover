@@ -12,7 +12,7 @@ This page shows where every part sits: outside the box, through the glands, on t
 
 There are two versions of the inside of the box:
 
-- **First build: no encoders.** The motors' encoder wires aren't connected yet, so you need no perfboard. A half-size **breadboard** holds the 4 pull-downs on the PWM lines and the battery divider. The firmware drives without encoders as it ships (`COUNTS_PER_WHEEL_REV = 0`, `USE_PID = false`), so this is enough for stages 7 and 8.
+- **First build: no encoders.** The motors' encoder wires aren't connected yet, so you need no perfboard. A half-size **breadboard** holds the 4 pull-downs on the PWM lines and the battery divider; the [breadboard page](./breadboard.mdx) shows every hole. The firmware drives without encoders as it ships (`COUNTS_PER_WHEEL_REV = 0`, `USE_PID = false`), so this is enough for stages 7 and 8.
 - **Final: with encoders.** The perfboard replaces the breadboard. It keeps the 4 pull-downs and the divider, and adds 8 pull-ups and the encoder terminals. See the [perfboard page](./perfboard.mdx) for every part. Speed control in [stage 9](./stages/09-speed-control.mdx) needs this.
 
 Everything outside the breadboard or perfboard is the same in both versions: power, e-stop, drivers, motors and the ESP32.

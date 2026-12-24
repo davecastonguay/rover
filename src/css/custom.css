@@ -291,3 +291,25 @@ h1 { font-weight: 800; }
 .jr-drawing svg .pb-rail { font-size: 11px; font-weight: 600; }
 .jr-drawing svg .pb-sec { font-family: var(--ifm-heading-font-family); font-size: 13px; font-weight: 700; }
 .jr-drawing svg .pb-leg-t { font-size: 11px; }
+
+/* Breadboard drawing (src/components/breadboardDrawing.js), shares the .pb-* classes */
+.jr-drawing svg .bd-board { fill: #f4f2ec; stroke: #c9c4b5; stroke-width: 1.5; }
+[data-theme='dark'] .jr-drawing svg .bd-board { fill: #2e3130; stroke: #5c615f; }
+.jr-drawing svg .bd-channel { fill: #e2ded2; }
+[data-theme='dark'] .jr-drawing svg .bd-channel { fill: #232625; }
+.jr-drawing svg .bd-strip { fill: #d8e7e8; stroke: #9ec3c6; stroke-width: 1; }
+.jr-drawing svg .bd-unused { fill: transparent; stroke: #dcd8cc; stroke-dasharray: 3 3; }
+.jr-drawing svg .bd-gnd { fill: #d3dcef; stroke: #1f66c9; }
+[data-theme='dark'] .jr-drawing svg .bd-strip { fill: #26403f; stroke: #3f6a6c; }
+[data-theme='dark'] .jr-drawing svg .bd-unused { fill: transparent; stroke: #454a48; }
+[data-theme='dark'] .jr-drawing svg .bd-gnd { fill: #23324f; stroke: #78acff; }
+.jr-drawing svg .bd-hole { fill: #3b4644; }
+[data-theme='dark'] .jr-drawing svg .bd-hole { fill: #0e1110; }
+.jr-drawing svg .bd-red { stroke: #d1352b; stroke-width: 2; }
+.jr-drawing svg .bd-blue { stroke: #1f66c9; stroke-width: 2; }
+.jr-drawing svg .bd-bat { stroke: #d1352b; }
+.jr-drawing svg .bd-note { font-size: 12px; fill: var(--jr-muted); font-style: italic; }
+.jr-drawing svg .bd-tag { font-family: var(--ifm-heading-font-family); font-size: 12.5px; font-weight: 700; }
+.jr-drawing svg .bd-halo { paint-order: stroke; stroke: #f4f2ec; stroke-width: 5px; stroke-linejoin: round; }
+[data-theme='dark'] .jr-drawing svg .bd-halo { stroke: #2e3130; }
+.jr-drawing svg .bd-small { font-size: 9.5px; }

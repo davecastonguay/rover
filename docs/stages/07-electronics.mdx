@@ -60,7 +60,7 @@ Each chip also gets **GND → ESP32 GND** and **PWR → relay NO**. The battery 
 
 No perfboard yet? Build it simpler first. The [wiring layout](../wiring-layout.mdx) shows this version: pick **First build** there.
 
-- Instead of step 1, put on a half-size breadboard: 4 × 10 kΩ, each from a PWM line (S1, S3, S5, S7) to the blue GND rail, and the battery divider (100 kΩ from SW+ to a node, 15 kΩ and 0.1 µF from the node to GND, the node to GPIO32). Connect ESP32 GND to the GND rail (L5). Skip L4: nothing needs 3V3 yet.
+- Instead of step 1, build the breadboard as on the hole-by-hole [breadboard page](../breadboard.mdx): on a half-size breadboard, 4 × 10 kΩ, each from a PWM line (S1, S3, S5, S7) to the blue GND rail, and the battery divider (100 kΩ from SW+ to a node, 15 kΩ and 0.1 µF from the node to GND, the node to GPIO32). Connect ESP32 GND to the GND rail (L5). Skip L4: nothing needs 3V3 yet.
 - Use solid 22 AWG from the breakout's screw terminals to the breadboard, and female-to-male jumpers from the breadboard to the MDD10A headers. DIR lines (S2, S4, S6, S8) go straight from the ESP32 to the drivers.
 - Stick the breadboard down with its adhesive back and tape over the jumpers, so bumps can't pull them out. Keep the SW+ rows away from the ESP32 wires.
 - Connect only each motor's red and white wires (M1–M4). Fold back the four encoder wires and tape the ends.

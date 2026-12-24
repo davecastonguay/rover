@@ -1,0 +1,95 @@
+---
+title: Breadboard (first build)
+sidebar_label: Breadboard
+description: Every part on the JellyRover first-build breadboard, hole by hole, with the wires, how to fit them and how to test them.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import {breadboardSVG} from '@site/src/components/breadboardDrawing';
+
+# Breadboard (first build)
+
+In the [first build](./wiring-layout.mdx) (no encoders yet), a half-size breadboard replaces the perfboard. Nothing is soldered: parts and wires just push into the holes. It does two jobs:
+
+1. **PWM pull-downs.** Each speed (PWM) wire from the ESP32 stops at the breadboard, and a jumper carries it on to the motor driver. A 10 kΩ resistor from that row to GND keeps the motors off while the ESP32 boots. 4 resistors, one per wheel.
+2. **Battery divider.** A 100 kΩ and a 15 kΩ resistor turn the 18–20 V battery into about 2.5 V for GPIO32. A 0.1 µF capacitor smooths it.
+
+That's 7 parts. The [perfboard](./perfboard.mdx) of the final build has the same 7, plus the encoder parts.
+
+## How a breadboard is joined inside
+
+Under each group of 5 holes is a metal strip. In the middle area, the holes of one **column** (a–e, or f–j) are joined; the gap in the middle separates the top half from the bottom half. Along each edge, the long **rails** join all the holes of one line, marked by a red (+) or blue (−) stripe. Two parts are connected when their legs are in the same strip.
+
+## The board, hole by hole
+
+The breadboard lies flat with column 1 on the left and rows a–e on top. Only the bottom half and the blue rail at the bottom are used. Hole names are column + row: "3f" means column 3, row f.
+
+<Drawing svg={breadboardSVG()} minWidth={760} caption="Half-size breadboard, 400 points: 30 columns, rows a–j, two rails per side. Shaded strips are the metal inside. The blue strip at the bottom is the GND rail." />
+
+:::warning[Check your rails]
+
+Breadboards differ: on some, the bottom rail next to row j is red (+) instead of blue. Use the **blue (−)** rail next to row j, or turn the board around. Some long breadboards also cut each rail in the middle. On a half-size board the rails run the whole length, but check with the multimeter (beep from one end to the other).
+
+:::
+
+## Parts and where they go
+
+| Ref | Part | Legs in | What it does |
+|---|---|---|---|
+| R1 | 10 kΩ (brown-black-orange) | 3j and the GND rail below it | FL speed pull-down |
+| R2 | 10 kΩ | 9j and the GND rail | RL speed pull-down |
+| R3 | 10 kΩ | 15j and the GND rail | FR speed pull-down |
+| R4 | 10 kΩ | 21j and the GND rail | RR speed pull-down |
+| R5 | 100 kΩ (brown-black-yellow) | 30h and 26h | Divider, top half (from SW+) |
+| R6 | 15 kΩ (brown-green-orange) | 26j and the GND rail | Divider, bottom half (to GND) |
+| C | 0.1 µF ceramic (marked 104) | 26i and the GND rail at column 28 | Smooths the battery reading. No + or −. |
+
+## Wires and where they go
+
+| Hole | Wire | Other end | Kind of wire |
+|---|---|---|---|
+| GND rail, column 2 | L5 | ESP32 GND (breakout screw terminal) | 22 AWG solid |
+| 3f | S1 | GPIO25 | 22 AWG solid |
+| 3h | S1 | MDD10A #1 PWM1 | Male-female jumper: male end here, female end on the header pin |
+| 9f | S3 | GPIO27 | 22 AWG solid |
+| 9h | S3 | MDD10A #1 PWM2 | Male-female jumper |
+| 15f | S5 | GPIO23 | 22 AWG solid |
+| 15h | S5 | MDD10A #2 PWM1 | Male-female jumper |
+| 21f | S7 | GPIO18 | 22 AWG solid |
+| 21h | S7 | MDD10A #2 PWM2 | Male-female jumper |
+| 26f | P13 | GPIO32 | 22 AWG solid |
+| 30f | P13 | SW+ bus (WAGO): **battery voltage** | 22 AWG solid |
+
+The DIR wires (S2, S4, S6, S8) don't touch the breadboard. They go straight from the ESP32 to the drivers.
+
+## Put it together, step by step
+
+Do it all with the battery out.
+
+1. **Check the parts.** Measure each resistor with the multimeter before you push it in: 10k, 100k, 15k. Colour bands are easy to misread.
+2. **Pull-downs.** Bend R1's legs and push them into 3j and the blue rail hole just below. Do the same for R2 (column 9), R3 (15) and R4 (21).
+3. **Divider.** Push R5 lying flat from 30h to 26h. Push R6 from 26j to the rail below. Push C from 26i to the rail hole at column 28.
+4. **Test** as below, before any wire goes in.
+5. **Wires from the ESP32.** Strip 6 mm of each solid wire. Push the GND wire (L5) into the rail at column 2, then S1, S3, S5, S7 into row f of columns 3, 9, 15, 21, and the GPIO32 wire into 26f. Clamp the other ends in the breakout's screw terminals.
+6. **Jumpers to the drivers.** Male end into row h (3h, 9h, 15h, 21h), female end onto the PWM pin named in the table.
+7. **SW+ last.** Push the SW+ wire into 30f only after everything else is checked. It carries the battery voltage: keep it away from the ESP32 wires, and never push it into a rail.
+8. **Fix it down.** Peel the backing and stick the breadboard to the tray beside the ESP32. Put a strip of tape over the jumpers and wires so bumps can't pull them out.
+
+## Test it before connecting
+
+Multimeter on beep, then on 20 kΩ or 200 kΩ. No wires in yet, except where the table says.
+
+| Probe between | Expect | If not |
+|---|---|---|
+| 3f, 9f, 15f, 21f and the GND rail | 10 kΩ each | Resistor in the wrong strip, or not pushed in |
+| 3f and 3h (same for the others) | Beep | Wrong row: both must be in f–j of the same column |
+| 30f and the GND rail | 115 kΩ | R5 or R6 in the wrong hole |
+| 26f and the GND rail | About 15 kΩ | It may creep for a second while C charges. |
+| 30f and 26f | 100 kΩ | R5 |
+| Neighbouring columns (2f–3f, 3f–4f …) | No beep | A leg bent across into the next strip |
+
+With the battery in ([stage 7](./stages/07-electronics.mdx)): 26f reads about battery voltage × 0.13 (2.5 V at 19.5 V), and each PWM row reads 0 V until the firmware drives it.
+
+## Moving to the perfboard
+
+When the encoders arrive, these 7 parts move to the [perfboard](./perfboard.mdx): R1–R4 become R9–R12, R5 becomes R13, R6 becomes R14. The [wiring layout](./wiring-layout.mdx) page lists the other changes.
