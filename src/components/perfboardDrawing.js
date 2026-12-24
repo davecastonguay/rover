@@ -1,8 +1,10 @@
 // Hole-by-hole drawing of the final-build perfboard (7 × 9 cm, 35 × 27 holes, 2.54 mm pitch).
 // Front view: parts on the front, bare-wire traces on the back drawn "seen through" the board.
-// Columns count from the left (0–34), rows from the top (0–26). Styled in src/css/custom.css (.jr-pb).
+// Columns count from the left (0–34), rows from the top (0–26). Styled in src/css/custom.css (.pb-*, .bl-*).
+// The off-board wires come from the shared model, so they match “Inside the box” exactly.
+import {boardEnds, boardLead, boardListHTML} from './wiringLayout/model.js';
 
-const P = 24, X0 = 150, Y0 = 110;
+const P = 24, X0 = 230, Y0 = 250;
 const hx = (c) => X0 + c * P, hy = (r) => Y0 + r * P;
 
 // Encoder groups: V, G, A, B poles 2 holes apart (5.08 mm screw terminals).
@@ -27,6 +29,29 @@ function resistor(c, r1, r2, label, value) {
   return `<path class="pb-leg" d="M${x},${y1} V${m - 15} M${x},${m + 15} V${y2}"/><rect class="pb-res" x="${x - 6}" y="${m - 15}" width="12" height="30" rx="5"/>` +
     `<text class="pb-lab" x="${x + 9}" y="${m - 2}">${label}</text><text class="pb-val" x="${x + 9}" y="${m + 10}">${value}</text>`;
 }
+// Where each perfboard pin of the model sits, and how its lead leaves the board.
+const MOT = {FL: 2, RL: 10, FR: 18, RR: 26}, PWMC = {25: 3, 27: 7, 23: 11, 18: 15};
+export const HOLES = {'3V3': 'col 0, row 11 (3V3 rail)', GND: 'col 0, row 13 (GND rail)', BATT: 'col 24, row 17', 'SW+': 'col 30, row 23'};
+for (const [m, c] of Object.entries(MOT)) {
+  Object.assign(HOLES, {[m + '+']: `terminal V, col ${c}`, [m + '-']: `terminal G, col ${c + 2}`, [m + 'a']: `terminal A, col ${c + 4}`, [m + 'b']: `terminal B, col ${c + 6}`,
+    [m + 'A']: `col ${c + 4}, row 6`, [m + 'B']: `col ${c + 6}, row 6`});
+}
+for (const [g, c] of Object.entries(PWMC)) Object.assign(HOLES, {['IN' + g]: `col ${c}, row 20`, ['OUT' + g]: `col ${c}, row 23`});
+function leadFor(e) {
+  const p = e.pin;
+  let m = p.match(/^(FL|RL|FR|RR)([+\-ab])$/);
+  if (m) { const x = hx(MOT[m[1]] + {'+': 0, '-': 2, a: 4, b: 6}[m[2]]); return boardLead(e, [[x, hy(-0.4)], [x, hy(-1.6)]], {an: 'start', rot: true}); }
+  m = p.match(/^(FL|RL|FR|RR)([AB])$/);
+  if (m) { const c = MOT[m[1]] + (m[2] === 'A' ? 4 : 6); return boardLead(e, [[hx(c), hy(6)], [hx(c) + 12, hy(6)], [hx(c) + 12, hy(5.4)]], {an: 'start', rot: true}); }
+  m = p.match(/^(IN|OUT)(\d+)$/);
+  if (m) { const c = PWMC[m[2]]; return m[1] === 'IN' ? boardLead(e, [[hx(c), hy(20)], [hx(c) + 10, hy(20)]], {an: 'start'}) : boardLead(e, [[hx(c), hy(23)], [hx(c), hy(24.4)]], {an: 'start', rot: 'down'}); }
+  if (p === 'BATT') return boardLead(e, [[hx(24), hy(17)], [hx(24), hy(18.4)]], {an: 'start', rot: 'down'});
+  if (p === 'SW+') return boardLead(e, [[hx(30), hy(23)], [hx(30), hy(24.4)]], {an: 'start', rot: 'down'});
+  if (p === '3V3' || p === 'GND') { const r = p === 'GND' ? RAILG : RAIL3; return boardLead(e, [[hx(0), hy(r)], [hx(-2), hy(r)]], {an: 'end'}); }
+  return '';
+}
+export const perfboardList = () => boardListHTML('perf', 'final', HOLES, 'Wires on the perfboard', 'Final build. Each wire that leaves the perfboard, the hole or terminal it goes into, and what is at its other end. Parts on the board: R1–R8 (10 kΩ encoder pull-ups), R9–R12 (10 kΩ PWM pull-downs), R13 (100 kΩ), R14 (15 kΩ), C (0.1 µF) and 8 screw terminals.');
+
 function pad(c, r, label, side = 'right', cls = 'pb-pad') {
   const x = hx(c), y = hy(r);
   const t = side === 'up'
@@ -40,7 +65,7 @@ function pad(c, r, label, side = 'right', cls = 'pb-pad') {
 }
 
 export function perfboardSVG() {
-  let s = `<svg viewBox="0 0 1180 860" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
+  let s = `<svg viewBox="70 0 1040 1090" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
   // board and holes
   s += `<rect class="pb-board" x="${hx(-0.9)}" y="${hy(-0.9)}" width="${35.8 * P}" height="${27.8 * P}" rx="8"/>`;
   for (const [c, r] of [[0, 0], [34, 0], [0, 26], [34, 26]]) s += `<circle class="pb-mount" cx="${hx(c)}" cy="${hy(r)}" r="8"/>`;
@@ -70,35 +95,30 @@ export function perfboardSVG() {
       for (const d of [0, 2]) s += `<rect class="pb-mouth" x="${hx(g.c + k + d) - 7}" y="${hy(-0.4) + 2}" width="14" height="9" rx="2"/><circle class="pb-screw" cx="${hx(g.c + k + d)}" cy="${hy(1)}" r="7"/>`;
     }
     ['V', 'G', 'A', 'B'].forEach((l, i) => { s += `<text class="pb-pole" x="${hx(g.c + 2 * i)}" y="${hy(2.3) + 4}" text-anchor="middle">${l}</text>`; });
-    s += `<text class="pb-grp" x="${hx(g.c + 3)}" y="${hy(-0.9) - 26}" text-anchor="middle">${g.m} encoder cable</text>`;
-    s += `<path class="pb-cable" d="M${hx(g.c)},${hy(-0.9) - 18} V${hy(-0.4)} M${hx(g.c + 2)},${hy(-0.9) - 18} V${hy(-0.4)} M${hx(g.c + 4)},${hy(-0.9) - 18} V${hy(-0.4)} M${hx(g.c + 6)},${hy(-0.9) - 18} V${hy(-0.4)}"/>`;
+    s += `<text class="pb-grp" x="${hx(g.c + 3)}" y="${hy(-1.6) - 168}" text-anchor="middle">${g.m} encoder cable</text>`;
     // pull-ups, G jumper, output pads
     s += resistor(g.c + 4, 7, RAIL3, g.ra, '10k') + resistor(g.c + 6, 7, RAIL3, g.rb, '10k');
     s += `<path class="pb-jump" d="M${hx(g.c + 2)},${hy(9)} C${hx(g.c + 2) + 20},${hy(10)} ${hx(g.c + 2) + 20},${hy(12)} ${hx(g.c + 2)},${hy(RAILG)}"/>`;
-    s += pad(g.c + 4, 6, '→ ' + g.a.split(' ')[0], 'up') + pad(g.c + 6, 6, '→ ' + g.b.split(' ')[0], 'up');
   }
   for (const p of PWM) {
     s += resistor(p.c, RAILG, 17, p.r, '10k');
-    s += pad(p.c, 20, 'from ' + p.gpio) + pad(p.c, 23, 'to ' + p.to, 'right', 'pb-pad pb-jpad');
   }
   // battery divider
   s += resistor(22, RAILG, 17, 'R14', '15k') + resistor(30, 17, 21, 'R13', '100k');
   s += `<path class="pb-leg" d="M${hx(26)},${hy(15)} V${hy(15.6)} M${hx(26)},${hy(16.4)} V${hy(17)}"/><path class="pb-cap" d="M${hx(26) - 9},${hy(15.6)} H${hx(26) + 9} M${hx(26) - 9},${hy(16.4)} H${hx(26) + 9}"/><text class="pb-lab" x="${hx(26) + 13}" y="${hy(16) - 2}">C</text><text class="pb-val" x="${hx(26) + 13}" y="${hy(16) + 10}">0.1 µF</text>`;
-  s += pad(24, 17, '→ GPIO32', 'down') + pad(30, 23, 'from SW+ bus (P13)', 'down');
-  // power in
-  s += pad(0, RAIL3, '3V3 from ESP32 (L4)', 'left') + pad(0, RAILG, 'GND from ESP32 (L5)', 'left');
   // solder joints where parts meet traces
   for (const g of GROUPS) for (const [c, r] of [[g.c + 4, 7], [g.c + 6, 7], [g.c + 4, RAIL3], [g.c + 6, RAIL3], [g.c + 2, 9], [g.c + 2, RAILG], [g.c, RAIL3]]) s += joint(c, r);
   for (const p of PWM) s += joint(p.c, RAILG) + joint(p.c, 17);
   for (const [c, r] of [[22, RAILG], [22, 17], [26, RAILG], [26, 15], [26, 17], [30, 17], [30, 21]]) s += joint(c, r);
   // section labels and rail names
   s += `<text class="pb-rail" x="${hx(33.4)}" y="${hy(RAIL3) + 4}">3V3 rail</text><text class="pb-rail" x="${hx(33.4)}" y="${hy(RAILG) + 4}">GND rail</text>`;
-  s += `<text class="pb-sec" x="${hx(4)}" y="${hy(25.6)}">PWM pull-downs</text><text class="pb-sec" x="${hx(22)}" y="${hy(25.6)}">Battery divider</text>`;
+  s += `<text class="pb-sec bd-halo" x="${hx(5.3)}" y="${hy(12) + 5}">PWM pull-downs ↓</text><text class="pb-sec bd-halo" x="${hx(22)}" y="${hy(12) + 5}">Battery divider ↓</text>`;
+  // every wire that leaves the board, from the model
+  for (const e of boardEnds('perf', 'final')) s += leadFor(e);
   // legend
-  const ly = hy(27.2) + 22;
+  const ly = hy(27.2) + 150;
   s += `<line class="pb-trace" x1="150" y1="${ly}" x2="190" y2="${ly}"/><text class="pb-leg-t" x="198" y="${ly + 4}">bare wire on the back</text>`;
   s += `<path class="pb-jump" d="M390,${ly} H430"/><text class="pb-leg-t" x="438" y="${ly + 4}">insulated jumper on the front</text>`;
-  s += `<circle class="pb-pad" cx="680" cy="${ly}" r="7"/><text class="pb-leg-t" x="694" y="${ly + 4}">off-board wire soldered here</text>`;
-  s += `<circle class="pb-pad pb-jpad" cx="920" cy="${ly}" r="7"/><text class="pb-leg-t" x="934" y="${ly + 4}">half a jumper, to the MDD10A</text>`;
+  s += `<text class="pb-leg-t" x="680" y="${ly + 4}">Coloured lead + tag = a wire leaving the board: its ID · where it goes.</text>`;
   return s + `</svg>`;
 }

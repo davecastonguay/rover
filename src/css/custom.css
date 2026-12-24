@@ -331,3 +331,15 @@ h1 { font-weight: 800; }
 .jr-build-seg button[aria-pressed='true'] { background: var(--jr-accent); color: var(--jr-paper); font-weight: 600; }
 .jr-build-note { font-size: .9rem; color: var(--jr-muted); }
 .jr-circuit td:first-child { white-space: nowrap; width: 1%; }
+
+/* Wire leads on the board drawings (boardLead in wiringLayout/model.js): on the book pages and in the wiring layout tabs */
+.jr-drawing { --k-bat: #d1342f; --k-mot: #a3236f; --k-gnd: #2a2f2e; --k-ctl: #d07400; --k-v5: #6c45c9; --k-v33: #1f66c9; --k-sig: #0b8a94; --k-enc: #2f8a3a; --k-cab: #68716f; }
+[data-theme='dark'] .jr-drawing { --k-bat: #ff6b62; --k-mot: #f07ac0; --k-gnd: #c9d2cf; --k-ctl: #f0a948; --k-v5: #b39cff; --k-v33: #78acff; --k-sig: #4cc2cc; --k-enc: #7bcf86; --k-cab: #8f9b98; }
+.jr-drawing .k-bat { --c: var(--k-bat); } .jr-drawing .k-mot { --c: var(--k-mot); } .jr-drawing .k-gnd { --c: var(--k-gnd); } .jr-drawing .k-ctl { --c: var(--k-ctl); }
+.jr-drawing .k-v5 { --c: var(--k-v5); } .jr-drawing .k-v33 { --c: var(--k-v33); } .jr-drawing .k-sig { --c: var(--k-sig); } .jr-drawing .k-enc { --c: var(--k-enc); }
+.jr-drawing svg .w .ln { stroke: var(--c); stroke-width: 3; fill: none; stroke-linejoin: round; }
+.jr-drawing svg .w .hit { display: none; }
+.jr-drawing svg .bl-end, .jr-wl svg .bl-end { fill: var(--c); }
+.jr-drawing svg .bl-tag, .jr-wl svg .bl-tag { fill: var(--jr-paper, var(--paper)); stroke: var(--c); stroke-width: 2; cursor: pointer; }
+.jr-drawing svg .bl-tagt, .jr-wl svg .bl-tagt { font-size: 11.5px; font-weight: 600; fill: var(--jr-ink, var(--ink)); pointer-events: none; }
+.jr-wl svg .w .ln { fill: none; }

@@ -430,6 +430,39 @@ export function sideSVG() {
 }
 
 
+// ---------- board drawings (breadboard and perfboard tabs) ----------
+// The hole-by-hole drawings take their wires from wiresFor(), so they show exactly the wires of “Inside the box”.
+export function boardEnds(comp, ver) {
+  const out = [];
+  for (const w of wiresFor(ver)) for (const [p, o] of [[w[2], w[3]], [w[3], w[2]]]) if (compOf(p) === comp) out.push({pin: p.split('.')[1], p, o, w});
+  return out;
+}
+// Short name of a wire's far end, for the tag on a board drawing.
+export function shortEnd(o, w) {
+  const comp = compOf(o), lab = (pinMap[o] && pinMap[o].lab) || '';
+  if (comp === 'esp') return /^\d+$/.test(lab) ? 'GPIO' + lab : /^V[PN] /.test(lab) ? 'GPIO' + lab.slice(3) : 'ESP32 ' + lab;
+  if (comp === 'mdd1' || comp === 'mdd2') return 'MDD10A #' + comp.slice(3) + ' ' + lab;
+  if (comp === 'swb') return 'SW+ bus';
+  if (comp[0] === 'g' && w[7]) return w[7].slice(1) + ' ' + w[5].split(' ').pop();
+  return pinLabel(o);
+}
+// One wire leaving a board: a coloured lead from the hole along pts, ending in a tag. Clickable like the box-view wires.
+export function boardLead(e, pts, tag = {}) {
+  const [id, k] = e.w, lab = `${id} · ${shortEnd(e.o, e.w)}`;
+  const d = 'M' + pts.map(q => q.join(',')).join(' L'), [x, y] = pts[pts.length - 1];
+  const wd = lab.length * 6.6 + 14, an = tag.an || 'middle', rot = tag.rot ? ` transform="rotate(${tag.rot === 'down' ? 90 : -90} ${x} ${y})"` : '';
+  const bx = an === 'middle' ? x - wd / 2 : an === 'end' ? x - wd : x;
+  return `<g class="w k-${k}" data-w="${esc(id)}" data-cs="${compOf(e.w[2])} ${compOf(e.w[3])}${e.w[7] ? ' ' + e.w[7] : ''}"><path class="hit" d="${d}"/><path class="ln" d="${d}"/>` +
+    `<circle class="bl-end" cx="${pts[0][0]}" cy="${pts[0][1]}" r="5"/>` +
+    `<g${rot}><rect class="bl-tag" x="${bx}" y="${y - 10}" width="${wd}" height="20" rx="10"/><text class="bl-tagt" x="${bx + wd / 2}" y="${y + 4}" text-anchor="middle">${esc(lab)}</text></g></g>`;
+}
+// Side panel for a board tab when nothing is selected: every wire end on the board, with its hole.
+export function boardListHTML(comp, ver, holeOf, title, intro) {
+  const ends = boardEnds(comp, ver);
+  const rows = ends.map(e => row(e.w[0], e.w[1], holeOf[e.pin] || e.pin, shortEnd(e.o, e.w), e.w[5], '', how2('Here', howEnd(e.p, e.w[7]), 'Other end', howEnd(e.o, e.w[7]))));
+  return `<h3>${esc(title)}</h3><p>${esc(intro)}</p><p class="note">${ends.length} wire ends: exactly the wires that touch the ${comp === 'bb' ? 'breadboard' : 'perfboard'} in “Inside the box”. Tap a lead or a tag to light the whole wire.</p><table><tbody>${rows.join('')}</tbody></table>`;
+}
+
 // ---------- circuits: the wires grouped by what they do, in the order the current flows ----------
 // w = wire IDs (only those present in the chosen version light up), c = extra parts to light, only = one version.
 export const CIRCUITS = [

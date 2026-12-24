@@ -1,8 +1,15 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {K, C, GROUPS, VERSIONS, HINTS, CIRCUITS, boxSVG, roverSVG, sideSVG, highlight, panelHTML} from './wiringLayout/model';
+import {breadboardSVG, breadboardList} from './breadboardDrawing';
+import {perfboardSVG, perfboardList} from './perfboardDrawing';
 
-const VIEWS = [['rover', 'Whole rover'], ['box', 'Inside the box'], ['side', 'Side view']];
+const BOARDS = {
+  breadboard: {ver: 'first', svg: breadboardSVG, list: breadboardList, hint: 'First build only. Column 1 on the left, rows a–e on top; only the bottom half and the blue (−) rail are used. Shaded strips are the metal inside: legs in the same strip are connected. Every coloured lead is a wire from “Inside the box”: tap it.'},
+  perfboard: {ver: 'final', svg: perfboardSVG, list: perfboardList, hint: 'Final build only. Seen from the front (parts side), terminals at the top. Silver lines are bare wire on the back, seen through the board. Every coloured lead is a wire from “Inside the box”: tap it.'},
+};
+
+const VIEWS = [['rover', 'Whole rover'], ['box', 'Inside the box'], ['side', 'Side view'], ['breadboard', 'Breadboard'], ['perfboard', 'Perfboard']];
 
 /** Interactive wiring layout: tap a part or a wire to see its connections. */
 export default function WiringLayout({view: startView = 'box', version: startVersion = 'first', list = true}) {
@@ -15,7 +22,9 @@ export default function WiringLayout({view: startView = 'box', version: startVer
   const stage = useRef(null);
   const top = useRef(null);
 
-  const svg = useMemo(() => (view === 'box' ? boxSVG(ver) : view === 'rover' ? roverSVG(ver) : sideSVG()), [view, ver]);
+  const board = BOARDS[view];
+  const pver = board ? board.ver : ver;
+  const svg = useMemo(() => (board ? board.svg() : view === 'box' ? boxSVG(ver) : view === 'rover' ? roverSVG(ver) : sideSVG()), [view, ver]);
   useEffect(() => highlight(stage.current && stage.current.querySelector('svg'), sel), [svg, sel]);
 
   const onStage = (e) => {
@@ -34,7 +43,7 @@ export default function WiringLayout({view: startView = 'box', version: startVer
   const circuit = (id) => {
     const k = CIRCUITS.find((x) => x.id === id);
     if (k.only) setVer(k.only);
-    if (view === 'side') setView('box');
+    if (view === 'side' || BOARDS[view]) setView('box');
     setSel({t: 'k', id});
   };
   const onPanel = (e) => {
@@ -52,18 +61,18 @@ export default function WiringLayout({view: startView = 'box', version: startVer
         ))}
       </div>
       <div className="jr-wl-bar">
-        <div className="jr-wl-seg" role="group" aria-label="Version">
+        {!board && <div className="jr-wl-seg" role="group" aria-label="Version">
           {Object.entries(VERSIONS).map(([v, l]) => (
             <button key={v} aria-pressed={ver === v} onClick={() => setVer(v)}>{l}</button>
           ))}
-        </div>
+        </div>}
         {Object.entries(K).map(([k, l]) => (
           <button key={k} className={'jr-wl-chip k-' + k} aria-pressed={!hidden.includes(k)}
             onClick={() => setHidden((h) => (h.includes(k) ? h.filter((x) => x !== k) : h.concat(k)))}>
             <i />{l}
           </button>
         ))}
-        {view === 'box' && (
+        {(view === 'box' || board) && (
           <div className="jr-wl-zoom" aria-label="Zoom">
             {[1, 2, 3].map((z) => <button key={z} aria-pressed={zoom === z} onClick={() => setZoom(z)}>{z}×</button>)}
           </div>
@@ -80,11 +89,11 @@ export default function WiringLayout({view: startView = 'box', version: startVer
       <div className="jr-wl-main">
         <div>
           <div className={stageClass} data-z={zoom} ref={stage} onClick={onStage} dangerouslySetInnerHTML={{__html: svg}} />
-          <p className="jr-wl-hint">{view === 'box' && ver === 'first' ? HINTS.first : HINTS[view]}</p>
+          <p className="jr-wl-hint">{board ? board.hint : view === 'box' && ver === 'first' ? HINTS.first : HINTS[view]}</p>
         </div>
         <aside className="jr-wl-info" aria-live="polite"
           onClick={onPanel}
-          dangerouslySetInnerHTML={{__html: panelHTML(sel, ver, guide)}} />
+          dangerouslySetInnerHTML={{__html: board && !sel ? board.list() : panelHTML(sel, pver, guide)}} />
       </div>
       {list && (
         <div className="jr-wl-groups">
