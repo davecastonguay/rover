@@ -453,7 +453,7 @@ export function highlight(svg, sel) {
 }
 
 // How each wire end is connected, from the kind of part it lands on.
-const cap = t => t[0].toUpperCase() + t.slice(1);
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '–';
 export function howEnd(p, far) {
   const comp = compOf(p), pin = p.split('.')[1];
   if (comp === 'swb' || comp === 'motb' || comp === 'gndb') return 'WAGO lever: strip 11 mm, push in, close the lever';
@@ -491,7 +491,7 @@ export function panelHTML(sel, ver, guide) {
     for (const w of WS.filter(w => [compOf(w[2]), compOf(w[3]), w[7]].includes(sel.id))) {
       const [id, k, a, b, , wire, note, far] = w;
       let here = '', there, hw;
-      if (sel.id === far) { there = pinLabel(b); hw = how2('This end', howEnd(a, far), 'Box end', howEnd(b)); }
+      if (sel.id === far) { const g = compOf(a)[0] === 'g' ? a : b, o = g === a ? b : a; there = pinLabel(o); hw = how2('This end', howEnd(g, far), 'Box end', howEnd(o)); }
       else if (compOf(a) === sel.id) { here = pinMap[a].lab; there = pinLabel(b) + (far && compOf(b).startsWith('g') ? ' → ' + C[far].n : ''); hw = how2('Here', howEnd(a, far), 'Other end', howEnd(b, far)); }
       else { here = pinMap[b].lab; there = pinLabel(a) + (far ? ' (from ' + C[far].n + ')' : ''); hw = how2('Here', howEnd(b, far), 'Other end', howEnd(a, far)); }
       rows.push(row(id, k, here, there, wire, note, hw));
