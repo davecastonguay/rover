@@ -50,7 +50,11 @@ function leadFor(e) {
   if (p === '3V3' || p === 'GND') { const r = p === 'GND' ? RAILG : RAIL3; return boardLead(e, [[hx(0), hy(r)], [hx(-2), hy(r)]], {an: 'end'}); }
   return '';
 }
-export const perfboardList = () => boardListHTML('perf', 'final', HOLES, 'Wires on the perfboard', 'Final build. Each wire that leaves the perfboard, the hole or terminal it goes into, and what is at its other end. Parts on the board: R1–R8 (10 kΩ encoder pull-ups), R9–R12 (10 kΩ PWM pull-downs), R13 (100 kΩ), R14 (15 kΩ), C (0.1 µF) and 8 screw terminals.');
+const ENC_WIRE = (e) => /^E/.test(e.w[0]) || e.w[0] === 'L4';
+const endsFor = (enc) => boardEnds('perf', 'final').filter((e) => enc || !ENC_WIRE(e));
+export const perfboardList = (enc = true) => enc
+  ? boardListHTML('perf', 'final', HOLES, 'Wires on the perfboard, with encoders', 'Final build. Each wire that leaves the perfboard, the hole or terminal it goes into, and what is at its other end. Parts on the board: R1–R8 (10 kΩ encoder pull-ups), R9–R12 (10 kΩ PWM pull-downs), R13 (100 kΩ), R14 (15 kΩ), C (0.1 µF) and 8 screw terminals.')
+  : boardListHTML('perf', 'final', HOLES, 'Wires on the perfboard, without encoders', 'First build on a perfboard instead of a breadboard. Solder only the bottom part: the GND rail, R9–R12 (10 kΩ PWM pull-downs), R13 (100 kΩ), R14 (15 kΩ) and C (0.1 µF). Leave the encoder section empty; add it, in the same holes, when the encoders go in.', {ends: endsFor(false), note: 'the same wires as the breadboard in “Inside the box” (first build), soldered instead of pushed in'});
 
 function pad(c, r, label, side = 'right', cls = 'pb-pad') {
   const x = hx(c), y = hy(r);
@@ -64,8 +68,8 @@ function pad(c, r, label, side = 'right', cls = 'pb-pad') {
   return `<circle class="${cls}" cx="${x}" cy="${y}" r="7"/>` + t;
 }
 
-export function perfboardSVG() {
-  let s = `<svg viewBox="70 0 1040 1090" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
+export function perfboardSVG(enc = true) {
+  let s = `<svg viewBox="70 ${enc ? 0 : 200} 1040 ${enc ? 1090 : 890}" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
   // board and holes
   s += `<rect class="pb-board" x="${hx(-0.9)}" y="${hy(-0.9)}" width="${35.8 * P}" height="${27.8 * P}" rx="8"/>`;
   for (const [c, r] of [[0, 0], [34, 0], [0, 26], [34, 26]]) s += `<circle class="pb-mount" cx="${hx(c)}" cy="${hy(r)}" r="8"/>`;
@@ -78,8 +82,9 @@ export function perfboardSVG() {
   for (let r = 0; r < 27; r += 2) s += `<text class="pb-ruler" x="${hx(-0.9) - 8}" y="${hy(r) + 4}" text-anchor="end">${r}</text>`;
 
   // --- back side: rails and traces (bare wire) ---
-  s += trace(0, RAIL3, 33, RAIL3, 'pb-trace pb-r3') + trace(0, RAILG, 33, RAILG, 'pb-trace pb-rg');
-  for (const g of GROUPS) {
+  if (enc) s += trace(0, RAIL3, 33, RAIL3, 'pb-trace pb-r3');
+  s += trace(0, RAILG, 33, RAILG, 'pb-trace pb-rg');
+  if (enc) for (const g of GROUPS) {
     const V = g.c, G = g.c + 2, A = g.c + 4, B = g.c + 6;
     s += trace(V, 1, V, RAIL3) + trace(G, 1, G, 9) + trace(A, 1, A, 7) + trace(B, 1, B, 7);
   }
@@ -88,7 +93,8 @@ export function perfboardSVG() {
 
   // --- front side: parts ---
   // screw terminals: one 2-pole block per (V,G) and (A,B) pair
-  for (const g of GROUPS) {
+  if (!enc) s += `<rect class="pb-empty" x="${hx(0.4)}" y="${hy(-0.5)}" width="${33.2 * P}" height="${11.9 * P}" rx="6"/><text class="pb-sec bd-halo" x="${hx(17)}" y="${hy(5)}" text-anchor="middle">Encoder section: leave empty for now</text><text class="pb-val bd-halo" x="${hx(17)}" y="${hy(6)}" text-anchor="middle" style="font-size:12px">Terminals, R1–R8, the 3V3 rail and the G jumpers go here when the encoders arrive. Same holes as the full drawing.</text>`;
+  if (enc) for (const g of GROUPS) {
     for (const k of [0, 4]) {
       const x1 = hx(g.c + k) - 0.9 * P, w = 3.8 * P;
       s += `<rect class="pb-term" x="${x1}" y="${hy(-0.4)}" width="${w}" height="${2.2 * P}" rx="3"/>`;
@@ -107,14 +113,14 @@ export function perfboardSVG() {
   s += resistor(22, RAILG, 17, 'R14', '15k') + resistor(30, 17, 21, 'R13', '100k');
   s += `<path class="pb-leg" d="M${hx(26)},${hy(15)} V${hy(15.6)} M${hx(26)},${hy(16.4)} V${hy(17)}"/><path class="pb-cap" d="M${hx(26) - 9},${hy(15.6)} H${hx(26) + 9} M${hx(26) - 9},${hy(16.4)} H${hx(26) + 9}"/><text class="pb-lab" x="${hx(26) + 13}" y="${hy(16) - 2}">C</text><text class="pb-val" x="${hx(26) + 13}" y="${hy(16) + 10}">0.1 µF</text>`;
   // solder joints where parts meet traces
-  for (const g of GROUPS) for (const [c, r] of [[g.c + 4, 7], [g.c + 6, 7], [g.c + 4, RAIL3], [g.c + 6, RAIL3], [g.c + 2, 9], [g.c + 2, RAILG], [g.c, RAIL3]]) s += joint(c, r);
+  if (enc) for (const g of GROUPS) for (const [c, r] of [[g.c + 4, 7], [g.c + 6, 7], [g.c + 4, RAIL3], [g.c + 6, RAIL3], [g.c + 2, 9], [g.c + 2, RAILG], [g.c, RAIL3]]) s += joint(c, r);
   for (const p of PWM) s += joint(p.c, RAILG) + joint(p.c, 17);
   for (const [c, r] of [[22, RAILG], [22, 17], [26, RAILG], [26, 15], [26, 17], [30, 17], [30, 21]]) s += joint(c, r);
   // section labels and rail names
-  s += `<text class="pb-rail" x="${hx(33.4)}" y="${hy(RAIL3) + 4}">3V3 rail</text><text class="pb-rail" x="${hx(33.4)}" y="${hy(RAILG) + 4}">GND rail</text>`;
+  s += (enc ? `<text class="pb-rail" x="${hx(33.4)}" y="${hy(RAIL3) + 4}">3V3 rail</text>` : '') + `<text class="pb-rail" x="${hx(33.4)}" y="${hy(RAILG) + 4}">GND rail</text>`;
   s += `<text class="pb-sec bd-halo" x="${hx(5.3)}" y="${hy(12) + 5}">PWM pull-downs ↓</text><text class="pb-sec bd-halo" x="${hx(22)}" y="${hy(12) + 5}">Battery divider ↓</text>`;
   // every wire that leaves the board, from the model
-  for (const e of boardEnds('perf', 'final')) s += leadFor(e);
+  for (const e of endsFor(enc)) s += leadFor(e);
   // legend
   const ly = hy(27.2) + 150;
   s += `<line class="pb-trace" x1="150" y1="${ly}" x2="190" y2="${ly}"/><text class="pb-leg-t" x="198" y="${ly + 4}">bare wire on the back</text>`;

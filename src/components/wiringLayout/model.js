@@ -457,10 +457,21 @@ export function boardLead(e, pts, tag = {}) {
     `<g${rot}><rect class="bl-tag" x="${bx}" y="${y - 10}" width="${wd}" height="20" rx="10"/><text class="bl-tagt" x="${bx + wd / 2}" y="${y + 4}" text-anchor="middle">${esc(lab)}</text></g></g>`;
 }
 // Side panel for a board tab when nothing is selected: every wire end on the board, with its hole.
-export function boardListHTML(comp, ver, holeOf, title, intro) {
-  const ends = boardEnds(comp, ver);
+export function boardListHTML(comp, ver, holeOf, title, intro, opt = {}) {
+  const ends = opt.ends || boardEnds(comp, ver), fix = opt.fix || (h => h);
   const rows = ends.map(e => row(e.w[0], e.w[1], holeOf[e.pin] || e.pin, shortEnd(e.o, e.w), e.w[5], '', how2('Here', howEnd(e.p, e.w[7]), 'Other end', howEnd(e.o, e.w[7]))));
-  return `<h3>${esc(title)}</h3><p>${esc(intro)}</p><p class="note">${ends.length} wire ends: exactly the wires that touch the ${comp === 'bb' ? 'breadboard' : 'perfboard'} in “Inside the box”. Tap a lead or a tag to light the whole wire.</p><table><tbody>${rows.join('')}</tbody></table>`;
+  const note = opt.note || `exactly the wires that touch the ${comp === 'bb' ? 'breadboard' : 'perfboard'} in “Inside the box”`;
+  return fix(`<h3>${esc(title)}</h3><p>${esc(intro)}</p><p class="note">${ends.length} wire ends: ${esc(note)}. Tap a lead or a tag to light the whole wire.</p><table><tbody>${rows.join('')}</tbody></table>`);
+}
+// A board-tab tag layout for many leads leaving the top edge: rotated tags in staggered rows so neighbours never overlap.
+export function stackTags(leads, y0, rowH = 150) {
+  const last = [];
+  return leads.sort((a, b) => a.x - b.x).map(l => {
+    let r = 0;
+    while (last[r] !== undefined && l.x - last[r] < 24) r++;
+    last[r] = l.x;
+    return {...l, y: y0 - r * rowH};
+  });
 }
 
 // ---------- circuits: the wires grouped by what they do, in the order the current flows ----------

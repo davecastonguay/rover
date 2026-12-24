@@ -271,59 +271,59 @@ h1 { font-weight: 800; }
 .jr-wl .hide-v33 .w.k-v33, .jr-wl .hide-sig .w.k-sig, .jr-wl .hide-enc .w.k-enc, .jr-wl .hide-cab .w.k-cab { display: none; }
 
 /* Perfboard drawing (src/components/perfboardDrawing.js) */
-.jr-drawing svg .pb-board { fill: #dcc58e; stroke: #9a7d3f; stroke-width: 1.5; }
-[data-theme='dark'] .jr-drawing svg .pb-board { fill: #5a4a26; stroke: #a88c4f; }
-.jr-drawing svg .pb-hole { fill: #f7ecd0; stroke: #b39556; stroke-width: 1; }
-[data-theme='dark'] .jr-drawing svg .pb-hole { fill: #2c2414; stroke: #a88c4f; }
-.jr-drawing svg .pb-mount { fill: var(--jr-paper); stroke: #9a7d3f; stroke-width: 1.5; }
-.jr-drawing svg .pb-ruler { font-size: 10px; fill: var(--jr-muted); }
-.jr-drawing svg .pb-trace { stroke: #8d9a98; stroke-width: 5; stroke-linecap: round; opacity: .9; }
-.jr-drawing svg .pb-r3 { stroke: #1f66c9; }
-.jr-drawing svg .pb-rg { stroke: #2a2f2e; }
-[data-theme='dark'] .jr-drawing svg .pb-r3 { stroke: #78acff; }
-[data-theme='dark'] .jr-drawing svg .pb-rg { stroke: #c9d2cf; }
-.jr-drawing svg .pb-joint { fill: #c9cfd0; stroke: #6b7473; stroke-width: 1; }
-.jr-drawing svg .pb-leg { stroke: #6b7473; stroke-width: 2; fill: none; }
-.jr-drawing svg .pb-res { fill: #e8c98f; stroke: #8a6a2c; stroke-width: 1.2; }
-.jr-drawing svg .pb-cap { stroke: #c8742c; stroke-width: 3.5; }
-.jr-drawing svg .pb-term { fill: #2f8a5a; stroke: #1d5a3a; stroke-width: 1.2; }
-.jr-drawing svg .pb-mouth { fill: #1d3a2a; }
-.jr-drawing svg .pb-screw { fill: #c9cfd0; stroke: #5a6663; stroke-width: 1; }
-.jr-drawing svg .pb-pole { font-size: 11px; font-weight: 600; }
-.jr-drawing svg .pb-grp { font-family: var(--ifm-heading-font-family); font-size: 13px; font-weight: 700; }
-.jr-drawing svg .pb-cable { stroke: var(--jr-muted); stroke-width: 2.5; fill: none; }
-.jr-drawing svg .pb-jump { stroke: #111; stroke-width: 3.2; fill: none; stroke-linecap: round; }
-[data-theme='dark'] .jr-drawing svg .pb-jump { stroke: #e6ecea; }
-.jr-drawing svg .pb-pad { fill: none; stroke: #0b8a94; stroke-width: 3; }
-.jr-drawing svg .pb-jpad { stroke: #a3236f; }
-.jr-drawing svg .pb-lab { font-size: 11px; font-weight: 600; }
-.jr-drawing svg .pb-val { font-size: 9.5px; fill: var(--jr-muted); }
-.jr-drawing svg .pb-wl { font-size: 10.5px; fill: var(--jr-ink); }
-.jr-drawing svg .pb-rail { font-size: 11px; font-weight: 600; }
-.jr-drawing svg .pb-sec { font-family: var(--ifm-heading-font-family); font-size: 13px; font-weight: 700; }
-.jr-drawing svg .pb-leg-t { font-size: 11px; }
+:is(.jr-drawing, .jr-wl) svg .pb-board { fill: #dcc58e; stroke: #9a7d3f; stroke-width: 1.5; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-board { fill: #5a4a26; stroke: #a88c4f; }
+:is(.jr-drawing, .jr-wl) svg .pb-hole { fill: #f7ecd0; stroke: #b39556; stroke-width: 1; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-hole { fill: #2c2414; stroke: #a88c4f; }
+:is(.jr-drawing, .jr-wl) svg .pb-mount { fill: var(--jr-paper); stroke: #9a7d3f; stroke-width: 1.5; }
+:is(.jr-drawing, .jr-wl) svg .pb-ruler { font-size: 10px; fill: var(--jr-muted); }
+:is(.jr-drawing, .jr-wl) svg .pb-trace { stroke: #8d9a98; stroke-width: 5; stroke-linecap: round; opacity: .9; }
+:is(.jr-drawing, .jr-wl) svg .pb-r3 { stroke: #1f66c9; }
+:is(.jr-drawing, .jr-wl) svg .pb-rg { stroke: #2a2f2e; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-r3 { stroke: #78acff; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-rg { stroke: #c9d2cf; }
+:is(.jr-drawing, .jr-wl) svg .pb-joint { fill: #c9cfd0; stroke: #6b7473; stroke-width: 1; }
+:is(.jr-drawing, .jr-wl) svg .pb-leg { stroke: #6b7473; stroke-width: 2; fill: none; }
+:is(.jr-drawing, .jr-wl) svg .pb-res { fill: #e8c98f; stroke: #8a6a2c; stroke-width: 1.2; }
+:is(.jr-drawing, .jr-wl) svg .pb-cap { stroke: #c8742c; stroke-width: 3.5; }
+:is(.jr-drawing, .jr-wl) svg .pb-term { fill: #2f8a5a; stroke: #1d5a3a; stroke-width: 1.2; }
+:is(.jr-drawing, .jr-wl) svg .pb-mouth { fill: #1d3a2a; }
+:is(.jr-drawing, .jr-wl) svg .pb-screw { fill: #c9cfd0; stroke: #5a6663; stroke-width: 1; }
+:is(.jr-drawing, .jr-wl) svg .pb-pole { font-size: 11px; font-weight: 600; }
+:is(.jr-drawing, .jr-wl) svg .pb-grp { font-family: var(--ifm-heading-font-family); font-size: 13px; font-weight: 700; }
+:is(.jr-drawing, .jr-wl) svg .pb-cable { stroke: var(--jr-muted); stroke-width: 2.5; fill: none; }
+:is(.jr-drawing, .jr-wl) svg .pb-jump { stroke: #111; stroke-width: 3.2; fill: none; stroke-linecap: round; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-jump { stroke: #e6ecea; }
+:is(.jr-drawing, .jr-wl) svg .pb-pad { fill: none; stroke: #0b8a94; stroke-width: 3; }
+:is(.jr-drawing, .jr-wl) svg .pb-jpad { stroke: #a3236f; }
+:is(.jr-drawing, .jr-wl) svg .pb-lab { font-size: 11px; font-weight: 600; }
+:is(.jr-drawing, .jr-wl) svg .pb-val { font-size: 9.5px; fill: var(--jr-muted); }
+:is(.jr-drawing, .jr-wl) svg .pb-wl { font-size: 10.5px; fill: var(--jr-ink); }
+:is(.jr-drawing, .jr-wl) svg .pb-rail { font-size: 11px; font-weight: 600; }
+:is(.jr-drawing, .jr-wl) svg .pb-sec { font-family: var(--ifm-heading-font-family); font-size: 13px; font-weight: 700; }
+:is(.jr-drawing, .jr-wl) svg .pb-leg-t { font-size: 11px; }
 
 /* Breadboard drawing (src/components/breadboardDrawing.js), shares the .pb-* classes */
-.jr-drawing svg .bd-board { fill: #f4f2ec; stroke: #c9c4b5; stroke-width: 1.5; }
-[data-theme='dark'] .jr-drawing svg .bd-board { fill: #2e3130; stroke: #5c615f; }
-.jr-drawing svg .bd-channel { fill: #e2ded2; }
-[data-theme='dark'] .jr-drawing svg .bd-channel { fill: #232625; }
-.jr-drawing svg .bd-strip { fill: #d8e7e8; stroke: #9ec3c6; stroke-width: 1; }
-.jr-drawing svg .bd-unused { fill: transparent; stroke: #dcd8cc; stroke-dasharray: 3 3; }
-.jr-drawing svg .bd-gnd { fill: #d3dcef; stroke: #1f66c9; }
-[data-theme='dark'] .jr-drawing svg .bd-strip { fill: #26403f; stroke: #3f6a6c; }
-[data-theme='dark'] .jr-drawing svg .bd-unused { fill: transparent; stroke: #454a48; }
-[data-theme='dark'] .jr-drawing svg .bd-gnd { fill: #23324f; stroke: #78acff; }
-.jr-drawing svg .bd-hole { fill: #3b4644; }
-[data-theme='dark'] .jr-drawing svg .bd-hole { fill: #0e1110; }
-.jr-drawing svg .bd-red { stroke: #d1352b; stroke-width: 2; }
-.jr-drawing svg .bd-blue { stroke: #1f66c9; stroke-width: 2; }
-.jr-drawing svg .bd-bat { stroke: #d1352b; }
-.jr-drawing svg .bd-note { font-size: 12px; fill: var(--jr-muted); font-style: italic; }
-.jr-drawing svg .bd-tag { font-family: var(--ifm-heading-font-family); font-size: 12.5px; font-weight: 700; }
-.jr-drawing svg .bd-halo { paint-order: stroke; stroke: #f4f2ec; stroke-width: 5px; stroke-linejoin: round; }
-[data-theme='dark'] .jr-drawing svg .bd-halo { stroke: #2e3130; }
-.jr-drawing svg .bd-small { font-size: 9.5px; }
+:is(.jr-drawing, .jr-wl) svg .bd-board { fill: #f4f2ec; stroke: #c9c4b5; stroke-width: 1.5; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-board { fill: #2e3130; stroke: #5c615f; }
+:is(.jr-drawing, .jr-wl) svg .bd-channel { fill: #e2ded2; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-channel { fill: #232625; }
+:is(.jr-drawing, .jr-wl) svg .bd-strip { fill: #d8e7e8; stroke: #9ec3c6; stroke-width: 1; }
+:is(.jr-drawing, .jr-wl) svg .bd-unused { fill: transparent; stroke: #dcd8cc; stroke-dasharray: 3 3; }
+:is(.jr-drawing, .jr-wl) svg .bd-gnd { fill: #d3dcef; stroke: #1f66c9; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-strip { fill: #26403f; stroke: #3f6a6c; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-unused { fill: transparent; stroke: #454a48; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-gnd { fill: #23324f; stroke: #78acff; }
+:is(.jr-drawing, .jr-wl) svg .bd-hole { fill: #3b4644; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-hole { fill: #0e1110; }
+:is(.jr-drawing, .jr-wl) svg .bd-red { stroke: #d1352b; stroke-width: 2; }
+:is(.jr-drawing, .jr-wl) svg .bd-blue { stroke: #1f66c9; stroke-width: 2; }
+:is(.jr-drawing, .jr-wl) svg .bd-bat { stroke: #d1352b; }
+:is(.jr-drawing, .jr-wl) svg .bd-note { font-size: 12px; fill: var(--jr-muted); font-style: italic; }
+:is(.jr-drawing, .jr-wl) svg .bd-tag { font-family: var(--ifm-heading-font-family); font-size: 12.5px; font-weight: 700; }
+:is(.jr-drawing, .jr-wl) svg .bd-halo { paint-order: stroke; stroke: #f4f2ec; stroke-width: 5px; stroke-linejoin: round; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-halo { stroke: #2e3130; }
+:is(.jr-drawing, .jr-wl) svg .bd-small { font-size: 9.5px; }
 
 /* Shopping list build switch */
 .jr-build-seg { display: inline-flex; margin: 0 0 .8rem; border: 1px solid var(--jr-line); border-radius: 8px; overflow: hidden; }
@@ -343,3 +343,7 @@ h1 { font-weight: 800; }
 .jr-drawing svg .bl-tag, .jr-wl svg .bl-tag { fill: var(--jr-paper, var(--paper)); stroke: var(--c); stroke-width: 2; cursor: pointer; }
 .jr-drawing svg .bl-tagt, .jr-wl svg .bl-tagt { font-size: 11.5px; font-weight: 600; fill: var(--jr-ink, var(--ink)); pointer-events: none; }
 .jr-wl svg .w .ln { fill: none; }
+:is(.jr-drawing, .jr-wl) svg .bd-3v3 { fill: #fbe0de; stroke: #d1352b; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-3v3 { fill: #4a2523; stroke: #ff6b62; }
+:is(.jr-drawing, .jr-wl) svg .pb-empty { fill: rgba(255, 255, 255, .45); stroke: #9a7d3f; stroke-width: 1.5; stroke-dasharray: 6 5; }
+[data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-empty { fill: rgba(0, 0, 0, .35); stroke: #a88c4f; }

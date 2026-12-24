@@ -1,13 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {K, C, GROUPS, VERSIONS, HINTS, CIRCUITS, boxSVG, roverSVG, sideSVG, highlight, panelHTML} from './wiringLayout/model';
-import {breadboardSVG, breadboardList} from './breadboardDrawing';
-import {perfboardSVG, perfboardList} from './perfboardDrawing';
-
-const BOARDS = {
-  breadboard: {ver: 'first', svg: breadboardSVG, list: breadboardList, hint: 'First build only. Column 1 on the left, rows a–e on top; only the bottom half and the blue (−) rail are used. Shaded strips are the metal inside: legs in the same strip are connected. Every coloured lead is a wire from “Inside the box”: tap it.'},
-  perfboard: {ver: 'final', svg: perfboardSVG, list: perfboardList, hint: 'Final build only. Seen from the front (parts side), terminals at the top. Silver lines are bare wire on the back, seen through the board. Every coloured lead is a wire from “Inside the box”: tap it.'},
-};
+import {BOARD_TABS, boardView} from './boardViews';
 
 const VIEWS = [['rover', 'Whole rover'], ['box', 'Inside the box'], ['side', 'Side view'], ['breadboard', 'Breadboard'], ['perfboard', 'Perfboard']];
 
@@ -22,8 +16,7 @@ export default function WiringLayout({view: startView = 'box', version: startVer
   const stage = useRef(null);
   const top = useRef(null);
 
-  const board = BOARDS[view];
-  const pver = board ? board.ver : ver;
+  const board = BOARD_TABS[view] ? boardView(view, ver) : null;
   const svg = useMemo(() => (board ? board.svg() : view === 'box' ? boxSVG(ver) : view === 'rover' ? roverSVG(ver) : sideSVG()), [view, ver]);
   useEffect(() => highlight(stage.current && stage.current.querySelector('svg'), sel), [svg, sel]);
 
@@ -43,7 +36,7 @@ export default function WiringLayout({view: startView = 'box', version: startVer
   const circuit = (id) => {
     const k = CIRCUITS.find((x) => x.id === id);
     if (k.only) setVer(k.only);
-    if (view === 'side' || BOARDS[view]) setView('box');
+    if (view === 'side' || BOARD_TABS[view]) setView('box');
     setSel({t: 'k', id});
   };
   const onPanel = (e) => {
@@ -61,9 +54,9 @@ export default function WiringLayout({view: startView = 'box', version: startVer
         ))}
       </div>
       <div className="jr-wl-bar">
-        {!board && <div className="jr-wl-seg" role="group" aria-label="Version">
+        {<div className="jr-wl-seg" role="group" aria-label="Version">
           {Object.entries(VERSIONS).map(([v, l]) => (
-            <button key={v} aria-pressed={ver === v} onClick={() => setVer(v)}>{l}</button>
+            <button key={v} aria-pressed={ver === v} onClick={() => setVer(v)}>{board ? board.verLabels[v] : l}</button>
           ))}
         </div>}
         {Object.entries(K).map(([k, l]) => (
@@ -93,7 +86,7 @@ export default function WiringLayout({view: startView = 'box', version: startVer
         </div>
         <aside className="jr-wl-info" aria-live="polite"
           onClick={onPanel}
-          dangerouslySetInnerHTML={{__html: board && !sel ? board.list() : panelHTML(sel, pver, guide)}} />
+          dangerouslySetInnerHTML={{__html: board ? board.panel(sel, guide) : panelHTML(sel, ver, guide)}} />
       </div>
       {list && (
         <div className="jr-wl-groups">

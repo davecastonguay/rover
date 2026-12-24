@@ -1,5 +1,5 @@
 ---
-title: Perfboard (final build)
+title: Perfboard
 sidebar_label: Perfboard
 description: Every part on the JellyRover perfboard, where it goes hole by hole, how to solder it, and how to test it.
 ---
@@ -7,7 +7,7 @@ description: Every part on the JellyRover perfboard, where it goes hole by hole,
 import Drawing from '@site/src/components/Drawing';
 import {perfboardSVG} from '@site/src/components/perfboardDrawing';
 
-# Perfboard (final build)
+# Perfboard
 
 The perfboard is a small board full of holes where you solder the few parts that sit between the motors' encoders, the ESP32 and the motor drivers. It has three jobs:
 
@@ -21,7 +21,16 @@ The [first build](./wiring-layout.mdx) has no encoders, so its [breadboard](./br
 
 :::
 
-## The board, hole by hole
+This page has two versions:
+
+- **[With encoders](#with-encoders)**: the final build. Most of this page.
+- **[Without encoders](#without-encoders)**: if you'd rather solder the first build than use a breadboard. Only the bottom part of the same board.
+
+The [wiring layout](./wiring-layout.mdx) has the same drawings in its **Perfboard** tab, with a **Without / With encoders** switch: tap any wire there to see both its ends.
+
+## With encoders {/* #with-encoders */}
+
+### The board, hole by hole
 
 Seen from the **front** (the parts side), with the screw terminals along the top edge. Columns are numbered 0–34 from the left and rows 0–26 from the top, so "col 6, row 7" means one exact hole. The silver lines are bare wire soldered on the **back**, drawn as if you could see through the board.
 
@@ -33,7 +42,7 @@ Seen from the back, left and right swap: column 0 is on your right. Turn the boa
 
 :::
 
-## Parts on the board
+### Parts on the board
 
 | Ref | Part | Holes (front) | What it does |
 |---|---|---|---|
@@ -50,7 +59,7 @@ Seen from the back, left and right swap: column 0 is on your right. Turn the boa
 
 That's 14 resistors (12 × 10k, 1 × 100k, 1 × 15k), 1 capacitor, 8 terminal blocks and 4 jumpers. Resistors lie flat, 4 holes long (10 mm).
 
-## Traces on the back
+### Traces on the back
 
 All bare wire: solid 22 AWG with the insulation stripped, or the legs you cut off the resistors. Solder it at least every second hole.
 
@@ -68,7 +77,7 @@ All bare wire: solid 22 AWG with the insulation stripped, or the legs you cut of
 
 The 3V3 rail and the GND rail must never touch: row 12 stays empty between them.
 
-## Solder it, step by step
+### Solder it, step by step
 
 You need: soldering iron, solder, flush cutters, wire strippers, a multimeter, masking tape and a marker. Work with the battery out and nothing else connected.
 
@@ -100,7 +109,7 @@ You need: soldering iron, solder, flush cutters, wire strippers, a multimeter, m
 11. **Mount it** on the tray with M3 nylon standoffs in the corner holes, and zip-tie the bundle of wires so they can't pull on the solder joints.
 12. **Encoder cables.** Screw each motor's encoder wires into its terminals: blue to V, black to G, yellow to A, green to B. Check your motor's label first, because colours can differ.
 
-## Test it before connecting
+### Test it before connecting
 
 Multimeter on beep (continuity), then on 20 kΩ or 200 kΩ. Nothing connected to the board yet.
 
@@ -117,3 +126,30 @@ Multimeter on beep (continuity), then on 20 kΩ or 200 kΩ. Nothing connected to
 | Any two neighbouring columns | No beep | Solder bridge |
 
 Then, in [stage 7](./stages/07-electronics.mdx), with the battery in: the GPIO32 hole reads about battery voltage × 0.13 (2.5 V at 19.5 V), and each encoder A/B hole reads 3.3 V when nothing pulls it down.
+
+## Without encoders {/* #without-encoders */}
+
+The first build, soldered on the perfboard instead of pushed into a breadboard. Use the same board and the same holes as above, but solder only the bottom part now. When the encoders arrive you add the top part without moving anything.
+
+<Drawing svg={perfboardSVG(false)} minWidth={760} caption="Without encoders. Only the GND rail (row 13), the PWM pull-downs R9–R12 and the battery divider (R13, R14, C). The dashed area is the encoder section, left empty for now." />
+
+### What to solder now
+
+| Ref | Part | Holes | What it does |
+|---|---|---|---|
+| GND rail | Bare wire on the back | Row 13, cols 0–33 | GND for the pull-downs and the divider |
+| R9–R12 | 10 kΩ | Cols 3, 7, 11, 15, rows 13 → 17 | PWM pull-downs |
+| R13 | 100 kΩ | Col 30, rows 17 → 21 | Divider, top half |
+| R14 | 15 kΩ | Col 22, rows 13 → 17 | Divider, bottom half |
+| C | 0.1 µF | Col 26, rows 15 → 17 | Smooths the battery reading |
+
+Then the back traces for the PWM columns (rows 17–23), the divider node (row 17, cols 22–30), the capacitor (col 26, rows 13–15) and SW+ (col 30, rows 21–23), exactly as in the traces table above. Skip the 3V3 rail, R1–R8, the terminals and the G jumpers.
+
+### Wires
+
+L5 (GND rail, col 0, row 13), S1, S3, S5, S7 (rows 20 and 23 of cols 3, 7, 11, 15) and P13 (col 24 row 17, col 30 row 23): the same holes as in the wire table above. No L4 and no E wires yet.
+
+### Test it
+
+The same tests as above, except the ones for 3V3, the terminals and the encoder pull-ups.
+

@@ -1,5 +1,5 @@
 ---
-title: Breadboard (first build)
+title: Breadboard
 sidebar_label: Breadboard
 description: Every part on the JellyRover first-build breadboard, hole by hole, with the wires, how to fit them and how to test them.
 ---
@@ -7,7 +7,7 @@ description: Every part on the JellyRover first-build breadboard, hole by hole, 
 import Drawing from '@site/src/components/Drawing';
 import {breadboardSVG} from '@site/src/components/breadboardDrawing';
 
-# Breadboard (first build)
+# Breadboard
 
 In the [first build](./wiring-layout.mdx) (no encoders yet), a half-size breadboard replaces the perfboard. Nothing is soldered: parts and wires just push into the holes. It does two jobs:
 
@@ -16,11 +16,20 @@ In the [first build](./wiring-layout.mdx) (no encoders yet), a half-size breadbo
 
 That's 7 parts. The [perfboard](./perfboard.mdx) of the final build has the same 7, plus the encoder parts.
 
-## How a breadboard is joined inside
+This page has two versions:
+
+- **[Without encoders](#without-encoders)**: the first build. Most of this page.
+- **[With encoders](#with-encoders)**: if you'd rather keep the breadboard when the encoders go in, instead of soldering the perfboard. The top half takes the 8 encoder pull-ups.
+
+The [wiring layout](./wiring-layout.mdx) has the same drawings in its **Breadboard** tab, with a **Without / With encoders** switch: tap any wire there to see both its ends.
+
+## Without encoders {/* #without-encoders */}
+
+### How a breadboard is joined inside
 
 Under each group of 5 holes is a metal strip. In the middle area, the holes of one **column** (a–e, or f–j) are joined; the gap in the middle separates the top half from the bottom half. Along each edge, the long **rails** join all the holes of one line, marked by a red (+) or blue (−) stripe. Two parts are connected when their legs are in the same strip.
 
-## The board, hole by hole
+### The board, hole by hole
 
 The breadboard lies flat with column 1 on the left and rows a–e on top. Only the bottom half and the blue rail at the bottom are used. Hole names are column + row: "3f" means column 3, row f.
 
@@ -32,7 +41,7 @@ Breadboards differ: on some, the bottom rail next to row j is red (+) instead of
 
 :::
 
-## Parts and where they go
+### Parts and where they go
 
 | Ref | Part | Legs in | What it does |
 |---|---|---|---|
@@ -44,7 +53,7 @@ Breadboards differ: on some, the bottom rail next to row j is red (+) instead of
 | R6 | 15 kΩ (brown-green-orange) | 26j and the GND rail | Divider, bottom half (to GND) |
 | C | 0.1 µF ceramic (marked 104) | 26i and the GND rail at column 28 | Smooths the battery reading. No + or −. |
 
-## Wires and where they go
+### Wires and where they go
 
 | Hole | Wire | Other end | Kind of wire |
 |---|---|---|---|
@@ -62,7 +71,7 @@ Breadboards differ: on some, the bottom rail next to row j is red (+) instead of
 
 The DIR wires (S2, S4, S6, S8) don't touch the breadboard. They go straight from the ESP32 to the drivers.
 
-## Put it together, step by step
+### Put it together, step by step
 
 Do it all with the battery out.
 
@@ -75,7 +84,7 @@ Do it all with the battery out.
 7. **SW+ last.** Push the SW+ wire into 30f only after everything else is checked. It carries the battery voltage: keep it away from the ESP32 wires, and never push it into a rail.
 8. **Fix it down.** Peel the backing and stick the breadboard to the tray beside the ESP32. Put a strip of tape over the jumpers and wires so bumps can't pull them out.
 
-## Test it before connecting
+### Test it before connecting
 
 Multimeter on beep, then on 20 kΩ or 200 kΩ. No wires in yet, except where the table says.
 
@@ -89,6 +98,40 @@ Multimeter on beep, then on 20 kΩ or 200 kΩ. No wires in yet, except where the
 | Neighbouring columns (2f–3f, 3f–4f …) | No beep | A leg bent across into the next strip |
 
 With the battery in ([stage 7](./stages/07-electronics.mdx)): 26f reads about battery voltage × 0.13 (2.5 V at 19.5 V), and each PWM row reads 0 V until the firmware drives it.
+
+## With encoders {/* #with-encoders */}
+
+The same breadboard, with the encoders added in the top half. The bottom half doesn't change at all. The wires are the ones the [perfboard](./perfboard.mdx) would take (same IDs: L4, E-pwr, E1–E4), pushed in instead of soldered.
+
+<Drawing svg={breadboardSVG(true)} minWidth={760} caption="With encoders. Top red rail = 3V3 (from ESP32 3V3, L4). Top blue rail = GND, joined to the bottom blue rail by jumper J1 at column 29. Each encoder signal has its own strip in the top half: the encoder wire in row b, the wire to the ESP32 in row d, and a 10 kΩ pull-up from row a to the 3V3 rail." />
+
+### What to add
+
+| Ref | Part | Legs or wire in | What it does |
+|---|---|---|---|
+| R7, R8 | 10 kΩ | 4a and 6a, each to the top red rail above it | FL A and B pull-ups |
+| R9, R10 | 10 kΩ | 10a and 12a, to the top red rail | RL A and B pull-ups |
+| R11, R12 | 10 kΩ | 16a and 18a, to the top red rail | FR A and B pull-ups |
+| R13, R14 | 10 kΩ | 22a and 24a, to the top red rail | RR A and B pull-ups |
+| J1 | Short jumper wire | Top blue rail and bottom blue rail, column 29 | Makes the top blue rail GND too |
+| L4 | 22 AWG solid | Top red rail, column 2 → ESP32 3V3 | Powers the rail, the pull-ups and the encoders |
+
+The resistor names are the breadboard's own (R1–R6 are already used in the bottom half). Each pull-up steps over the top blue rail on its way to the red one: bend its legs so they don't touch the blue rail's holes.
+
+### Encoder wires
+
+| Motor | Blue (V) | Black (G) | Yellow (A) | Green (B) | A to ESP32 | B to ESP32 |
+|---|---|---|---|---|---|---|
+| FL | red rail, col 8 | blue rail, col 8 | 4b | 6b | 4d → GPIO34 | 6d → GPIO35 |
+| RL | red rail, col 14 | blue rail, col 14 | 10b | 12b | 10d → GPIO36 (VP) | 12d → GPIO39 (VN) |
+| FR | red rail, col 20 | blue rail, col 20 | 16b | 18b | 16d → GPIO16 | 18d → GPIO17 |
+| RR | red rail, col 27 | blue rail, col 28 | 22b | 24b | 22d → GPIO4 | 24d → GPIO13 |
+
+The motor's encoder wires are stranded, and stranded wire doesn't stay in a breadboard. Crimp a male Dupont pin on each one, or tin the end with solder, before you push it in.
+
+### Test it
+
+With nothing powered: each of 4b, 6b, 10b, 12b, 16b, 18b, 22b and 24b reads **10 kΩ** to the top red rail. The top red rail to either blue rail: **no beep**. Top blue rail to bottom blue rail: **beep** (J1). Then the firmware's encoder counts should change when you turn each wheel by hand.
 
 ## Moving to the perfboard
 
