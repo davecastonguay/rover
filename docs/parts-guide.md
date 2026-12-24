@@ -30,17 +30,25 @@ A quick reference to every part on the [shopping list](./shopping.mdx): what it 
 
 **What it is:** a board full of holes with copper pads, for soldering your own small circuit.
 
-**On JellyRover:** it holds the 8 encoder **pull-ups**, the 4 PWM **pull-downs**, the battery **voltage divider**, and the screw terminals for the encoder wires.
+**On JellyRover:** it holds the 8 encoder **pull-ups**, the 4 PWM **pull-downs**, the battery **voltage divider**, and the screw terminals for the encoder wires. See the [perfboard page](./perfboard.mdx).
 
-**Used in:** stage 7.
+**Used in:** the final build (stage 7, or before stage 9 if you start with the first build).
 
 ### Breadboard and jumper wires {/* #bb */}
 
 **What it is:** a plastic board with spring clips inside, so you can push wires and parts in without soldering. Jumpers are short wires with pins on the ends.
 
-**On JellyRover:** only for the stage 5 bench test, before anything is permanent.
+**On JellyRover:** the stage 5 bench test, and in the first build it replaces the perfboard: it holds the 4 PWM pull-downs and the battery divider. See the [breadboard page](./breadboard.mdx).
 
-**Used in:** stage 5.
+**Used in:** stage 5, and stage 7 in the first build.
+
+### Solid-core hookup wire {/* #solid */}
+
+**What it is:** wire with one stiff copper core instead of many fine strands.
+
+**On JellyRover:** first build only. A solid end pushes cleanly into a breadboard hole; stranded wire frays and doesn't hold. Use it from the ESP32 breakout's screw terminals to the breadboard.
+
+**Used in:** stage 7, first build.
 
 ### Resistor kit, screw terminals and capacitors {/* #res */}
 

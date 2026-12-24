@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Link from '@docusaurus/Link';
 import {useTicks} from './store';
 
@@ -16,11 +16,20 @@ export function partsTotals(parts, ticks) {
   };
 }
 
-export default function PartsList({parts, version}) {
+const BUILDS = [['all', 'Everything for V1'], ['first', 'First build only']];
+export const forBuild = (parts, build) => parts.filter((p) => build !== 'first' ? true : p.b !== 'final');
+
+export default function PartsList({parts: all, version, build: startBuild = 'all'}) {
   const {ticks, set} = useTicks(version);
+  const [build, setBuild] = useState(startBuild);
+  const parts = forBuild(all, build);
   const t = partsTotals(parts, ticks);
   return (
     <>
+      <div className="jr-build-seg" role="group" aria-label="Which build">
+        {BUILDS.map(([b, l]) => <button key={b} aria-pressed={build === b} onClick={() => setBuild(b)}>{l}</button>)}
+      </div>
+      {build === 'first' && <p className="jr-build-note">The first build: no encoders wired, a breadboard instead of the perfboard. The perfboard is hidden; the specs below say what the first build needs.</p>}
       <div className="jr-totals">
         <span>Estimated total <b>{fmt(t.total)}</b></span>
         <span>Ordered <b>{t.done} / {t.count}</b> items · {fmt(t.ordered)}</span>
@@ -58,13 +67,15 @@ export default function PartsList({parts, version}) {
                   <label htmlFor={id}>{it.n}</label>
                   {it.crit && <span className="jr-tag crit">critical</span>}
                   {it.opt && <span className="jr-tag">optional</span>}
+                  {it.b === 'final' && <span className="jr-tag">final build</span>}
+                  {it.b === 'first' && <span className="jr-tag">first build</span>}
                   <Link className="jr-whatis" to={'/book/parts-guide#' + it.id} title="What is this part and what is it for?">
                     what is it?
                   </Link>
                 </td>
                 <td className="num">{it.q}</td>
                 <td className="num">{fmt(it.q * it.p)}</td>
-                <td>{it.spec}</td>
+                <td>{build === 'first' && it.s1 ? it.s1 : it.spec}</td>
                 <td>
                   <a href={it.u} target="_blank" rel="noopener noreferrer">{it.w}</a>
                 </td>

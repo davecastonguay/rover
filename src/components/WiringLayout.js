@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import {K, C, GROUPS, VERSIONS, HINTS, boxSVG, roverSVG, sideSVG, highlight, panelHTML} from './wiringLayout/model';
+import {K, C, GROUPS, VERSIONS, HINTS, CIRCUITS, boxSVG, roverSVG, sideSVG, highlight, panelHTML} from './wiringLayout/model';
 
 const VIEWS = [['rover', 'Whole rover'], ['box', 'Inside the box'], ['side', 'Side view']];
 
@@ -31,6 +31,17 @@ export default function WiringLayout({view: startView = 'box', version: startVer
     else if (view === 'rover') setView('box');
     top.current && top.current.scrollIntoView({block: 'start'});
   };
+  const circuit = (id) => {
+    const k = CIRCUITS.find((x) => x.id === id);
+    if (k.only) setVer(k.only);
+    if (view === 'side') setView('box');
+    setSel({t: 'k', id});
+  };
+  const onPanel = (e) => {
+    const k = e.target.closest('[data-k]');
+    if (k) circuit(k.dataset.k);
+    else if (e.target.closest('[data-clear]')) setSel(null);
+  };
   const stageClass = ['jr-wl-stage'].concat(hidden.map((k) => 'hide-' + k)).join(' ');
 
   return (
@@ -58,13 +69,21 @@ export default function WiringLayout({view: startView = 'box', version: startVer
           </div>
         )}
       </div>
+      <div className="jr-wl-circuits" role="group" aria-label="Follow a circuit">
+        <span>Follow a circuit:</span>
+        {CIRCUITS.map((k, i) => (
+          <button key={k.id} aria-pressed={!!sel && sel.t === 'k' && sel.id === k.id} onClick={() => circuit(k.id)}>
+            {i + 1}. {k.t}{k.only ? ' (final)' : ''}
+          </button>
+        ))}
+      </div>
       <div className="jr-wl-main">
         <div>
           <div className={stageClass} data-z={zoom} ref={stage} onClick={onStage} dangerouslySetInnerHTML={{__html: svg}} />
           <p className="jr-wl-hint">{view === 'box' && ver === 'first' ? HINTS.first : HINTS[view]}</p>
         </div>
         <aside className="jr-wl-info" aria-live="polite"
-          onClick={(e) => e.target.closest('[data-clear]') && setSel(null)}
+          onClick={onPanel}
           dangerouslySetInnerHTML={{__html: panelHTML(sel, ver, guide)}} />
       </div>
       {list && (

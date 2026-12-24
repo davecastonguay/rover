@@ -5,6 +5,7 @@ description: An interactive drawing of every part, connector and wire on JellyRo
 ---
 
 import WiringLayout from '@site/src/components/WiringLayout';
+import Circuits from '@site/src/components/Circuits';
 
 # Wiring layout
 
@@ -17,7 +18,15 @@ There are two versions of the inside of the box:
 
 Everything outside the breadboard or perfboard is the same in both versions: power, e-stop, drivers, motors and the ESP32.
 
+**New to wiring?** Don't try to read all the wires at once. Use **Follow a circuit** above the drawing: it lights up one circuit at a time, in the order the current flows, and explains each wire, why it's there and how to check it. Start with circuit 1 and press → to go to the next. The same explanations are written out [below the drawing](#how-it-all-connects).
+
 <WiringLayout view="box" version="first" />
+
+## How it all connects {/* #how-it-all-connects */}
+
+The rover has 8 circuits. Each one starts somewhere, goes through a few wires and parts, and comes back. The wire IDs match the drawing and the [wiring table](./wiring.mdx).
+
+<Circuits />
 
 ## Moving from the first build to the final build
 

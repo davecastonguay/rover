@@ -85,19 +85,19 @@ export const W = [
   ['P11','bat','swb.3','fuse2.in','y748 x756','18 AWG red','Feeds both bucks through the 2 A fuse.'],
   ['P11','bat','fuse2.out','buck12.IN+','x1004 y344','18 AWG red','Splits after the fuse.'],
   ['P11','bat','fuse2.out','buck5.IN+','x1008 y348','18 AWG red','Splits after the fuse.'],
-  ['P12','gnd','gndb.4','buck12.IN-','y752 x980 y352','18 AWG black',''],
-  ['P12','gnd','gndb.5','buck5.IN-','y756 x984 y356','18 AWG black',''],
+  ['P12','gnd','gndb.4','buck12.IN-','y752 x980 y352','18 AWG black','Return path for the 12 V buck.'],
+  ['P12','gnd','gndb.5','buck5.IN-','y756 x984 y356','18 AWG black','Return path for the 5 V buck.'],
   ['P13','bat','swb.4','perf.SW+','y760 x976','22 AWG','To the 100 kΩ resistor of the battery divider.'],
   ['P13','sig','perf.BATT','esp.32','y478 x492 y225','22 AWG','Divider node: about battery voltage × 0.13 (2.5 V at 19.5 V).'],
   ['C1','ctl','buck12.OUT+','gEs.c','x990 y876','22 AWG, 2-core cable','Up to one side of the e-stop’s NC contact.','estop'],
   ['C2','ctl','gEs.c','rly.86','y716','22 AWG, same cable','Back from the other side of the e-stop contact.','estop'],
   ['C3','ctl','rly.85','buck12.OUT-','y720 x994 y78','22 AWG','Closes the coil loop.'],
   ['L1','v5','buck5.OUT+','esp.5V','y72 x540 y465','22 AWG','Set the buck to 5.1 V before connecting.'],
-  ['L2','gnd','buck5.OUT-','esp.GNDR1','y66 x840','22 AWG',''],
-  ['L3','gnd','esp.GNDL','mdd1.GND','','22 AWG','Common signal ground.'],
-  ['L3','gnd','esp.GNDL','mdd2.GND','','22 AWG','Common signal ground.'],
+  ['L2','gnd','buck5.OUT-','esp.GNDR1','y66 x840','22 AWG','The ESP32’s power return. The buck’s IN− and OUT− are joined inside it, so this ground is also the battery ground.'],
+  ['L3','gnd','esp.GNDL','mdd1.GND','','22 AWG','Common signal ground: the driver reads PWM and DIR as voltages measured from this GND.'],
+  ['L3','gnd','esp.GNDL','mdd2.GND','','22 AWG','Common signal ground: the driver reads PWM and DIR as voltages measured from this GND.'],
   ['L4','v33','esp.3V3','perf.3V3','x534 y524','22 AWG','Powers the encoders and pull-ups.'],
-  ['L5','gnd','esp.GNDL','perf.GND','x528 y520','22 AWG',''],
+  ['L5','gnd','esp.GNDL','perf.GND','x528 y520','22 AWG','GND rail for the pull-downs, the divider and the encoders.'],
   ['S2','sig','esp.26','mdd1.DIR1','','22 AWG / jumper','FL direction.'],
   ['S4','sig','esp.14','mdd1.DIR2','','22 AWG / jumper','RL direction.'],
   ['S6','sig','esp.5','mdd2.DIR1','x868 y486 x483','22 AWG / jumper','FR direction.'],
@@ -290,7 +290,7 @@ export function boxSVG(ver = 'final') {
     if (id === 'esp') s += `<rect class="blk" x="${c.x + 70}" y="${c.y + 50}" width="${c.w - 140}" height="${c.h - 80}" rx="4"/><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + 160}" text-anchor="middle">ESP32-WROOM-32</text><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + c.h - 40}" text-anchor="middle">USB-C</text><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + c.h - 26}" text-anchor="middle">toward the lid</text>`;
     if (id === 'perf') s += perfInside(c);
     if (id === 'bb') s += bbInside(c);
-    if (id === 'rly') s += `</g><g class="c" data-c="diode"><path class="lead" d="M647.5,776 V796 M702.5,776 V796 M647.5,796 H664 M686,796 H702.5" style="stroke:var(--ink)"/><polygon points="664,789 664,803 682,796" fill="var(--ink)"/><line x1="684" y1="788" x2="684" y2="804" stroke="var(--ink)" stroke-width="2.5"/><rect x="640" y="780" width="70" height="30" fill="transparent"/>`;
+    if (id === 'rly') s += `</g><g class="c" data-c="diode"><path class="lead" d="M647.5,776 V796 M702.5,776 V796 M647.5,796 H664 M686,796 H702.5" style="stroke:var(--ink)"/><polygon points="686,789 686,803 668,796" fill="var(--ink)"/><line x1="666" y1="788" x2="666" y2="804" stroke="var(--ink)" stroke-width="2.5"/><rect x="640" y="780" width="70" height="30" fill="transparent"/>`;
     // pins
     for (const [pid, p] of Object.entries(pinMap)) {
       if (p.comp !== id) continue;
@@ -430,6 +430,103 @@ export function sideSVG() {
 }
 
 
+// ---------- circuits: the wires grouped by what they do, in the order the current flows ----------
+// w = wire IDs (only those present in the chosen version light up), c = extra parts to light, only = one version.
+export const CIRCUITS = [
+  {id: 'power', t: 'Battery to the SW+ bus', w: ['P1','P2','P3','P4'], c: ['adapter','xt','fuse10','msw','gBat','swb','gndb'],
+    what: 'Battery power comes into the rover. Everything else starts from here.',
+    steps: [
+      ['P1', 'Battery + leaves the DeWalt adapter, through the XT60 plug, into the 10 A fuse.'],
+      ['P2', 'From the fuse to the master switch.'],
+      ['P3', 'From the switch, through the PG9 gland into the box, to the SW+ bus (a 5-way WAGO). “SW+” means “battery plus, after the switch”.'],
+      ['P4', 'Battery − goes from the adapter, through the same XT60 and gland, straight to the GND bus. Every ground on the rover ends up here.'],
+    ],
+    why: 'The fuse protects the wires if something shorts. The master switch turns the whole rover off. The XT60 lets you unplug the battery side.',
+    check: 'Switch on: multimeter between SW+ and GND reads the battery voltage (18–20 V). Switch off: 0 V.'},
+  {id: 'motor', t: 'Motor power through the relay', w: ['P5','P6','P7','P8','P9','P10'], c: ['swb','rly','motb','gndb','mdd1','mdd2'],
+    what: 'The heavy current for the four motors. It goes through the relay, so the e-stop can cut it.',
+    steps: [
+      ['P5', 'SW+ bus to relay pin 30.'],
+      ['P6', 'Relay pin 87 to the MOT+ bus. 30 and 87 are joined only while the relay coil is powered (see the e-stop circuit).'],
+      ['P7', 'MOT+ to driver #1 VB+.'], ['P8', 'MOT+ to driver #2 VB+.'],
+      ['P9', 'GND bus to driver #1 VB−.'], ['P10', 'GND bus to driver #2 VB−.'],
+    ],
+    why: 'Thick 14 AWG wire, because the motors can draw several amps each. The drivers have no reverse-polarity protection: VB+ and VB− swapped will destroy them.',
+    check: 'E-stop up, switch on: MOT+ to GND reads battery voltage. Press the e-stop: you hear the relay click and MOT+ drops to 0 V.'},
+  {id: 'estop', t: 'E-stop loop (relay coil)', w: ['P11','C1','C2','C3'], c: ['fuse2','buck12','gEs','estop','rly','diode'],
+    what: 'A small 12 V loop that holds the relay on. Break the loop anywhere and the motors lose power.',
+    steps: [
+      ['P11', 'SW+ through the 2 A fuse to the 12 V buck, which turns 18–20 V into 12 V.'],
+      ['C1', '12 V buck OUT+ out of the box (PG7 gland) up to the e-stop’s normally-closed contact.'],
+      ['C2', 'Back from the other side of the contact, down into the box, to relay coil pin 86.'],
+      ['C3', 'Relay coil pin 85 back to the 12 V buck OUT−. The loop is closed: the coil is powered and the relay joins 30 to 87.'],
+      ['C4', 'The 1N4007 diode across 86 and 85 (stripe to 86) soaks up the voltage spike when the coil switches off.'],
+    ],
+    why: 'This works without the ESP32: even if the code crashes, slapping the e-stop opens the loop, the coil loses power and the relay drops MOT+. The ESP32 keeps running, so you can still see what happened.',
+    check: 'Buck output 12.0 V before connecting. Press the e-stop: relay clicks off. Twist to release: clicks on.'},
+  {id: 'logic', t: 'Logic power and grounds', w: ['P11','P12','L1','L2','L3','L4','L5'], c: ['fuse2','buck5','esp','gndb','mdd1','mdd2','bb','perf'],
+    what: 'Low-voltage power for the ESP32, and the ground wires that let every board agree on what “0 V” is.',
+    steps: [
+      ['P11', 'SW+ through the 2 A fuse to the 5 V buck (the same fuse feeds the 12 V buck).'],
+      ['P12', 'GND bus to both bucks’ IN−.'],
+      ['L1', '5 V buck OUT+ (set to 5.1 V first!) to the ESP32 5V pin. The ESP32 makes its own 3.3 V from it.'],
+      ['L2', '5 V buck OUT− to ESP32 GND.'],
+      ['L3', 'ESP32 GND to the GND pin on each driver’s signal header.'],
+      ['L5', 'ESP32 GND to the GND rail of the breadboard (first build) or perfboard (final).'],
+      ['L4', 'Final build only: ESP32 3V3 to the perfboard 3V3 rail, which powers the encoders and the pull-ups.'],
+    ],
+    why: 'A signal is a voltage measured from ground. Without the shared ground (L3, L5) a driver can’t tell if PWM is high or low, and the motors twitch or don’t move.',
+    check: 'ESP32 5V pin to GND: 5.0–5.1 V. ESP32 GND to each driver GND pin and to the GND bus: beep.'},
+  {id: 'signals', t: 'Driver signals: speed and direction', w: ['S1','S2','S3','S4','S5','S6','S7','S8'], c: ['esp','mdd1','mdd2','bb','perf'],
+    what: 'How the ESP32 tells each motor how fast and which way. 2 wires per motor, 8 in all.',
+    steps: [
+      ['S1', 'GPIO25 → FL speed (driver #1 PWM1). It passes through the breadboard or perfboard, where a 10 kΩ resistor pulls it to GND.'],
+      ['S2', 'GPIO26 → FL direction (#1 DIR1), straight to the driver.'],
+      ['S3', 'GPIO27 → RL speed (#1 PWM2), through the board with its pull-down.'],
+      ['S4', 'GPIO14 → RL direction (#1 DIR2).'],
+      ['S5', 'GPIO23 → FR speed (#2 PWM1), through the board.'],
+      ['S6', 'GPIO5 → FR direction (#2 DIR1).'],
+      ['S7', 'GPIO18 → RR speed (#2 PWM2), through the board.'],
+      ['S8', 'GPIO19 → RR direction (#2 DIR2).'],
+    ],
+    why: 'PWM switches on and off thousands of times a second: the longer it is on, the faster the motor. DIR is just high (one way) or low (the other). While the ESP32 boots its pins float; the 10 kΩ pull-downs hold PWM low so the wheels don’t jump.',
+    check: 'Switch on with the wheels off the ground: no wheel moves until the app drives it.'},
+  {id: 'motors', t: 'Motors', w: ['M1','M2','M3','M4','FL cable','RL cable','FR cable','RR cable'], c: ['mFL','mRL','mFR','mRR','gFL','gRL','gFR','gRR','mdd1','mdd2'],
+    what: 'Each driver channel powers one motor with two wires.',
+    steps: [
+      ['M1', 'FL motor red/white → driver #1 M1A/M1B.'],
+      ['M2', 'RL motor → driver #1 M2A/M2B.'],
+      ['M3', 'FR motor → driver #2 M1A/M1B.'],
+      ['M4', 'RR motor → driver #2 M2A/M2B.'],
+    ],
+    why: 'The driver reverses the voltage on A and B to change direction. If a wheel spins the wrong way, swap its two wires at the driver (or flip the setting in the firmware).',
+    check: 'Stage 5 bench test: each driver’s test buttons spin the right wheel.'},
+  {id: 'battery', t: 'Battery voltage sense', w: ['P13'], c: ['swb','bb','perf','esp'],
+    what: 'Lets the ESP32 read how full the battery is.',
+    steps: [
+      ['P13', 'SW+ bus to a 100 kΩ resistor on the breadboard/perfboard. Its other leg is the “node”, joined to GND through 15 kΩ and a 0.1 µF capacitor. A wire from the node goes to GPIO32.'],
+    ],
+    why: 'The ESP32 pins can only take up to 3.3 V. The two resistors share the battery voltage: the node gets 15 / (100 + 15) ≈ 0.13 of it, about 2.5 V at 19.5 V. The firmware multiplies back.',
+    check: 'Node (GPIO32) to GND reads about battery voltage × 0.13.'},
+  {id: 'enc', t: 'Encoders', only: 'final', w: ['E-pwr','E1','E2','E3','E4','L4'], c: ['mFL','mRL','mFR','mRR','perf','esp'],
+    what: 'Final build only. A Hall sensor on the back of each motor sends pulses as it turns, so the ESP32 can measure real wheel speed.',
+    steps: [
+      ['E-pwr', 'Each encoder’s blue (VCC) and black (GND) wires screw into the perfboard terminals, fed from the 3V3 and GND rails. 3.3 V, not 5 V, so the pulses are safe for the ESP32.'],
+      ['E1', 'FL yellow (A) and green (B) → perfboard terminals, 10 kΩ pull-ups to 3V3, then wires to GPIO34 and 35.'],
+      ['E2', 'RL A/B → GPIO36 (VP) and 39 (VN).'],
+      ['E3', 'FR A/B → GPIO16 and 17.'],
+      ['E4', 'RR A/B → GPIO4 and 13.'],
+      ['L4', 'ESP32 3V3 to the perfboard 3V3 rail.'],
+    ],
+    why: 'A and B pulse slightly out of step, so the order tells the direction. The sensor outputs can only pull low, so the pull-ups make the high level. In the first build these 4 wires per motor are taped back, unused.',
+    check: 'Turn a wheel by hand with the firmware running: its count changes in the serial monitor.'},
+];
+
+export function circuitWires(k, ver) {
+  const ids = new Set(wiresFor(ver).map(w => w[0]).concat(R.map(r => r[0])));
+  return k.w.filter(id => ids.has(id));
+}
+
 // ---------- selection and the info panel (shared by the site and the artifact) ----------
 export const HINTS = {
   rover: 'Front at the top. Grey is the frame, tan the lower deck, dashed blue the motors hanging underneath. Open “Inside the box” to see every terminal.',
@@ -443,9 +540,11 @@ export function highlight(svg, sel) {
   svg.classList.toggle('sel', !!sel);
   const comps = new Set();
   if (sel && sel.t === 'c') comps.add(sel.id);
+  const k = sel && sel.t === 'k' && CIRCUITS.find(x => x.id === sel.id);
+  if (k) k.c.forEach(c => comps.add(c));
   svg.querySelectorAll('.w').forEach(g => {
     const cs = g.dataset.cs.split(' ');
-    const on = !!sel && (sel.t === 'c' ? cs.includes(sel.id) : g.dataset.w === sel.id);
+    const on = !!sel && (k ? k.w.includes(g.dataset.w) : sel.t === 'c' ? cs.includes(sel.id) : g.dataset.w === sel.id);
     g.classList.toggle('on', on);
     if (on) cs.forEach(c => comps.add(c));
   });
@@ -477,9 +576,20 @@ const row = (id, k, here, there, wire, note, how) =>
 const how2 = (l1, t1, l2, t2) => `<b>${l1}:</b> ${esc(cap(t1))}. <b>${l2}:</b> ${esc(cap(t2))}.`;
 
 export function panelHTML(sel, ver, guide) {
-  if (!sel) return `<h3>Tap a part or a wire</h3><p class="empty">Its details show here: where it sits, what it does, and every wire that touches it, with the wire IDs from the wiring table and how each end is connected (WAGO lever, screw terminal, solder, XT60, jumper…).</p><p class="empty">Or pick a part from the list below the drawing.</p>`;
+  if (!sel) return `<h3>Tap a part or a wire</h3><p class="empty">New to this? Start with <button class="linkish" data-k="power">circuit 1: battery to SW+</button> and follow the circuits one by one.</p><p class="empty">Its details show here: where it sits, what it does, and every wire that touches it, with the wire IDs from the wiring table and how each end is connected (WAGO lever, screw terminal, solder, XT60, jumper…).</p><p class="empty">Or pick a part from the list below the drawing.</p>`;
   const WS = wiresFor(ver);
   let h = '';
+  if (sel.t === 'k') {
+    const i = CIRCUITS.findIndex(x => x.id === sel.id), k = CIRCUITS[i];
+    if (!k) return '';
+    h += `<span class="where">Circuit ${i + 1} of ${CIRCUITS.length}</span><h3>${esc(k.t)}</h3><p>${esc(k.what)}</p>`;
+    if (k.only && k.only !== ver) h += `<p class="note">Not in this version: switch to “${esc(VERSIONS[k.only])}” to see it.</p>`;
+    const have = new Set(circuitWires(k, ver).concat(k.c.includes('diode') ? ['C4'] : []));
+    h += `<ol class="steps">${k.steps.map(([id, t]) => `<li class="${have.has(id) ? '' : 'off'}"><b>${esc(id)}</b> ${esc(t)}</li>`).join('')}</ol>`;
+    h += `<p><b>Why:</b> ${esc(k.why)}</p><p><b>Check:</b> ${esc(k.check)}</p>`;
+    h += `<div class="tour-nav">${i > 0 ? `<button data-k="${CIRCUITS[i - 1].id}">← ${esc(CIRCUITS[i - 1].t)}</button>` : '<span></span>'}${i < CIRCUITS.length - 1 ? `<button data-k="${CIRCUITS[i + 1].id}">${esc(CIRCUITS[i + 1].t)} →</button>` : ''}</div>`;
+    return h + `<button class="clear" data-clear="1">Clear selection</button>`;
+  }
   if (sel.t === 'c') {
     const c = C[sel.id];
     if (!c) return '';

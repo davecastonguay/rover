@@ -13,6 +13,15 @@ Prices are approximate CAD before tax and shipping. Before you pay, check each l
 
 Not sure what a part is or what it's for? Click **what is it?** next to it, or read [What's this part?](./parts-guide.md).
 
+## First build or everything?
+
+You can build JellyRover in two steps (see the [wiring layout](./wiring-layout.mdx)):
+
+- **First build:** the motors run without their encoders, and the few resistors sit on a solderless [breadboard](./breadboard.mdx). It drives from the iPhone (stages 0–8).
+- **Final build:** the encoders are wired through a soldered [perfboard](./perfboard.mdx), for speed control (stage 9).
+
+Pick **First build only** below to see just what you need to start. It hides the perfboard, adds solid-core wire for the breadboard, and changes the specs where the first build needs less (resistors, jumpers). Ticks are shared between the two lists.
+
 <PartsList version={VERSION} parts={parts} />
 
 :::warning[Shipping risk]
