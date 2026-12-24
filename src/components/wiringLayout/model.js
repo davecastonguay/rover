@@ -50,10 +50,11 @@ export const B = {
     r:['GNDR1|GND','23','22','TX','RX','21','GNDR2|GND','19','18','5','17','16','4','0','2','15','SD1','SD0','CLK']}},
   buck12:{x:880,y:100,w:100,h:220, l1:'12 V buck', l2:'set 12.0 V', cls:'blk', p:{t:['OUT+','OUT-|OUT−'], b:['IN+','IN-|IN−']}},
   buck5: {x:1000,y:100,w:100,h:220, l1:'5 V buck', l2:'set 5.1 V', cls:'blk', p:{t:['OUT+','OUT-|OUT−'], b:['IN+','IN-|IN−']}},
-  perf:  {only:'final', x:560,y:540,w:400,h:110, l1:'Perfboard', l2:'pull-ups · divider · encoder terminals', cls:'brd', p:{
-    t:['3V3','GND','BATT|BATT','FLA|FL A','FLB|FL B','RLA|RL A','RLB|RL B','FRA|FR A','FRB|FR B','RRA|RR A','RRB|RR B'],
-    b:['FL+|V','FL-|G','FLa|A','FLb|B','RL+|V','RL-|G','RLa|A','RLb|B','FR+|V','FR-|G','FRa|A','FRb|B','RR+|V','RR-|G','RRa|A','RRb|B'],
-    r:['SW+|SW+']}},
+  perf:  {only:'final', x:560,y:540,w:400,h:110, l1:'Perfboard', l2:'12 × 10k · divider · encoder terminals', cls:'brd', p:{
+    t:['-','-','3V3','GND','BATT|BATT','FLA|FL A','FLB|FL B','RLA|RL A','RLB|RL B','FRA|FR A','FRB|FR B','RRA|RR A','RRB|RR B'],
+    b:['-','-','-','-','FL+|V','FL-|G','FLa|A','FLb|B','RL+|V','RL-|G','RLa|A','RLb|B','FR+|V','FR-|G','FRa|A','FRb|B','RR+|V','RR-|G','RRa|A','RRb|B'],
+    r:['SW+|SW+'],
+    l:['-','-','IN25|25 in','OUT25|→#1 PWM1','IN27|27 in','OUT27|→#1 PWM2','IN23|23 in','OUT23|→#2 PWM1','IN18|18 in','OUT18|→#2 PWM2']}},
   bb:    {x:560,y:540,w:400,h:130, l1:'Breadboard', l2:'first build', cls:'bbd', only:'first', p:{
     t:['GND','IN25|25','OUT25|→PWM1','IN27|27','OUT27|→PWM2','IN23|23','OUT23|→PWM1','IN18|18','OUT18|→PWM2','BATT|→32'],
     b:['-','-','-','-','-','-','-','-','-','SW+|SW+']}},
@@ -87,7 +88,7 @@ export const W = [
   ['P12','gnd','gndb.4','buck12.IN-','y752 x980 y352','18 AWG black',''],
   ['P12','gnd','gndb.5','buck5.IN-','y756 x984 y356','18 AWG black',''],
   ['P13','bat','swb.4','perf.SW+','y760 x976','22 AWG','To the 100 kΩ resistor of the battery divider.'],
-  ['P13','sig','perf.BATT','esp.32','y478 x496 y225','22 AWG','Divider node: about battery voltage × 0.13 (2.5 V at 19.5 V).'],
+  ['P13','sig','perf.BATT','esp.32','y478 x492 y225','22 AWG','Divider node: about battery voltage × 0.13 (2.5 V at 19.5 V).'],
   ['C1','ctl','buck12.OUT+','gEs.c','x990 y876','22 AWG, 2-core cable','Up to one side of the e-stop’s NC contact.','estop'],
   ['C2','ctl','gEs.c','rly.86','y716','22 AWG, same cable','Back from the other side of the e-stop contact.','estop'],
   ['C3','ctl','rly.85','buck12.OUT-','y720 x994 y78','22 AWG','Closes the coil loop.'],
@@ -97,14 +98,10 @@ export const W = [
   ['L3','gnd','esp.GNDL','mdd2.GND','','22 AWG','Common signal ground.'],
   ['L4','v33','esp.3V3','perf.3V3','x534 y524','22 AWG','Powers the encoders and pull-ups.'],
   ['L5','gnd','esp.GNDL','perf.GND','x528 y520','22 AWG',''],
-  ['S1','sig','esp.25','mdd1.PWM1','','22 AWG / jumper','FL speed. 10 kΩ pull-down to GND on the perfboard.'],
   ['S2','sig','esp.26','mdd1.DIR1','','22 AWG / jumper','FL direction.'],
-  ['S3','sig','esp.27','mdd1.PWM2','','22 AWG / jumper','RL speed. 10 kΩ pull-down.'],
   ['S4','sig','esp.14','mdd1.DIR2','','22 AWG / jumper','RL direction.'],
-  ['S5','sig','esp.23','mdd2.PWM1','x872 y482 x482','22 AWG / jumper','FR speed. 10 kΩ pull-down.'],
-  ['S6','sig','esp.5','mdd2.DIR1','x868 y486 x478','22 AWG / jumper','FR direction.'],
-  ['S7','sig','esp.18','mdd2.PWM2','x864 y490 x474','22 AWG / jumper','RR speed. 10 kΩ pull-down.'],
-  ['S8','sig','esp.19','mdd2.DIR2','x860 y494 x470','22 AWG / jumper','RR direction.'],
+  ['S6','sig','esp.5','mdd2.DIR1','x868 y486 x483','22 AWG / jumper','FR direction.'],
+  ['S8','sig','esp.19','mdd2.DIR2','x860 y494 x480','22 AWG / jumper','RR direction.'],
   // FL motor cable
   ['M1','mot','gFL.c','mdd1.M1A','x56 y346','motor red, extended with 18 AWG','FL motor +.','mFL'],
   ['M1','mot','gFL.c','mdd1.M1B','x60 y352','motor white, extended with 18 AWG','FL motor −.','mFL'],
@@ -158,7 +155,19 @@ export const R = [
 ];
 
 // First build: no encoders, a breadboard instead of the perfboard.
-const FINAL_ONLY = w => /^E/.test(w[0]) || w[0] === 'L4' || ['S1','S3','S5','S7'].includes(w[0]) || w[2].startsWith('perf.') || w[3].startsWith('perf.');
+const FINAL_ONLY = w => /^E/.test(w[0]) || w[0] === 'L4' || w[2].startsWith('perf.') || w[3].startsWith('perf.');
+// Final build: the PWM lines pass through the perfboard, where their pull-downs are.
+const JUMP = 'half a male-female jumper';
+const W2 = [
+  ['S1','sig','esp.25','perf.IN25','x520','22 AWG','FL speed, into the perfboard.'],
+  ['S1','sig','perf.OUT25','mdd1.PWM1','x468 y150',JUMP,'Cut end soldered to the perfboard, female end on the header pin. R9 pulls it to GND.'],
+  ['S3','sig','esp.27','perf.IN27','x524','22 AWG','RL speed, into the perfboard.'],
+  ['S3','sig','perf.OUT27','mdd1.PWM2','x471 y223',JUMP,'R10 pulls it to GND.'],
+  ['S5','sig','esp.23','perf.IN23','x872 y482 x486','22 AWG','FR speed, into the perfboard.'],
+  ['S5','sig','perf.OUT23','mdd2.PWM1','x474 y455',JUMP,'R11 pulls it to GND.'],
+  ['S7','sig','esp.18','perf.IN18','x864 y490 x489','22 AWG','RR speed, into the perfboard.'],
+  ['S7','sig','perf.OUT18','mdd2.PWM2','x477 y528',JUMP,'R12 pulls it to GND.'],
+];
 const W1 = [
   ['S1','sig','esp.25','bb.IN25','x524 y516','22 AWG solid','FL speed, into a breadboard row.'],
   ['S1','sig','bb.OUT25','mdd1.PWM1','y512 x500 y150','female-to-male jumper','Same row as a 10 kΩ pull-down to the GND rail.'],
@@ -173,7 +182,7 @@ const W1 = [
   ['P13','sig','bb.BATT','esp.32','y478 x496 y225','22 AWG solid','Divider node: about battery voltage × 0.13 (2.5 V at 19.5 V).'],
 ];
 export const VERSIONS = {first: 'First build: no encoders, breadboard', final: 'Final: encoders, perfboard'};
-export const wiresFor = ver => ver === 'first' ? W.filter(w => !FINAL_ONLY(w)).concat(W1) : W;
+export const wiresFor = ver => ver === 'first' ? W.filter(w => !FINAL_ONLY(w)).concat(W1) : W.concat(W2);
 const shown = (c, ver) => !c.only || c.only === ver;
 const MOTORS = {mFL:'gFL', mRL:'gRL', mFR:'gFR', mRR:'gRR'};
 
@@ -235,6 +244,17 @@ export const compOf = p => p.split('.')[0];
 export const pinLabel = p => { const q = pinMap[p]; const c = C[compOf(p)]; return c.n + (q && q.lab ? ' ' + q.lab : ''); };
 
 // ---------- box view ----------
+function perfInside(c) {
+  const r = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="var(--warns)" stroke="var(--warn)"/>`;
+  let s = '';
+  ['FL','RL','FR','RR'].forEach((m, i) => { s += `<text class="t-s" x="${(pinMap['perf.' + m + '+'].x + pinMap['perf.' + m + 'b'].x) / 2}" y="${c.y + c.h - 24}" text-anchor="middle">${m} encoder</text>`; });
+  // 8 pull-ups under the encoder outputs, 4 pull-downs beside the PWM pins, the divider under BATT
+  for (const id of ['FLA','FLB','RLA','RLB','FRA','FRB','RRA','RRB']) s += r(pinMap['perf.' + id].x - 4, c.y + 24, 8, 16);
+  for (const id of ['OUT25','OUT27','OUT23','OUT18']) s += r(c.x + 70, pinMap['perf.' + id].y - 3.5, 16, 7);
+  s += r(pinMap['perf.BATT'].x - 4, c.y + 24, 8, 16) + r(pinMap['perf.BATT'].x + 8, c.y + 24, 8, 16);
+  return s;
+}
+
 function bbInside(c) {
   const y = c.y, rail = c.y + c.h - 18, ink = 'stroke:var(--ink);stroke-width:1.4;fill:none';
   const res = (x, y0, lab) => `<rect x="${x - 5}" y="${y0}" width="10" height="24" rx="2" fill="var(--warns)" stroke="var(--warn)"/><text class="t-s" x="${x + 8}" y="${y0 + 16}" style="font-size:9.5px">${lab}</text>`;
@@ -268,7 +288,7 @@ export function boxSVG(ver = 'final') {
     if (c.l2 && id !== 'bb') s += `<text class="t-s" x="${lx}" y="${cy + 18}" text-anchor="middle">${esc(c.l2)}</text>`;
     if (id === 'mdd1' || id === 'mdd2') s += `<rect class="term" x="${c.x + 6}" y="${c.y + c.h - 26}" width="${c.w - 70}" height="20" rx="3"/>`;
     if (id === 'esp') s += `<rect class="blk" x="${c.x + 70}" y="${c.y + 50}" width="${c.w - 140}" height="${c.h - 80}" rx="4"/><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + 160}" text-anchor="middle">ESP32-WROOM-32</text><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + c.h - 40}" text-anchor="middle">USB-C</text><text class="t-s" x="${c.x + c.w / 2}" y="${c.y + c.h - 26}" text-anchor="middle">toward the lid</text>`;
-    if (id === 'perf') ['FL','RL','FR','RR'].forEach((m, i) => { s += `<text class="t-s" x="${c.x + 50 + i * 100}" y="${c.y + c.h - 26}" text-anchor="middle">${m} encoder</text>`; });
+    if (id === 'perf') s += perfInside(c);
     if (id === 'bb') s += bbInside(c);
     if (id === 'rly') s += `</g><g class="c" data-c="diode"><path class="lead" d="M647.5,776 V796 M702.5,776 V796 M647.5,796 H664 M686,796 H702.5" style="stroke:var(--ink)"/><polygon points="664,789 664,803 682,796" fill="var(--ink)"/><line x1="684" y1="788" x2="684" y2="804" stroke="var(--ink)" stroke-width="2.5"/><rect x="640" y="780" width="70" height="30" fill="transparent"/>`;
     // pins
@@ -281,7 +301,7 @@ export function boxSVG(ver = 'final') {
       if (p.side === 't') ty = p.y + o + 9; if (p.side === 'b') ty = p.y - o;
       if (p.side === 'l') { tx = p.x + o; ty = p.y + 4; an = 'start'; }
       if (p.side === 'r') { tx = p.x - o; ty = p.y + 4; an = 'end'; }
-      s += `<text x="${tx}" y="${ty}" text-anchor="${an}" style="font-size:${id === 'perf' && p.side === 'b' ? 10 : 11}px;${u ? 'font-weight:600' : 'fill:var(--mut)'}">${esc(p.lab)}</text>`;
+      s += `<text x="${tx}" y="${ty}" text-anchor="${an}" style="font-size:${id === 'perf' && p.side !== 't' ? 9.5 : 11}px;${u ? 'font-weight:600' : 'fill:var(--mut)'}">${esc(p.lab)}</text>`;
     }
     s += `</g>`;
   }

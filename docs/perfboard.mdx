@@ -1,0 +1,119 @@
+---
+title: Perfboard (final build)
+sidebar_label: Perfboard
+description: Every part on the JellyRover perfboard, where it goes hole by hole, how to solder it, and how to test it.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import {perfboardSVG} from '@site/src/components/perfboardDrawing';
+
+# Perfboard (final build)
+
+The perfboard is a small board full of holes where you solder the few parts that sit between the motors' encoders, the ESP32 and the motor drivers. It has three jobs:
+
+1. **Encoder terminals and pull-ups.** Each motor's 4 encoder wires (power, ground, A, B) screw into terminals. The A and B signals each get a 10 kΩ **pull-up** to 3.3 V, so a signal is never left floating. That's 8 pull-ups.
+2. **PWM pull-downs.** Each speed (PWM) wire from the ESP32 passes through the board on its way to a motor driver. A 10 kΩ **pull-down** to GND keeps the motors off while the ESP32 boots. That's 4 pull-downs.
+3. **Battery divider.** A 100 kΩ and a 15 kΩ resistor turn the 18–20 V battery into about 2.5 V, which is safe for GPIO32. A 0.1 µF capacitor smooths it.
+
+:::info[Breadboard (first build) or perfboard (final)?]
+
+The [first build](./wiring-layout.mdx) has no encoders, so its breadboard holds only jobs 2 and 3: 4 pull-downs, the divider and the capacitor (7 parts). The perfboard adds job 1: 8 more pull-ups and 8 screw terminals. **The final build has more parts, not fewer.** The small drawing of the whole box can't show them all, so this page shows every one.
+
+:::
+
+## The board, hole by hole
+
+Seen from the **front** (the parts side), with the screw terminals along the top edge. Columns are numbered 0–34 from the left and rows 0–26 from the top, so "col 6, row 7" means one exact hole. The silver lines are bare wire soldered on the **back**, drawn as if you could see through the board.
+
+<Drawing svg={perfboardSVG()} minWidth={760} caption="7 × 9 cm double-sided perfboard, 35 × 27 holes, 2.54 mm apart. Blue line: 3V3 rail. Black line: GND rail. Teal rings: off-board wires. Pink rings: half-jumpers that go to the MDD10A headers." />
+
+:::tip[When you turn the board over]
+
+Seen from the back, left and right swap: column 0 is on your right. Turn the board over sideways (around its long edge) so the terminals stay at the top, and count columns from the right.
+
+:::
+
+## Parts on the board
+
+| Ref | Part | Holes (front) | What it does |
+|---|---|---|---|
+| T1–T8 | 8 × 2-pole screw terminal, 5.08 mm | Row 1, cols 2–32 (one pole every 2 holes) | Encoder wires: V G A B for FL, RL, FR, RR, from left to right. Wire openings face the top edge. |
+| R1, R2 | 10 kΩ | Cols 6 and 8, rows 7 → 11 | FL A and B pull-ups to 3V3 |
+| R3, R4 | 10 kΩ | Cols 14 and 16, rows 7 → 11 | RL A and B pull-ups |
+| R5, R6 | 10 kΩ | Cols 22 and 24, rows 7 → 11 | FR A and B pull-ups |
+| R7, R8 | 10 kΩ | Cols 30 and 32, rows 7 → 11 | RR A and B pull-ups |
+| R9–R12 | 10 kΩ | Cols 3, 7, 11, 15, rows 13 → 17 | PWM pull-downs to GND for FL, RL, FR, RR |
+| R13 | 100 kΩ | Col 30, rows 17 → 21 | Divider, top half (from SW+) |
+| R14 | 15 kΩ | Col 22, rows 13 → 17 | Divider, bottom half (to GND) |
+| C | 0.1 µF ceramic | Col 26, rows 15 → 17 | Smooths the battery reading |
+| J1–J4 | Short insulated wire (black) | Cols 4, 12, 20, 28, rows 9 → 13 | Each encoder G to the GND rail, hopping over the 3V3 rail on the front |
+
+That's 14 resistors (12 × 10k, 1 × 100k, 1 × 15k), 1 capacitor, 8 terminal blocks and 4 jumpers. Resistors lie flat, 4 holes long (10 mm).
+
+## Traces on the back
+
+All bare wire: solid 22 AWG with the insulation stripped, or the legs you cut off the resistors. Solder it at least every second hole.
+
+| Trace | Holes | Joins |
+|---|---|---|
+| 3V3 rail | Row 11, cols 0–33 | ESP32 3V3, the 8 pull-ups, the 4 encoder V terminals |
+| GND rail | Row 13, cols 0–33 | ESP32 GND, the 4 pull-downs, R14, C, the 4 G jumpers |
+| Encoder V | Cols 2, 10, 18, 26, rows 1–11 | V terminal down to the 3V3 rail |
+| Encoder G | Cols 4, 12, 20, 28, rows 1–9 | G terminal down to its jumper |
+| Encoder A, B | Cols 6, 8, 14, 16, 22, 24, 30, 32, rows 1–7 | Terminal → output wire (row 6) → pull-up (row 7) |
+| PWM | Cols 3, 7, 11, 15, rows 17–23 | Pull-down → wire from the ESP32 (row 20) → jumper to the driver (row 23) |
+| Divider node | Row 17, cols 22–30 | R14, the GPIO32 wire (col 24), C, R13 |
+| Capacitor | Col 26, rows 13–15 | C to the GND rail |
+| SW+ | Col 30, rows 21–23 | R13 to the SW+ wire |
+
+The 3V3 rail and the GND rail must never touch: row 12 stays empty between them.
+
+## Solder it, step by step
+
+You need: soldering iron, solder, flush cutters, wire strippers, a multimeter, masking tape and a marker. Work with the battery out and nothing else connected.
+
+1. **Mark the board.** Write FRONT on the parts side and put a piece of tape along the top edge. Count the holes: you need at least 35 × 27.
+2. **Rails.** On the back, lay a bare wire along row 11 (cols 0–33) and another along row 13. Solder each one every second hole. Check they don't touch each other.
+3. **Resistors.** Bend each resistor's legs to 4 holes apart, push it through from the front where the parts table says, and solder both legs on the back. Start with R1–R8 (rows 7 → 11), then R9–R12 and R14 (rows 13 → 17), then R13 (col 30, rows 17 → 21). Read the colour bands or check each with the multimeter before you fit it: 10k is brown-black-orange, 15k brown-green-orange, 100k brown-black-yellow.
+   - Trick: instead of cutting R1–R8's top legs, bend each one along its column on the back up to row 1. That leg becomes the A or B trace.
+4. **Capacitor.** Fit C at col 26, rows 15 and 17. Ceramic capacitors have no + or −.
+5. **Screw terminals.** Clip the 8 two-pole blocks into one row, openings toward the top edge. Push them into row 1, cols 2–32, and solder all 16 pins.
+6. **Back traces.** Solder the bare-wire traces from the table above, one column at a time.
+7. **G jumpers.** On the front, solder 4 short black wires from row 9 to row 13 (cols 4, 12, 20, 28). They hop over the 3V3 rail.
+8. **Look closely** at the back in good light. Neighbouring columns are only 2.54 mm apart. Remove any solder bridge with the iron and a little solder wick, or by dragging the tip between the holes.
+9. **Test it**, as below, before adding any wires.
+10. **Off-board wires.** Solder these last and label both ends with tape:
+
+| Hole | Wire | Goes to |
+|---|---|---|
+| Col 0, row 11 | L4 | ESP32 3V3 |
+| Col 0, row 13 | L5 | ESP32 GND |
+| Cols 6, 8, row 6 | E1 | GPIO34, GPIO35 (FL A, B) |
+| Cols 14, 16, row 6 | E2 | GPIO36 (VP), GPIO39 (VN) (RL A, B) |
+| Cols 22, 24, row 6 | E3 | GPIO16, GPIO17 (FR A, B) |
+| Cols 30, 32, row 6 | E4 | GPIO4, GPIO13 (RR A, B) |
+| Cols 3, 7, 11, 15, row 20 | S1, S3, S5, S7 | From GPIO25, 27, 23, 18 |
+| Cols 3, 7, 11, 15, row 23 | S1, S3, S5, S7 | MDD10A #1 PWM1, #1 PWM2, #2 PWM1, #2 PWM2. Cut a male-female jumper in half, solder the cut end here, and push the female end onto the header pin. |
+| Col 24, row 17 | P13 | GPIO32 |
+| Col 30, row 23 | P13 | The SW+ bus (WAGO) |
+
+11. **Mount it** on the tray with M3 nylon standoffs in the corner holes, and zip-tie the bundle of wires so they can't pull on the solder joints.
+12. **Encoder cables.** Screw each motor's encoder wires into its terminals: blue to V, black to G, yellow to A, green to B. Check your motor's label first, because colours can differ.
+
+## Test it before connecting
+
+Multimeter on beep (continuity), then on 20 kΩ or 200 kΩ. Nothing connected to the board yet.
+
+| Probe between | Expect | If not |
+|---|---|---|
+| 3V3 rail and GND rail | **No beep** | A bridge somewhere. Find it before going on. |
+| Each V terminal and the 3V3 rail | Beep | V trace not soldered to the rail |
+| Each G terminal and the GND rail | Beep | Jumper or G trace |
+| Each A or B terminal and the 3V3 rail | 10 kΩ | Wrong resistor, or a missing joint |
+| Each PWM row-20 hole and the GND rail | 10 kΩ | Same |
+| Row 20 and row 23 of the same PWM column | Beep | PWM trace |
+| SW+ hole (col 30, row 23) and the GND rail | 115 kΩ | Divider wrong |
+| GPIO32 hole (col 24, row 17) and the GND rail | About 15 kΩ | It may creep for a second while C charges. |
+| Any two neighbouring columns | No beep | Solder bridge |
+
+Then, in [stage 7](./stages/07-electronics.mdx), with the battery in: the GPIO32 hole reads about battery voltage × 0.13 (2.5 V at 19.5 V), and each encoder A/B hole reads 3.3 V when nothing pulls it down.

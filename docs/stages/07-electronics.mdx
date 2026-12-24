@@ -56,7 +56,7 @@ Each chip also gets **GND → ESP32 GND** and **PWR → relay NO**. The battery 
 
 ## 🔧 Build it
 
-:::tip First build: no encoders, on a breadboard
+:::tip[First build: no encoders, on a breadboard]
 
 No perfboard yet? Build it simpler first. The [wiring layout](../wiring-layout.mdx) shows this version: pick **First build** there.
 
@@ -70,7 +70,7 @@ Move to the final build before [stage 9](./09-speed-control.mdx): see [moving to
 
 :::
 
-1. Finish the perfboard: a 3V3 rail and a GND rail. Add 8 × 10 kΩ pull-ups (each encoder signal to 3V3), 4 × 10 kΩ pull-downs (each PWM line to GND), and screw terminals for the encoder wires. Add the battery divider (P13): 100 kΩ from the SW+ wire to a node, 15 kΩ and 0.1 µF from the node to GND, and the node to GPIO32. With the battery in, the node reads about battery voltage × 0.13, for example 2.5 V at 19.5 V.
+1. Finish the perfboard, following the hole-by-hole [perfboard page](../perfboard.mdx): a 3V3 rail and a GND rail. Add 8 × 10 kΩ pull-ups (each encoder signal to 3V3), 4 × 10 kΩ pull-downs (each PWM line to GND), and screw terminals for the encoder wires. Add the battery divider (P13): 100 kΩ from the SW+ wire to a node, 15 kΩ and 0.1 µF from the node to GND, and the node to GPIO32. With the battery in, the node reads about battery voltage × 0.13, for example 2.5 V at 19.5 V.
 2. Mount the ESP32 breakout and the perfboard on the tray. Wire L1–L5 (logic power), then S1–S8 (driver signals), then M1–M4 (motors), then E1–E4 (encoders), ticking each line off in the [wiring table](../wiring.mdx).
 3. Upload the firmware over USB, with the battery out.
 4. Put the rover on a box so all four wheels are off the ground. Insert the battery and switch on. The blue LED on the ESP32 blinks slowly, which means disarmed.
