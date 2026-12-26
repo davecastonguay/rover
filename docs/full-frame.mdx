@@ -1,0 +1,96 @@
+---
+title: Full frame (optional upgrade)
+sidebar_label: Full frame
+description: An optional taller box frame for JellyRover, with a full-size top deck and carry handles. It bolts onto the V1 base frame without changing it.
+---
+
+import Drawing from '@site/src/components/Drawing';
+import {fullFrameSide, topDeckD3, fullFrameCuts} from './_drawings/fullFrame';
+
+# Full frame (optional upgrade)
+
+This upgrade turns the rover into a closed box frame, like the JellyRover concept picture: corner posts, a top rail on each side, a full-size top deck and, if you want them, carry handles.
+
+**Build the base frame from [stage 2](./stages/02-frame.mdx) first, exactly as planned.** The full frame only adds parts on top of it. It doesn't move or re-cut anything, so the motors, decks and wiring all stay the same, and you can take it off again.
+
+<Drawing svg={fullFrameSide} caption="Left side, front on the left. The base frame is in normal colours. The new parts are in orange: 4 corner posts F, 2 top rails T, the D3 top deck and 24 brackets. Dashed: the box and battery inside." />
+
+## Why it's optional
+
+| | Base frame (V1) | Full frame |
+|---|---|---|
+| Top deck | D2, 400 × 240 mm, over the middle only | D3, 500 × 400 mm, the whole rover |
+| Protection | The box is open at the sides and corners | Aluminum all around the top, so it takes a bump or a roll |
+| Carrying it | By the frame | 2 handles on the top rails (optional) |
+| Weight | About 6 kg | About 1.5–2 kg more |
+| Reaching the box | Lift D2 off (4 screws) | Lift D3 off (6 screws) |
+| Extrusion used | 4 bars | 2 more of the 6 spare bars |
+
+The weight is the catch. The motors push with about 2.2 kg of force from four wheels, and turning in place on grass is already close to that limit. The full frame weighs about as much as 2 kg of cargo, and it uses up about 2 kg of the 3 kg the motor shafts can carry before the [V1.5 bearing upgrade](./roadmap.md).
+
+## When to build it
+
+Build it after [stage 10](./stages/10-outdoor.mdx), once the rover drives outside. First, run this test:
+
+1. Put **2 kg** on the cargo deck (two 1 L water bottles).
+2. Turn in place on grass, both ways, three times.
+
+If it turns without stalling, it can carry the full frame. If it struggles, keep the base frame. It's best to build the full frame together with the V1.5 bearings, or before the camera (V4) and the arm (V6), which need the big deck.
+
+## Cut list
+
+| Piece | Qty | Length | Used for |
+|---|--:|--:|---|
+| `F` | 4 | 160 mm | Corner posts, on the rails' top faces at 40–60 mm from each end |
+| `T` | 2 | 500 mm | Top rails, front to back, sitting on the U bars and the corner posts |
+| `D3` | 1 | 500 × 400 mm | Top deck, 6 mm plywood, with a notch over the master switch. It replaces D2. |
+
+F is 20 mm longer than P because the T rails sit on top of the U bars: 140 + 20 = 160.
+
+<Drawing svg={fullFrameCuts} caption="How to cut two of the spare bars." />
+
+Cut and file them the same way as the [V1 pieces](./cut-list.mdx). The two T rails must match within 0.5 mm, and so must the four F posts. To check an F, stand it next to a P with a 2020 offcut on top: the tops must be level.
+
+## Parts
+
+None of these are in the V1 shopping list or its total.
+
+| Part | Qty | About | Notes |
+|---|--:|--:|---|
+| 2020 inside corner brackets | 24 | $20 | One more pack of 40. V1 uses 28 of the first pack, so only 12 are left. |
+| M5 drop-in T-nuts | ~60 | $14 | One more pack of 100 |
+| M5 × 8 screws | 48 | $0–8 | For the brackets. Many bracket packs include them. |
+| M5 × 16 screws and washers | 6 | $3 | For D3 |
+| 6 mm plywood, 500 × 400 mm | 1 | $0–20 | It may fit in what's left of the V1 panel after D1 and D2 |
+| Handles for 2020 extrusion, M5 | 2 | $15 | Optional. Search for "2020 extrusion handle". |
+| **Total** | | **$40–60** | |
+
+## Cutting and drilling D3
+
+<Drawing svg={topDeckD3} caption="D3 seen from above, front at the top. The holes are measured from the front edge." />
+
+1. Cut D3 to 400 × 500 mm and sand the edges.
+2. Cut the notch at the rear left: 120 mm along the rear edge and 130 mm forward along the left edge. It lets you reach the master switch with the deck on.
+3. **Holes, 5.5 mm (6):** 10 mm in from the side edges, over the middle of each T rail. On the left side they're at 40, 190 and 340 mm from the front, and on the right side at 40, 250 and 460 mm. The left holes stop before the notch.
+4. Paint or varnish it like the other decks.
+
+## Build it
+
+1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2: you'll need it again if you ever take the full frame off.
+2. **T-nuts in the rails:** drop 2 T-nuts into each rail's top slot near 50 mm and 450 mm from the front, one on each side of the mark. That's 8 in all.
+3. **Corner posts:** stand an F on each rail's top face, 40 to 60 mm from the front end and 40 to 60 mm from the rear end. Fix each with two brackets on its front and back faces down to the rail, as you did for the P posts in stage 2. Check it's vertical with the square.
+4. **T-nuts in the T rails, on the bench:** in each T rail, put 8 in the bottom slot (2 at each F and each U position), 3 in the top slot for D3, and 2 in the outer slot if you're fitting a handle.
+5. **Top rails:** lay a T rail on the left U bar ends and corner posts, with its ends flush with the R rail's ends and its outer face flush with the R rail's outer face. Do the same on the right.
+6. Fit the brackets loosely: two on each F, on its front and back faces up to the T rail, and two at each U bar, on its front and back faces up to the T rail.
+7. Measure the top frame's diagonals, from the front-left T corner to the rear-right one and the other way. Push them equal within 2 mm, check the F posts are still vertical, then tighten every bracket.
+8. Fit D3 on the T rails with 6 × M5 × 16 and washers into the top-slot T-nuts.
+9. Screw the e-stop box to D3 on the centre line, 340 mm from the front, which is the same spot it had on D2. Its cable now needs about 20 mm more slack. If it's tight, give it some from inside the box.
+10. Optional: fix a handle to the outer face of each T rail, centred at 250 mm from the front.
+
+## ✅ Check
+
+- The frame doesn't rock on a flat floor, and it doesn't twist when you lift one top corner.
+- The battery still slides in and out from the rear, and you can reach the master switch through the notch.
+- With D3 off, the box lid opens.
+- The e-stop works: slap it while the wheels spin in the air, and they stop.
+- The rover still turns in place on grass. If it doesn't, take the full frame off (D2 goes back in 5 minutes) and add it again after the V1.5 bearings.

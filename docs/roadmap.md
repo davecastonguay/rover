@@ -62,6 +62,21 @@ The bearings carry the weight, and the motors only turn the wheels.
 </div>
 
 <div className="jr-card">
+<div className="head"><span className="jr-status planned">planned</span><span className="when">Optional · after stage 10 · mechanical track</span></div>
+
+### Full frame · roll cage and big deck
+
+A taller box frame with a full-size top deck, bolted onto the V1 base frame. [Read the full frame page →](./full-frame.mdx)
+
+- **Features:** protects the electronics in a bump or a roll, a 500 × 400 mm top deck for the camera and arm later, optional carry handles
+- **Hardware:** 4 corner posts, 2 top rails and a new top deck, cut from 2 of the spare extrusion bars
+- **You'll learn:** squaring a 3D frame, and why weight matters for a skid-steer robot
+- **Cost:** $40–60
+- **Pins:** unchanged
+
+</div>
+
+<div className="jr-card">
 <div className="head"><span className="jr-status next">next</span><span className="when">Spring 2027</span></div>
 
 ### V2 · Sees obstacles

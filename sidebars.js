@@ -31,7 +31,7 @@ const sidebars = {
       type: 'category',
       label: 'Future',
       collapsed: true,
-      items: ['roadmap', 'v2-plan', {type: 'link', label: 'Evolution', href: '/evolution'}],
+      items: ['roadmap', 'v2-plan', 'full-frame', {type: 'link', label: 'Evolution', href: '/evolution'}],
     },
   ],
 };
