@@ -69,7 +69,7 @@ function pad(c, r, label, side = 'right', cls = 'pb-pad') {
 }
 
 export function perfboardSVG(enc = true) {
-  let s = `<svg viewBox="70 ${enc ? 0 : 200} 1040 ${enc ? 1090 : 890}" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
+  let s = `<svg viewBox="70 ${enc ? 0 : 200} 1040 ${enc ? 1120 : 920}" role="img" aria-label="Perfboard layout, hole by hole, with every resistor, terminal, trace and wire">`;
   // board and holes
   s += `<rect class="pb-board" x="${hx(-0.9)}" y="${hy(-0.9)}" width="${35.8 * P}" height="${27.8 * P}" rx="8"/>`;
   for (const [c, r] of [[0, 0], [34, 0], [0, 26], [34, 26]]) s += `<circle class="pb-mount" cx="${hx(c)}" cy="${hy(r)}" r="8"/>`;
@@ -125,6 +125,6 @@ export function perfboardSVG(enc = true) {
   const ly = hy(27.2) + 150;
   s += `<line class="pb-trace" x1="150" y1="${ly}" x2="190" y2="${ly}"/><text class="pb-leg-t" x="198" y="${ly + 4}">bare wire on the back</text>`;
   s += `<path class="pb-jump" d="M390,${ly} H430"/><text class="pb-leg-t" x="438" y="${ly + 4}">insulated jumper on the front</text>`;
-  s += `<text class="pb-leg-t" x="680" y="${ly + 4}">Coloured lead + tag = a wire leaving the board: its ID · where it goes.</text>`;
+  s += `<text class="pb-leg-t" x="150" y="${ly + 28}">Coloured lead + tag = a wire leaving the board: its ID · where it goes.</text>`;
   return s + `</svg>`;
 }

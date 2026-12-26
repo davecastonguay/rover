@@ -261,6 +261,7 @@ h1 { font-weight: 800; }
 .jr-wl svg .c:hover > .body { stroke-width: 2.6; }
 .jr-wl svg .w:hover .ln { stroke-width: 4; }
 .jr-wl svg.sel .w:not(.on) { opacity: .08; }
+.jr-wl svg[aria-label^="Breadboard"].sel .w:not(.on), .jr-wl svg[aria-label^="Perfboard"].sel .w:not(.on) { opacity: .35; }
 .jr-wl svg.sel .c:not(.on) { opacity: .3; }
 .jr-wl svg.sel .w.on .ln { stroke-width: 3.4; }
 .jr-wl svg.sel .w.thick.on .ln { stroke-width: 5; }
