@@ -1,59 +1,82 @@
 ---
 title: Full frame (optional upgrade)
 sidebar_label: Full frame
-description: An optional taller box frame for JellyRover, with a full-size top deck and carry handles. It bolts onto the V1 base frame without changing it.
+description: Build the V1 base frame now, then choose later between two full-frame upgrades for JellyRover. Option A has posts set in, option B has real corners. Both bolt on without changing the base.
 ---
 
 import Drawing from '@site/src/components/Drawing';
-import {fullFrameSide, topDeckD3, fullFrameCuts} from './_drawings/fullFrame';
+import {fullFrameSide, cornerJoint, topDeckD3, fullFrameCuts} from './_drawings/fullFrame';
 
 # Full frame (optional upgrade)
 
-This upgrade turns the rover into a closed box frame, like the JellyRover concept picture: corner posts, a top rail on each side, a full-size top deck and, if you want them, carry handles.
+The JellyRover concept picture shows a tall box frame, with posts at every corner, a closed top and a full-size deck. Here is the plan:
 
-**Build the base frame from [stage 2](./stages/02-frame.mdx) first, exactly as planned.** The full frame only adds parts on top of it. It doesn't move or re-cut anything, so the motors, decks and wiring all stay the same, and you can take it off again.
+1. **Now:** build the **base frame** from [stage 2](./stages/02-frame.mdx), exactly as the book says. It's lighter, quicker to build and easier to work on while you wire and test.
+2. **Later, after [stage 10](./stages/10-outdoor.mdx):** if you want the full frame, pick **option A** or **option B**.
 
-<Drawing svg={fullFrameSide} caption="Left side, front on the left. The base frame is in normal colours. The new parts are in orange: 4 corner posts F, 2 top rails T, the D3 top deck and 24 brackets. Dashed: the box and battery inside." />
+Both options bolt on top of the base frame. Nothing gets moved or re-cut, and you can take the full frame off again and put D2 back.
 
-## Why it's optional
+## The plan, step by step
 
-| | Base frame (V1) | Full frame |
-|---|---|---|
-| Top deck | D2, 400 × 240 mm, over the middle only | D3, 500 × 400 mm, the whole rover |
-| Protection | The box is open at the sides and corners | Aluminum all around the top, so it takes a bump or a roll |
-| Carrying it | By the frame | 2 handles on the top rails (optional) |
-| Weight | About 6 kg | About 1.5–2 kg more |
-| Reaching the box | Lift D2 off (4 screws) | Lift D3 off (6 screws) |
-| Extrusion used | 4 bars | 2 more of the 6 spare bars |
+1. **Stages 1 to 10: build the base frame as planned.** Keep the 6 spare bars uncut.
+2. **Optional, 10 minutes in stage 2: keep option B easy.** Before you assemble the frame, drill a 5.5 mm hole straight down through each R rail, centred on the top face, 10 mm from each end. That's 4 holes, and [stage 2](./stages/02-frame.mdx) explains how. Nothing in V1 uses them or covers them, so they cost nothing if you pick A or never upgrade. If you skip them, you can still drill them later with the frame built. It's just harder to keep the drill straight.
+3. **After stage 10: the grass test.** Put **2 kg** on the cargo deck (two 1 L water bottles) and turn in place on grass, both ways, three times. If it turns without stalling, the rover can carry a full frame. If it struggles, stay with the base frame.
+4. **Choose A or B**, using the comparison below.
+5. **Build it in one weekend.** It's best done together with the [V1.5 bearing upgrade](./roadmap.md), because a full frame uses about 2 of the 3 kg the motor shafts can carry.
 
-The weight is the catch. The motors push with about 2.2 kg of force from four wheels, and turning in place on grass is already close to that limit. The full frame weighs about as much as 2 kg of cargo, and it uses up about 2 kg of the 3 kg the motor shafts can carry before the [V1.5 bearing upgrade](./roadmap.md).
+If you change your mind, unbolt the full frame and put D2 back. It takes about 15 minutes.
 
-## When to build it
+## Option A or option B
 
-Build it after [stage 10](./stages/10-outdoor.mdx), once the rover drives outside. First, run this test:
+At the very end of a rail, the usual bracket joint doesn't work:
 
-1. Put **2 kg** on the cargo deck (two 1 L water bottles).
-2. Turn in place on grass, both ways, three times.
+- A bracket in front of the post would hang off the end of the rail.
+- A flat plate on the outside would almost touch the tire, which is only about 8 mm from the rail.
 
-If it turns without stalling, it can carry the full frame. If it struggles, keep the base frame. It's best to build the full frame together with the V1.5 bearings, or before the camera (V4) and the arm (V6), which need the big deck.
+**Option A** moves the corner posts 40 mm in, where two brackets fit. **Option B** keeps them right at the corners and uses a different joint, **tap and bolt**. The extrusion has a hole down its centre. You cut an M5 thread into each end of the post with a tap, then bolt the post through the rail at the bottom and through the top rail at the top.
 
-## Cut list
+<Drawing svg={cornerJoint('a')} caption="Option A, front-left corner seen from the side: the post is 40 mm in, with two brackets at each end, the same joint as stage 2." />
+
+<Drawing svg={cornerJoint('b')} caption="Option B, front-left corner: the post sits at the corner and is bolted through the rail and the top rail into threads tapped in its ends. One bracket behind it stops it twisting. End caps close the open extrusion ends." />
+
+| | Base frame (V1) | A: posts set in | B: real corners |
+|---|---|---|---|
+| Looks | Low frame with a small deck in the middle | Box frame, posts slightly in from the ends | Box frame with clean corners, like the picture |
+| New pieces | None | 4 × F 160 mm, 2 × T 500 mm, D3 | 4 × F 160 mm, 2 × T 500 mm, 2 × top bar 360 mm, D3 |
+| Spare bars used | 0 of 6 | 2 of 6 | 3 of 6 |
+| Top deck | D2, 400 × 240 mm | D3, 500 × 400 mm, on the two top rails | D3, 500 × 400 mm, resting on all four sides |
+| Weight added | None (about 6 kg in all) | About 1.7 kg | About 2.1 kg |
+| Extra cost | None | $40–60 | $60–80 |
+| Extra tools | None | None | M5 tap and tap wrench |
+| Difficulty | Stage 2 | Easy: same joints as stage 2 | Medium: straight, centred holes and tapping |
+| Strength | Fine for V1 | Good | Best: the top is a closed rectangle |
+| Changes the base? | No | No | No (4 small holes, which you can drill in stage 2) |
+
+Weights and costs are estimates. In option B, the bottom front cross member stays 20 mm back from the rail ends, as in V1.
+
+**Our pick:** if the rover passes the grass test easily, choose **B**. It looks like the picture, it's the stiffest, and tapping threads is a skill you'll use again. Choose **A** if you'd rather not buy a tap, or if the rover only just passes the test, because A is about 0.4 kg lighter.
+
+:::note[Check before you choose B]
+
+Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just fit, which means the hole is the right size for an M5 tap. If the hole is bigger than about 4.5 mm, the thread won't hold: choose A.
+
+:::
+
+## Option A · posts set in
+
+<Drawing svg={fullFrameSide('a')} caption="Option A, left side, front on the left. Base frame in normal colours, new parts in orange: 4 corner posts F, 2 top rails T, the D3 top deck and 24 brackets." />
+
+### Cut list
 
 | Piece | Qty | Length | Used for |
 |---|--:|--:|---|
-| `F` | 4 | 160 mm | Corner posts, on the rails' top faces at 40–60 mm from each end |
+| `F` | 4 | 160 mm | Corner posts, on the rails' top faces, 40–60 mm from each end |
 | `T` | 2 | 500 mm | Top rails, front to back, sitting on the U bars and the corner posts |
 | `D3` | 1 | 500 × 400 mm | Top deck, 6 mm plywood, with a notch over the master switch. It replaces D2. |
 
-F is 20 mm longer than P because the T rails sit on top of the U bars: 140 + 20 = 160.
+<Drawing svg={fullFrameCuts('a')} caption="Option A: how to cut two of the spare bars." />
 
-<Drawing svg={fullFrameCuts} caption="How to cut two of the spare bars." />
-
-Cut and file them the same way as the [V1 pieces](./cut-list.mdx). The two T rails must match within 0.5 mm, and so must the four F posts. To check an F, stand it next to a P with a 2020 offcut on top: the tops must be level.
-
-## Parts
-
-None of these are in the V1 shopping list or its total.
+### Parts
 
 | Part | Qty | About | Notes |
 |---|--:|--:|---|
@@ -65,27 +88,80 @@ None of these are in the V1 shopping list or its total.
 | Handles for 2020 extrusion, M5 | 2 | $15 | Optional. Search for "2020 extrusion handle". |
 | **Total** | | **$40–60** | |
 
+### Build it
+
+1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2 in case you ever take the full frame off.
+2. **T-nuts in the rails:** drop 2 T-nuts into each rail's top slot near 50 mm and near 450 mm from the front, one on each side of the mark. That's 8 in all.
+3. **Corner posts:** stand an F on each rail's top face, 40 to 60 mm from the front end and 40 to 60 mm from the rear end. Fix each with two brackets on its front and back faces down to the rail, as for the P posts in stage 2. Check it's vertical with the square.
+4. **T-nuts in the T rails, on the bench:** in each T rail, put 8 in the bottom slot (2 at each F and each U position), 3 in the top slot for D3, and 2 in the outer slot if you're fitting a handle.
+5. **Top rails:** lay a T rail on the left U bar ends and corner posts. Its ends should be flush with the R rail's ends, and its outer face flush with the R rail's outer face. Do the same on the right.
+6. Fit the brackets loosely: two on each F, on its front and back faces up to the T rail, and two at each U bar, on its front and back faces up to the T rail.
+7. Measure the top frame's diagonals, from the front-left T corner to the rear-right one and the other way. Push them equal within 2 mm, check the F posts are still vertical, then tighten every bracket.
+8. Cut and drill D3 (see below). Fit it on the T rails with 6 × M5 × 16 and washers, into the top-slot T-nuts.
+9. Screw the e-stop box to D3 on the centre line, 340 mm from the front, the same spot it had on D2. Its cable now needs about 20 mm more slack. If it's tight, give it some from inside the box.
+10. Optional: fix a handle to the outer face of each T rail, centred 250 mm from the front.
+
+## Option B · real corners
+
+<Drawing svg={fullFrameSide('b')} caption="Option B, left side, front on the left. The corner posts F stand at the very ends, bolted through the rail and the top rail (dashed), with one bracket behind each. The front and rear top bars sit behind the T rail in this view. Black end caps close the open ends." />
+
+### Cut list
+
+| Piece | Qty | Length | Used for |
+|---|--:|--:|---|
+| `F` | 4 | 160 mm | Corner posts, right at the ends of the rails. Both ends tapped M5. |
+| `T` | 2 | 500 mm | Top rails, front to back, sitting on the U bars and the corner posts |
+| `B` | 2 | 360 mm | Front and rear top bars, between the T rails (400 − 2 × 20) |
+| `D3` | 1 | 500 × 400 mm | Top deck, 6 mm plywood, with a notch over the master switch. It replaces D2. |
+
+<Drawing svg={fullFrameCuts('b')} caption="Option B: how to cut three of the spare bars." />
+
+### Parts
+
+| Part | Qty | About | Notes |
+|---|--:|--:|---|
+| 2020 inside corner brackets | 20 | $20 | One more pack of 40 |
+| M5 drop-in T-nuts | ~50 | $14 | One more pack of 100 |
+| M5 × 8 screws | 40 | $0–8 | For the brackets |
+| M5 × 35 socket-head bolts | 8 | $5 | For the corners: 4 at the bottom, 4 at the top |
+| M5 tap and tap wrench | 1 | $15 | Plus a few drops of WD-40 or cutting oil |
+| 2020 end caps | 8 | $8 | For the open ends of the rails and the T rails |
+| M5 × 16 screws and washers | 6 | $3 | For D3 |
+| 6 mm plywood, 500 × 400 mm | 1 | $0–20 | It may fit in what's left of the V1 panel |
+| Handles for 2020 extrusion, M5 | 2 | $15 | Optional |
+| **Total** | | **$60–80** | |
+
+### Tapping the posts
+
+1. Clamp the F post upright in the vise, between two scraps of wood.
+2. Put a drop of oil on the tap and start it square in the centre hole. Check it from two sides with the square.
+3. Turn half a turn in, then a quarter turn back to break the chip. Repeat until the thread is at least **20 mm deep**. If it gets stiff, back it out, clear the chips and add oil. Don't force it: a broken tap is very hard to remove.
+4. Tap both ends of all four posts. Blow out the chips and test each thread with an M5 bolt.
+
+### Build it
+
+1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2.
+2. **Rail holes:** if you didn't drill them in stage 2, drill a 5.5 mm hole straight down through each R rail, centred, 10 mm from each end. Use a square block of wood against the rail as a guide to keep the drill vertical.
+3. **T-rail holes:** on the bench, drill the same 5.5 mm hole through each T rail, 10 mm from each end.
+4. **T-nuts:** drop 1 T-nut into each rail's top slot near 30 mm from each end (4 in all) for the brackets behind the posts. In each T rail, put 6 in the bottom slot (1 behind each F, 2 at each U), 2 in the inner slot for the top bars, 3 in the top slot for D3, and 2 in the outer slot if you're fitting a handle.
+5. **Corner posts:** stand an F on each rail end, flush with the end and the outer face. Put an M5 × 35 up through the rail's hole and into the post's thread. Snug it, add a bracket on the post's inner-facing side (toward the middle of the rail), check it's vertical, then tighten both.
+6. **Top rails:** lay a T rail on the U bar ends and corner posts, flush with the rail's ends and outer face. Put an M5 × 35 down through each end into the post. Add a bracket behind each post, and two at each U bar. Snug everything.
+7. **Top bars:** fit the two 360 mm bars between the T rails at the front and rear ends, flush with the ends. Fix each end with one bracket underneath, in the corner between the bar's bottom face and the T rail's inner face.
+8. Measure the top's diagonals, push them equal within 2 mm, check the posts are vertical, then tighten everything.
+9. Push the end caps into the open rail and T rail ends.
+10. Cut and drill D3 (see below), including the 3 extra 10 mm holes over the top bolt heads. Fit it with 6 × M5 × 16 and washers.
+11. Screw the e-stop box to D3 on the centre line, 340 mm from the front, and check its cable has slack.
+12. Optional: fix a handle to the outer face of each T rail, centred 250 mm from the front.
+
 ## Cutting and drilling D3
 
-<Drawing svg={topDeckD3} caption="D3 seen from above, front at the top. The holes are measured from the front edge." />
+<Drawing svg={topDeckD3('b')} caption="D3 seen from above, front at the top. The holes are measured from the front edge. Option B adds the 3 orange-ringed 10 mm holes. The fourth corner bolt is under the notch." />
 
 1. Cut D3 to 400 × 500 mm and sand the edges.
 2. Cut the notch at the rear left: 120 mm along the rear edge and 130 mm forward along the left edge. It lets you reach the master switch with the deck on.
 3. **Holes, 5.5 mm (6):** 10 mm in from the side edges, over the middle of each T rail. On the left side they're at 40, 190 and 340 mm from the front, and on the right side at 40, 250 and 460 mm. The left holes stop before the notch.
-4. Paint or varnish it like the other decks.
-
-## Build it
-
-1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2: you'll need it again if you ever take the full frame off.
-2. **T-nuts in the rails:** drop 2 T-nuts into each rail's top slot near 50 mm and 450 mm from the front, one on each side of the mark. That's 8 in all.
-3. **Corner posts:** stand an F on each rail's top face, 40 to 60 mm from the front end and 40 to 60 mm from the rear end. Fix each with two brackets on its front and back faces down to the rail, as you did for the P posts in stage 2. Check it's vertical with the square.
-4. **T-nuts in the T rails, on the bench:** in each T rail, put 8 in the bottom slot (2 at each F and each U position), 3 in the top slot for D3, and 2 in the outer slot if you're fitting a handle.
-5. **Top rails:** lay a T rail on the left U bar ends and corner posts, with its ends flush with the R rail's ends and its outer face flush with the R rail's outer face. Do the same on the right.
-6. Fit the brackets loosely: two on each F, on its front and back faces up to the T rail, and two at each U bar, on its front and back faces up to the T rail.
-7. Measure the top frame's diagonals, from the front-left T corner to the rear-right one and the other way. Push them equal within 2 mm, check the F posts are still vertical, then tighten every bracket.
-8. Fit D3 on the T rails with 6 × M5 × 16 and washers into the top-slot T-nuts.
-9. Screw the e-stop box to D3 on the centre line, 340 mm from the front, which is the same spot it had on D2. Its cable now needs about 20 mm more slack. If it's tight, give it some from inside the box.
-10. Optional: fix a handle to the outer face of each T rail, centred at 250 mm from the front.
+4. **Option B only, 10 mm (3):** 10 mm in from the side and end edges at the front left, front right and rear right corners, so the deck sits flat over the bolt heads.
+5. Paint or varnish it like the other decks.
 
 ## ✅ Check
 
@@ -93,4 +169,4 @@ None of these are in the V1 shopping list or its total.
 - The battery still slides in and out from the rear, and you can reach the master switch through the notch.
 - With D3 off, the box lid opens.
 - The e-stop works: slap it while the wheels spin in the air, and they stop.
-- The rover still turns in place on grass. If it doesn't, take the full frame off (D2 goes back in 5 minutes) and add it again after the V1.5 bearings.
+- The rover still turns in place on grass. If it doesn't, take the full frame off and put D2 back, then try again after the V1.5 bearings.

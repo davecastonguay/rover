@@ -24,3 +24,4 @@ V1 is the first JellyRover. Each later version of this book starts with this pag
 | 25 Nov 2026 | Final V1 edition: JGB37-3530 107 RPM motors, AliExpress-first parts, stages ordered around delivery dates, 10 A main fuse. Reviewed end to end for consistent numbers, stage references and wiring. |
 | 5 Dec 2026 | Moved from the single-page artifact to this website. |
 | 25 Dec 2026 | Added the optional [full frame](./full-frame.mdx) upgrade page. The V1 base frame doesn't change. |
+| 26 Dec 2026 | Full frame: build the base now, then choose option A (posts set in) or B (real corners, tap and bolt) later. Optional 4 corner holes in stage 2. Stage 6 explains how each motor attaches, with drawings. |

@@ -6,6 +6,8 @@ sidebar_label: "6 · Motors and wheels"
 import StageDone from '@site/src/components/StageDone';
 import StageVisual from '@site/src/components/StageVisual';
 import {VERSION} from '../_data/version';
+import Drawing from '@site/src/components/Drawing';
+import {motorMountFront, motorMountSide} from '../_drawings/motorMount';
 
 # Stage 6 · Motors and wheels
 
@@ -15,6 +17,27 @@ import {VERSION} from '../_data/version';
 
 - One evening
 - 4 motors, 4 brackets, 8 × M5 × 10, hex couplers, wheels, blue thread-locker
+
+## How a motor attaches to the frame
+
+Each motor hangs **under** a side rail, near a corner, and its wheel sits just **outside** the rail. Four parts stack up, from the rail outward:
+
+1. **The rail's bottom slot.** In stage 2 you dropped 2 T-nuts into the bottom slot of each rail, at 60 mm and 440 mm from the front.
+2. **The L-bracket.** Its flat base goes under the rail, held by 2 × M5 × 10 screws into those T-nuts. Its upright face hangs down, flush with the rail's outer face.
+3. **The motor.** Its gearbox is screwed to the inside of the bracket face with 6 small M3 screws. The motor body points inward, under the deck, and the output shaft pokes out through the hole in the bracket face.
+4. **The coupler and the wheel.** A brass hex coupler clamps onto the shaft with grub screws, and the wheel pushes onto the hex, held by its retaining screw.
+
+The motor cable goes up through a 16 mm hole in the lower deck D1 to the electronics box.
+
+<Drawing svg={motorMountFront} caption="Front view of the front-left corner, about 3× life size. The rail is seen end-on. The bracket hangs under it, with the motor inside and the wheel outside. The shaft sits a little below the middle of the gearbox, so turn the gearbox until the motor body is as high as it goes." />
+
+<Drawing svg={motorMountSide} caption="The left rail seen from outside, with the two bracket positions. The right rail is the mirror image." />
+
+:::tip[Bracket with slots or no holes?]
+
+Many brackets have slots or holes that don't line up with the rail's slot. You only need two holes on the base's centre line, about 20 mm apart, so the screws land in the slot. Step 1 shows how to drill them.
+
+:::
 
 ## 🔧 Build it
 

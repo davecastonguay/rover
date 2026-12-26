@@ -66,12 +66,12 @@ The bearings carry the weight, and the motors only turn the wheels.
 
 ### Full frame · roll cage and big deck
 
-A taller box frame with a full-size top deck, bolted onto the V1 base frame. [Read the full frame page →](./full-frame.mdx)
+Build the base frame now, then choose later between two full frames that bolt on top: option A (posts set in) or option B (real corners, like the concept picture). [Read the full frame page →](./full-frame.mdx)
 
 - **Features:** protects the electronics in a bump or a roll, a 500 × 400 mm top deck for the camera and arm later, optional carry handles
-- **Hardware:** 4 corner posts, 2 top rails and a new top deck, cut from 2 of the spare extrusion bars
-- **You'll learn:** squaring a 3D frame, and why weight matters for a skid-steer robot
-- **Cost:** $40–60
+- **Hardware:** 4 corner posts, 2 top rails and a new top deck (plus 2 top bars for option B), cut from 2 or 3 of the spare extrusion bars
+- **You'll learn:** squaring a 3D frame, tapping threads (option B), and why weight matters for a skid-steer robot
+- **Cost:** $40–60 (A) or $60–80 (B)
 - **Pins:** unchanged
 
 </div>
