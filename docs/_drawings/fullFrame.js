@@ -1,7 +1,7 @@
 // SVG drawings for the optional full frame upgrade (docs/full-frame.mdx), options A and B.
 // The base frame is drawn in normal colours and the new parts in orange (.new), as in the stage drawings.
 
-import {barRows} from './v1.js';
+import {barRows, inch} from './v1.js';
 
 const tri = (x, y, dx, dy) => `<polygon class="new" points="${x},${y} ${x + dx},${y} ${x},${y + dy}"/>`;
 
@@ -19,8 +19,8 @@ export function fullFrameSide(opt) {
     s += `<rect x="-3" y="115" width="3" height="20" fill="var(--jr-ink)"/><rect x="500" y="115" width="3" height="20" fill="var(--jr-ink)"/>`;
   } else {
     for (const x of fx) s += tri(x, 295, -16, -16) + tri(x + 20, 295, 16, -16) + tri(x, 135, -16, 16) + tri(x + 20, 135, 16, 16);
-    s += `<path class="dim" d="M0 92 H40 M0 86 V98 M40 86 V98"/><text x="20" y="84" text-anchor="middle" class="small">40</text>`;
-    s += `<path class="dim" d="M460 92 H500 M460 86 V98 M500 86 V98"/><text x="480" y="84" text-anchor="middle" class="small">40</text>`;
+    s += `<path class="dim" d="M0 92 H40 M0 86 V98 M40 86 V98"/><text x="20" y="70" text-anchor="middle" class="small">40 mm</text><text x="20" y="84" text-anchor="middle" class="small">${inch(40)}</text>`;
+    s += `<path class="dim" d="M460 92 H500 M460 86 V98 M500 86 V98"/><text x="480" y="70" text-anchor="middle" class="small">40 mm</text><text x="480" y="84" text-anchor="middle" class="small">${inch(40)}</text>`;
   }
   return `<svg viewBox="0 0 800 500" role="img" aria-label="Side view of the full frame, option ${opt.toUpperCase()}, front on the left">
   <g transform="translate(120,50)">
@@ -44,10 +44,10 @@ export function fullFrameSide(opt) {
     <text x="${fx[0] + 26}" y="220" class="lbl">F</text><text x="${fx[1] - 6}" y="220" text-anchor="end" class="lbl">F</text>
     <text x="186" y="230" class="small">P</text><text x="346" y="230" class="small">P</text>
     <text x="186" y="150" class="small">U</text><text x="250" y="310" text-anchor="middle" class="small">R rail</text>
-    <path class="dim" d="M-40 135 V295 M-46 135 H-34 M-46 295 H-34"/><text x="-48" y="219" text-anchor="end" class="small">F 160</text>
-    <path class="dim" d="M530 155 V295 M524 155 H536 M524 295 H536"/><text x="538" y="229" class="small">P 140</text>
-    <path class="dim" d="M590 109 V295 M584 109 H596 M584 295 H596"/><text x="598" y="200" class="small">186 to</text><text x="598" y="214" class="small">deck top</text><text x="598" y="228" class="small">(D2 was 166)</text>
-    <path class="dim" d="M0 428 H500 M0 422 V434 M500 422 V434"/><text x="250" y="446" text-anchor="middle" class="small">500</text>
+    <path class="dim" d="M-40 135 V295 M-46 135 H-34 M-46 295 H-34"/><text x="-48" y="212" text-anchor="end" class="small">F 160</text><text x="-48" y="226" text-anchor="end" class="small">${inch(160)}</text>
+    <path class="dim" d="M530 155 V295 M524 155 H536 M524 295 H536"/><text x="538" y="222" class="small">P 140</text><text x="538" y="236" class="small">${inch(140)}</text>
+    <path class="dim" d="M590 109 V295 M584 109 H596 M584 295 H596"/><text x="598" y="186" class="small">186 mm</text><text x="598" y="200" class="small">(${inch(186)})</text><text x="598" y="214" class="small">to deck top</text><text x="598" y="232" class="small">D2 was 166</text><text x="598" y="246" class="small">(${inch(166)})</text>
+    <path class="dim" d="M0 428 H500 M0 422 V434 M500 422 V434"/><text x="250" y="446" text-anchor="middle" class="small">500 mm (${inch(500)})</text>
   </g>
 </svg>`;
 }
@@ -63,7 +63,7 @@ export function cornerJoint(opt) {
   s += `<text x="${px + 26}" y="${zz(110)}" class="lbl">F</text>`;
   if (a) {
     s += br(px, 20, -1, false) + br(px + 20, 20, 1, false) + br(px, 180, -1, true) + br(px + 20, 180, 1, true);
-    s += `<path class="dim" d="M${x0} ${zz(-14)} H${px} M${x0} ${zz(-8)} V${zz(-20)} M${px} ${zz(-8)} V${zz(-20)}"/><text x="${x0 + 20}" y="${zz(-32)}" class="small" text-anchor="middle">40</text>`;
+    s += `<path class="dim" d="M${x0} ${zz(-14)} H${px} M${x0} ${zz(-8)} V${zz(-20)} M${px} ${zz(-8)} V${zz(-20)}"/><text x="${x0 + 20}" y="${zz(-32)}" class="small" text-anchor="middle">40 mm (${inch(40)})</text>`;
     s += `<text x="${x0 + 90}" y="${zz(110)}" class="small">2 brackets at the bottom,</text><text x="${x0 + 90}" y="${zz(96)}" class="small">2 at the top, as in stage 2</text>`;
   } else {
     s += br(px + 20, 20, 1, false) + br(px + 20, 180, 1, true);
@@ -82,7 +82,7 @@ export function topDeckD3(opt) {
   const b = opt === 'b';
   const big = b ? `<circle class="hole" cx="10" cy="10" r="5"/><circle class="hole" cx="390" cy="10" r="5"/><circle class="hole" cx="390" cy="490" r="5"/>
     <circle cx="10" cy="10" r="8" fill="none" stroke="var(--jr-warn)" stroke-width="2"/><circle cx="390" cy="10" r="8" fill="none" stroke="var(--jr-warn)" stroke-width="2"/><circle cx="390" cy="490" r="8" fill="none" stroke="var(--jr-warn)" stroke-width="2"/>
-    <text x="200" y="250" text-anchor="middle" class="small" style="fill:var(--jr-warn)">option B: 3 extra 10 mm holes over the corner bolt heads</text>` : '';
+    <text x="200" y="163" text-anchor="middle" class="small" style="fill:var(--jr-warn)">option B: 3 extra 10 mm (3/8") holes</text><text x="200" y="177" text-anchor="middle" class="small" style="fill:var(--jr-warn)">over the corner bolt heads</text>` : '';
   return `<svg viewBox="0 0 660 640" role="img" aria-label="Top deck D3 cutting and drilling, seen from above, front at the top">
   <g transform="translate(120,60)">
     <text x="200" y="-34" text-anchor="middle" font-weight="600">FRONT</text>
@@ -92,16 +92,16 @@ export function topDeckD3(opt) {
     <circle class="hidden" cx="200" cy="340" r="22"/><text x="200" y="378" text-anchor="middle" class="small">e-stop box: same spot as on D2</text>
     <circle class="hole" cx="10" cy="40" r="5"/><circle class="hole" cx="10" cy="190" r="5"/><circle class="hole" cx="10" cy="340" r="5"/>
     <circle class="hole" cx="390" cy="40" r="5"/><circle class="hole" cx="390" cy="250" r="5"/><circle class="hole" cx="390" cy="460" r="5"/>
-    <text x="22" y="44" class="small">40</text><text x="22" y="194" class="small">190</text><text x="22" y="344" class="small">340</text>
-    <text x="378" y="44" text-anchor="end" class="small">40</text><text x="378" y="254" text-anchor="end" class="small">250</text><text x="378" y="464" text-anchor="end" class="small">460</text>
+    <text x="22" y="44" class="small">40 (${inch(40)})</text><text x="22" y="194" class="small">190 (${inch(190)})</text><text x="22" y="344" class="small">340 (${inch(340)})</text>
+    <text x="378" y="44" text-anchor="end" class="small">40 (${inch(40)})</text><text x="378" y="254" text-anchor="end" class="small">250 (${inch(250)})</text><text x="378" y="464" text-anchor="end" class="small">460 (${inch(460)})</text>
     ${big}
-    <text x="200" y="190" text-anchor="middle">D3 · 6 mm plywood</text>
-    <text x="200" y="208" text-anchor="middle" class="small">6 holes 5.5 mm, 10 mm in from the side edges</text>
-    <text x="200" y="224" text-anchor="middle" class="small">dashed: T rails, master switch and e-stop underneath</text>
-    <path class="dim" d="M0 -14 H400 M0 -20 V-8 M400 -20 V-8"/><text x="200" y="-18" text-anchor="middle" class="small">400</text>
-    <path class="dim" d="M430 0 V500 M424 0 H436 M424 500 H436"/><text x="440" y="254" class="small">500</text>
-    <path class="dim" d="M0 528 H120 M0 522 V534 M120 522 V534"/><text x="60" y="546" text-anchor="middle" class="small">notch 120</text>
-    <path class="dim" d="M-24 370 V500 M-30 370 H-18 M-30 500 H-18"/><text x="-30" y="440" text-anchor="end" class="small">130</text>
+    <text x="200" y="95" text-anchor="middle">D3 · 6 mm plywood</text>
+    <text x="200" y="113" text-anchor="middle" class="small">6 holes 5.5 mm (7/32"),</text><text x="200" y="127" text-anchor="middle" class="small">10 mm (3/8") in from the side edges</text>
+    <text x="200" y="143" text-anchor="middle" class="small">dashed: T rails, master switch and e-stop underneath</text>
+    <path class="dim" d="M0 -14 H400 M0 -20 V-8 M400 -20 V-8"/><text x="200" y="-18" text-anchor="middle" class="small">400 mm (${inch(400)})</text>
+    <path class="dim" d="M430 0 V500 M424 0 H436 M424 500 H436"/><text x="440" y="247" class="small">500 mm</text><text x="440" y="261" class="small">(${inch(500)})</text>
+    <path class="dim" d="M0 528 H120 M0 522 V534 M120 522 V534"/><text x="60" y="546" text-anchor="middle" class="small">notch 120 mm (${inch(120)})</text>
+    <path class="dim" d="M-24 370 V500 M-30 370 H-18 M-30 500 H-18"/><text x="-30" y="433" text-anchor="end" class="small">130 mm</text><text x="-30" y="447" text-anchor="end" class="small">(${inch(130)})</text>
     <text x="260" y="530" text-anchor="middle" font-weight="600">REAR · battery slides in here</text>
   </g>
 </svg>`;
