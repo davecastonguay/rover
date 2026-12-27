@@ -39,32 +39,43 @@ export const topView = `<svg viewBox="0 0 720 660" role="img" aria-label="Top vi
   </g>
 </svg>`;
 
-export const barCuts = `<svg viewBox="0 0 760 210" role="img" aria-label="How to cut the four bars">
-  <g font-size="11">
-    <text x="0" y="22">Bar 1</text>
-    <rect class="alu" x="60" y="8" width="250" height="22"/><text x="185" y="23" text-anchor="middle">R 500</text>
-    <rect class="alu" x="312" y="8" width="250" height="22"/><text x="437" y="23" text-anchor="middle">R 500</text>
-    <rect class="alu" x="564" y="8" width="70" height="22"/><text x="599" y="23" text-anchor="middle">P 140</text>
-    <rect class="waste" x="636" y="8" width="34" height="22"/>
-    <text x="0" y="72">Bar 2</text>
-    <rect class="alu" x="60" y="58" width="180" height="22"/><text x="150" y="73" text-anchor="middle">X 360</text>
-    <rect class="alu" x="242" y="58" width="180" height="22"/><text x="332" y="73" text-anchor="middle">X 360</text>
-    <rect class="alu" x="424" y="58" width="180" height="22"/><text x="514" y="73" text-anchor="middle">X 360</text>
-    <rect class="waste" x="606" y="58" width="64" height="22"/>
-    <text x="0" y="122">Bar 3</text>
-    <rect class="alu" x="60" y="108" width="180" height="22"/><text x="150" y="123" text-anchor="middle">X 360</text>
-    <rect class="alu" x="242" y="108" width="200" height="22"/><text x="342" y="123" text-anchor="middle">U 400</text>
-    <rect class="alu" x="444" y="108" width="200" height="22"/><text x="544" y="123" text-anchor="middle">U 400</text>
-    <rect class="waste" x="646" y="108" width="24" height="22"/>
-    <text x="0" y="172">Bar 4</text>
-    <rect class="alu" x="60" y="158" width="70" height="22"/><text x="95" y="173" text-anchor="middle">P 140</text>
-    <rect class="alu" x="132" y="158" width="70" height="22"/><text x="167" y="173" text-anchor="middle">P 140</text>
-    <rect class="alu" x="204" y="158" width="70" height="22"/><text x="239" y="173" text-anchor="middle">P 140</text>
-    <rect class="waste" x="276" y="158" width="394" height="22"/><text x="473" y="173" text-anchor="middle" class="small">~790 mm left: keep for V2</text>
-    <text x="680" y="23" class="small">74 left</text><text x="680" y="73" class="small">134 left</text><text x="680" y="123" class="small">54 left</text>
-    <text x="60" y="204" class="small">Drawn to scale, 1 px = 2 mm. Allow about 3 mm per cut for the blade and filing.</text>
-  </g>
-</svg>`;
+// Millimetres to inches, rounded to the nearest 1/16", written as a fraction: 500 -> 19 11/16".
+export function inch(mm) {
+  const v = Math.round(mm / 25.4 * 16), w = Math.floor(v / 16);
+  let n = v % 16, d = 16;
+  while (n && n % 2 === 0) { n /= 2; d /= 2; }
+  return (w ? String(w) : '') + (n ? (w ? ' ' : '') + n + '/' + d : '') + '"';
+}
+
+// One bar per row, drawn to scale (1 px = 2 mm), with each piece's length in mm inside and in inches underneath.
+export function barRows(rows, foot) {
+  let s = '';
+  rows.forEach(([name, cuts, left, note], i) => {
+    const y = 8 + i * 62;
+    s += `<text x="0" y="${y + 15}">${name}</text>`;
+    let x = 60;
+    for (const [mm, t] of cuts) {
+      const w = mm / 2;
+      s += `<rect class="alu" x="${x}" y="${y}" width="${w}" height="22"/><text x="${x + w / 2}" y="${y + 15}" text-anchor="middle">${t} ${mm}</text>`;
+      s += `<text x="${x + w / 2}" y="${y + 36}" text-anchor="middle" class="small">${inch(mm)}</text>`;
+      x += w + 2;
+    }
+    s += `<rect class="waste" x="${x}" y="${y}" width="${670 - x}" height="22"/>`;
+    const lt = `~${left} mm left (${inch(left)})${note ? ': ' + note : ''}`;
+    s += 670 - x > 200 ? `<text x="${(x + 670) / 2}" y="${y + 15}" text-anchor="middle" class="small">${lt}</text>`
+      : `<text x="678" y="${y + 11}" class="small">~${left} mm</text><text x="678" y="${y + 25}" class="small">(${inch(left)}) left</text>`;
+  });
+  const lines = [].concat(foot), h = rows.length * 62 + 8 + lines.length * 15;
+  lines.forEach((t, i) => { s += `<text x="60" y="${rows.length * 62 + 14 + i * 15}" class="small">${t}</text>`; });
+  return `<svg viewBox="0 0 780 ${h}" role="img" aria-label="How to cut the bars"><g font-size="11">${s}</g></svg>`;
+}
+
+export const barCuts = barRows([
+  ['Bar 1', [[500, 'R'], [500, 'R'], [140, 'P']], 74],
+  ['Bar 2', [[360, 'X'], [360, 'X'], [360, 'X']], 134],
+  ['Bar 3', [[360, 'X'], [400, 'U'], [400, 'U']], 54],
+  ['Bar 4', [[140, 'P'], [140, 'P'], [140, 'P']], 790, 'keep for V2'],
+], 'Drawn to scale, 1 px = 2 mm. Each bar is 1220 mm (48"). Allow about 3 mm (1/8") per cut for the blade and filing.');
 
 export const powerWiring = `<svg viewBox="0 0 900 380" role="img" aria-label="Power wiring diagram">
   <rect class="box" x="10" y="40" width="120" height="56" rx="4"/><text x="70" y="64" text-anchor="middle">DeWalt 20V</text><text x="70" y="82" text-anchor="middle" class="small">2 Ah or 5 Ah</text>

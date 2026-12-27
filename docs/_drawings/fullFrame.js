@@ -1,6 +1,8 @@
 // SVG drawings for the optional full frame upgrade (docs/full-frame.mdx), options A and B.
 // The base frame is drawn in normal colours and the new parts in orange (.new), as in the stage drawings.
 
+import {barRows} from './v1.js';
+
 const tri = (x, y, dx, dy) => `<polygon class="new" points="${x},${y} ${x + dx},${y} ${x},${y + dy}"/>`;
 
 /** Left side view, front on the left. opt: 'a' (posts 40 mm in) or 'b' (posts at the corners). */
@@ -105,28 +107,14 @@ export function topDeckD3(opt) {
 </svg>`;
 }
 
-const piece = (x, y, w, t) => `<rect class="alu" x="${x}" y="${y}" width="${w}" height="22"/><text x="${x + w / 2}" y="${y + 15}" text-anchor="middle">${t}</text>`;
-
-/** How to cut the spare bars, drawn to scale, 1 px = 2 mm. */
+/** How to cut the spare bars, drawn to scale, 1 px = 2 mm, in mm and inches. */
 export function fullFrameCuts(opt) {
-  const b = opt === 'b';
-  const rows = b
-    ? [['Bar 5', [[250, 'T 500'], [250, 'T 500'], [80, 'F 160']], '~50 left'],
-       ['Bar 6', [[180, 'top bar 360'], [180, 'top bar 360'], [80, 'F 160'], [80, 'F 160']], '~165 left'],
-       ['Bar 7', [[80, 'F 160']], '~1050 mm left: keep for later']]
-    : [['Bar 5', [[250, 'T 500'], [250, 'T 500'], [80, 'F 160']], '~50 left'],
-       ['Bar 6', [[80, 'F 160'], [80, 'F 160'], [80, 'F 160']], '~730 mm left: keep for later']];
-  let s = '';
-  rows.forEach(([name, cuts, left], i) => {
-    const y = 8 + i * 50;
-    s += `<text x="0" y="${y + 14}">${name}</text>`;
-    let x = 60;
-    for (const [w, t] of cuts) { s += piece(x, y, w, t); x += w + 2; }
-    const long = 670 - x > 100;
-    s += `<rect class="waste" x="${x}" y="${y}" width="${670 - x}" height="22"/>`;
-    s += long ? `<text x="${(x + 670) / 2}" y="${y + 15}" text-anchor="middle" class="small">${left}</text>` : `<text x="680" y="${y + 15}" class="small">${left}</text>`;
-  });
-  const h = rows.length * 50 + 20;
-  s += `<text x="60" y="${h - 6}" class="small">Drawn to scale, 1 px = 2 mm. Bar 4's ~790 mm offcut stays untouched for V2.</text>`;
-  return `<svg viewBox="0 0 760 ${h}" role="img" aria-label="How to cut the spare bars for option ${opt.toUpperCase()}"><g font-size="11">${s}</g></svg>`;
+  const rows = opt === 'b'
+    ? [['Bar 5', [[500, 'T'], [500, 'T'], [160, 'F']], 50],
+       ['Bar 6', [[360, 'B'], [360, 'B'], [160, 'F'], [160, 'F']], 165],
+       ['Bar 7', [[160, 'F']], 1050, 'keep for later']]
+    : [['Bar 5', [[500, 'T'], [500, 'T'], [160, 'F']], 50],
+       ['Bar 6', [[160, 'F'], [160, 'F'], [160, 'F']], 730, 'keep for later']];
+  return barRows(rows, ['Drawn to scale, 1 px = 2 mm. Allow about 3 mm (1/8") per cut.' + (opt === 'b' ? ' B is the front or rear top bar.' : ''),
+    'Bar 4’s ~790 mm (31 1/8") offcut stays untouched for V2.']);
 }
