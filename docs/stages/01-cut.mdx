@@ -6,6 +6,8 @@ sidebar_label: "1 · Cut everything"
 import StageDone from '@site/src/components/StageDone';
 import StageVisual from '@site/src/components/StageVisual';
 import {VERSION} from '../_data/version';
+import Drawing from '@site/src/components/Drawing';
+import {barCuts} from '../_drawings/v1';
 
 # Stage 1 · Cut everything
 
@@ -16,6 +18,21 @@ import {VERSION} from '../_data/version';
 - One weekend day
 - Extrusion, plywood
 - See the cut list
+
+## Cut sizes
+
+Every length is in mm and in inches, rounded to the nearest 1/16". The [cut list](../cut-list.mdx) has the cutting method and the deck holes.
+
+| Piece | Qty | Length | Inches |
+|---|--:|--:|--:|
+| `R` side rails | 2 | 500 mm | 19 11/16" |
+| `X` cross members | 4 | 360 mm | 14 3/16" |
+| `P` posts | 4 | 140 mm | 5 1/2" |
+| `U` upper bars | 2 | 400 mm | 15 3/4" |
+| `D1` lower deck | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" |
+| `D2` cargo deck | 1 | 400 × 240 mm | 15 3/4" × 9 7/16" |
+
+<Drawing svg={barCuts} caption="How to cut the four bars, drawn to scale, with each length in mm and in inches." />
 
 ## 🔧 Build it
 

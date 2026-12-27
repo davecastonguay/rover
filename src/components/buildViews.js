@@ -3,6 +3,8 @@
 // Parts added in the stage being shown are drawn in orange ("new") and labelled. Earlier parts are
 // drawn normally, without labels. Thumbnails (thumb = true) leave out all text.
 
+import {inch} from '../../docs/_drawings/v1.js';
+
 const FRONT_REAR = `<text x="200" y="-38" text-anchor="middle" font-weight="600">FRONT</text>
   <text x="200" y="548" text-anchor="middle" font-weight="600">REAR</text>`;
 
@@ -71,20 +73,22 @@ function benchMotor(isNew) {
 function cutPieces(thumb) {
   // Stage 1: the pieces laid out (bars to scale, plywood not to scale).
   const t = (x, y, s) => (thumb ? '' : `<text x="${x}" y="${y}" class="small">${s}</text>`);
+  // Two lines: count, name and mm, then inches.
+  const t2 = (x, y, n, mm) => t(x, y, `${n} ${mm} mm`) + t(x, y + 14, `(${inch(mm)})`);
   return `<g class="newgrp">
     <rect class="alu new" x="0" y="0" width="20" height="500"/><rect class="alu new" x="30" y="0" width="20" height="500"/>
-    ${t(0, 520, '2 × R 500')}
+    ${t(0, 520, `2 × R 500 mm (${inch(500)})`)}
     <rect class="alu new" x="80" y="0" width="360" height="20"/><rect class="alu new" x="80" y="30" width="360" height="20"/>
     <rect class="alu new" x="80" y="60" width="360" height="20"/><rect class="alu new" x="80" y="90" width="360" height="20"/>
-    ${t(450, 60, '4 × X 360')}
+    ${t2(450, 56, '4 × X', 360)}
     <rect class="alu new" x="80" y="130" width="400" height="20"/><rect class="alu new" x="80" y="160" width="400" height="20"/>
-    ${t(490, 160, '2 × U 400')}
+    ${t2(490, 150, '2 × U', 400)}
     <rect class="alu new" x="80" y="200" width="140" height="20"/><rect class="alu new" x="240" y="200" width="140" height="20"/>
     <rect class="alu new" x="80" y="230" width="140" height="20"/><rect class="alu new" x="240" y="230" width="140" height="20"/>
-    ${t(390, 236, '4 × P 140')}
-    <rect class="wood new" x="80" y="280" width="180" height="220"/>${t(130, 395, 'D1 lower deck')}
-    <rect class="wood new" x="280" y="280" width="170" height="120"/>${t(310, 345, 'D2 cargo deck')}
-    ${t(80, 525, 'Bars to scale. Plywood smaller than scale.')}
+    ${t2(390, 226, '4 × P', 140)}
+    <rect class="wood new" x="80" y="280" width="180" height="220"/>${t(92, 382, 'D1 lower deck')}${t(92, 396, '500 × 358 mm')}${t(92, 410, `(${inch(500)} × ${inch(358)})`)}
+    <rect class="wood new" x="280" y="280" width="170" height="120"/>${t(290, 330, 'D2 cargo deck')}${t(290, 344, '400 × 240 mm')}${t(290, 358, `(${inch(400)} × ${inch(240)})`)}
+    ${t(0, 546, 'Bars to scale. Plywood smaller than scale.')}
   </g>`;
 }
 
@@ -121,7 +125,7 @@ export function stageSvg(stage, thumb = false) {
     const labelLine = labels.length ? `<text x="215" y="592" text-anchor="middle" class="lbl">New: ${labels.join(' · ')}</text>` : '';
     body = parts.join('\n') + (thumb ? '' : labelLine + FRONT_REAR);
   }
-  const vb = stage <= 1 ? '-20 -20 560 560' : '-150 -70 730 680';
+  const vb = stage === 1 ? '-20 -20 620 590' : stage === 0 ? '-20 -20 560 560' : '-150 -70 730 680';
   return `<svg viewBox="${vb}" role="img" aria-label="JellyRover after stage ${stage}">${body}</svg>`;
 }
 
