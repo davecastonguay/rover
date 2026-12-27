@@ -148,7 +148,7 @@ export const R = [
   ['P3','bat',['msw','gBat'],[[290,716],[272,716],[272,588],[326,588],[326,568]],'14 AWG red','Into the box through the PG9 gland, to the SW+ bus.','Ring or spade terminal on switch terminal 2. WAGO lever on the SW+ bus inside the box.'],
   ['P4','gnd',['adapter','xt','gBat'],[[396,640],[396,582],[334,582],[334,568]],'14 AWG black','Adapter − through the XT60 and the PG9 gland to the GND bus.','Adapter lead soldered into the female XT60. The male XT60 is soldered to the black wire. WAGO lever on the GND bus.'],
   ['C1','ctl',['estop','gEs'],[[470,600],[530,600],[530,568]],'22 AWG, 2-core','The e-stop cable carries C1 and C2 between the box and the cargo deck.','Screw terminals on the e-stop contact block, with ferrules. Inside the box, see C1 and C2.'],
-  ['FL cable','cab',['mFL','gFL'],[[300,236],[300,264],[244,264],[244,401],[260,401]],'6-wire motor cable','Up through the 16 mm deck hole, then into the left-front gland.',CAB],
+  ['FL cable','cab',['mFL','gFL'],[[300,236],[300,264],[244,264],[244,401],[260,401]],'6-wire motor cable','Up through the 16 mm (5/8") deck hole, then into the left-front gland.',CAB],
   ['RL cable','cab',['mRL','gRL'],[[300,664],[300,636],[244,636],[244,481],[260,481]],'6-wire motor cable','Up through the rear-left deck hole into the left-rear gland.',CAB],
   ['FR cable','cab',['mFR','gFR'],[[520,236],[520,264],[576,264],[576,401],[560,401]],'6-wire motor cable','Up through the deck hole into the right-front gland.',CAB],
   ['RR cable','cab',['mRR','gRR'],[[520,664],[520,636],[576,636],[576,481],[560,481]],'6-wire motor cable','Up through the deck hole into the right-rear gland.',CAB],
@@ -424,7 +424,7 @@ export function sideSVG() {
   const call = (x1, y1, x2, y2, t, an = 'start') => `<path class="lead" d="M${x1},${y1} L${x2},${y2}"/><text x="${an === 'end' ? x2 - 4 : x2 + 4}" y="${y2 + 4}" text-anchor="${an}" style="font-size:11.5px">${t}</text>`;
   s += call(X(240), Z(128), X(175), Z(232), 'tray on the box floor, boards on 10 mm standoffs');
   s += call(X(165), Z(124), X(110), Z(170), 'drip loop', 'end');
-  s += call(X(95), Z(118), X(85), Z(215), 'through the 16 mm deck hole', 'end');
+  s += call(X(95), Z(118), X(85), Z(215), 'through the 16 mm (5/8") deck hole', 'end');
   s += `<text class="t-s" x="${X(250)}" y="${Z(0) + 24}" text-anchor="middle">Seen from the left side. Motors hang under the rails, behind the wheels.</text>`;
   return s + `</svg>`;
 }

@@ -1,4 +1,5 @@
 // How a motor attaches to the frame (stage 6). Classes are styled in src/css/custom.css (.jr-drawing).
+// Measurements are in mm with inches in brackets.
 
 /** Front view of the front-left corner: rail end-on, L-bracket under it, motor inward, coupler and wheel outward. 3 px = 1 mm. */
 export const motorMountFront = `<svg viewBox="0 0 900 490" role="img" aria-label="Front view of one motor hanging under the side rail">
@@ -30,7 +31,7 @@ export const motorMountFront = `<svg viewBox="0 0 900 490" role="img" aria-label
 
     <text x="-30" y="-96" text-anchor="end">side rail R (seen end-on)</text>
     <path class="dim" d="M-28 -100 L20 -62"/>
-    <text x="234" y="-122">motor cable up through</text><text x="234" y="-107">the 16 mm hole in D1</text>
+    <text x="234" y="-122">motor cable up through</text><text x="234" y="-107">the 16 mm (5/8") hole in D1</text>
     <text x="300" y="-44">D1 lower deck</text>
     <text x="124" y="26">2 × M5 × 10 up into T-nuts</text><text x="124" y="40" class="small">in the rail's bottom slot</text>
     <path class="dim" d="M120 22 L44 4"/>
@@ -44,16 +45,16 @@ export const motorMountFront = `<svg viewBox="0 0 900 490" role="img" aria-label
     <text x="-196" y="196" text-anchor="end">wheel on the hex,</text><text x="-196" y="211" text-anchor="end">retaining screw outside</text>
     <path class="dim" d="M-194 200 L-174 200"/>
     <text x="-255" y="300" class="small">← OUTSIDE</text><text x="460" y="300" text-anchor="end" class="small">INSIDE →</text>
-    <path class="dim" d="M150 154 V315 M144 154 H156 M144 315 H156"/><text x="160" y="240" class="small">about 50 mm clearance</text>
-    <path class="dim" d="M-235 120 V315 M-241 120 H-229 M-241 315 H-229"/><text x="-243" y="262" text-anchor="end" class="small">axle 65</text>
-    <text x="-24" y="345" class="small">2–3 mm gap between the coupler and the bracket face</text>
+    <path class="dim" d="M150 154 V315 M144 154 H156 M144 315 H156"/><text x="160" y="240" class="small">about 50 mm (2") clearance</text>
+    <path class="dim" d="M-235 120 V315 M-241 120 H-229 M-241 315 H-229"/><text x="-243" y="255" text-anchor="end" class="small">axle 65 mm</text><text x="-243" y="269" text-anchor="end" class="small">(2 9/16")</text>
+    <text x="-24" y="345" class="small">2–3 mm (about 1/8") gap between the coupler and the bracket face</text>
   </g>
 </svg>`;
 
 /** Left rail from outside: where the brackets go along the rail. 1.4 px = 1 mm. */
 export const motorMountSide = `<svg viewBox="0 0 820 250" role="img" aria-label="Left rail seen from outside, with the two motor brackets">
   <g transform="translate(60,60)">
-    <text x="0" y="-30" font-weight="600">FRONT</text><text x="700" y="-30" text-anchor="end" font-weight="600">REAR</text>
+    <text x="0" y="-44" font-weight="600">FRONT</text><text x="700" y="-44" text-anchor="end" font-weight="600">REAR</text>
     <circle cx="84" cy="98" r="91" fill="none" stroke="var(--jr-muted)" stroke-dasharray="6 4"/>
     <circle cx="616" cy="98" r="91" fill="none" stroke="var(--jr-muted)" stroke-dasharray="6 4"/>
     <rect class="alu" x="0" y="0" width="700" height="28"/>
@@ -62,11 +63,11 @@ export const motorMountSide = `<svg viewBox="0 0 820 250" role="img" aria-label=
     <rect class="box" x="588" y="28" width="56" height="84"/><circle class="hole" cx="616" cy="98" r="9"/>
     <circle cx="70" cy="28" r="3.5" fill="var(--jr-ink)"/><circle cx="98" cy="28" r="3.5" fill="var(--jr-ink)"/>
     <circle cx="602" cy="28" r="3.5" fill="var(--jr-ink)"/><circle cx="630" cy="28" r="3.5" fill="var(--jr-ink)"/>
-    <path class="dim" d="M0 -12 H84 M0 -18 V-6 M84 -18 V-6"/><text x="42" y="-16" text-anchor="middle" class="small">60</text>
-    <path class="dim" d="M0 -12 H616 M616 -18 V-6"/><text x="350" y="-16" text-anchor="middle" class="small">440 to the rear motor's centre</text>
+    <path class="dim" d="M0 -12 H84 M0 -18 V-6 M84 -18 V-6"/><text x="0" y="-24" class="small">60 mm (2 3/8")</text>
+    <path class="dim" d="M0 -12 H616 M616 -18 V-6"/><text x="350" y="-16" text-anchor="middle" class="small">440 mm (17 5/16") to the rear motor's centre</text>
     <text x="120" y="60">bracket face, seen from outside</text><text x="120" y="75" class="small">shaft hole in the middle; the motor is behind it</text>
-    <text x="120" y="100" class="small">● 2 screws in the bottom slot, 20 mm apart (at 50 and 70 mm)</text>
-    <text x="120" y="130" class="small">dashed: the front and rear cross members, behind the rail</text>
-    <text x="120" y="146" class="small">dashed circles: the wheels, which go on last</text>
+    <text x="120" y="100" class="small">● 2 screws in the bottom slot, 20 mm (13/16") apart,</text><text x="120" y="114" class="small">at 50 and 70 mm (1 15/16" and 2 3/4") from the front</text>
+    <text x="120" y="136" class="small">dashed: the front and rear cross members, behind the rail</text>
+    <text x="120" y="152" class="small">dashed circles: the wheels, which go on last</text>
   </g>
 </svg>`;
