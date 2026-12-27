@@ -474,6 +474,136 @@ export function stackTags(leads, y0, rowH = 150) {
   });
 }
 
+// ---------- plain-language explanations: what each wire carries, why it's there, and what each board part does ----------
+// Shared by the wiring layout panels (site and artifact) and the book pages.
+
+// Voltage and current for each kind of wire: [voltage, what it means for the ESP32].
+export const KIND_V = {
+  bat: ['18–20.5 V, the full battery', 'It never reaches an ESP32 pin. It feeds the buses, the relay contact, the bucks and the top of the battery divider.'],
+  mot: ['18–20.5 V, only while the relay is on', 'A few amps for the motors. It goes only to the motor drivers and the motors.'],
+  gnd: ['0 V, the return path', 'Every current has to flow back to the battery. All the grounds meet at the GND bus, so every part agrees on what 0 V is.'],
+  ctl: ['12 V, about 0.15 A', 'Only the e-stop loop and the relay coil. It never touches the ESP32.'],
+  v5: ['5.1 V', 'It goes to the ESP32’s 5V power pin, not to a GPIO pin. A regulator on the ESP32 board turns it into 3.3 V.'],
+  v33: ['3.3 V, made by the ESP32', 'Anything powered from the ESP32’s own 3.3 V can never send more than 3.3 V back to its pins.'],
+  sig: ['0 to 3.3 V, a few milliamps', 'A signal, not power, and safe for ESP32 pins.'],
+  enc: ['0 to 3.3 V pulses', 'Pulled up to 3.3 V, never 5 V, so they’re safe for the ESP32’s input pins.'],
+  cab: ['Battery voltage on red and white, 3.3 V on the encoder wires', 'The motor’s own 6-wire cable, extended into the box.'],
+};
+
+const PWM = 'Speed signal (PWM). The ESP32 switches this pin between 0 and 3.3 V thousands of times a second. The more of the time it’s on, the faster the wheel turns. On the board, a 10 kΩ pull-down resistor holds the line at 0 V while the ESP32 starts up, so the wheels can’t twitch before the code runs.';
+const DIR = 'Direction signal (DIR): 3.3 V makes the wheel turn one way, 0 V the other way. Only a signal, no power.';
+const MOT = 'Motor power, from the driver to the motor. To reverse, the driver swaps which of the two wires is + and which is −.';
+const ENC = 'Encoder pulses. As the motor turns, wires A and B switch between 0 and 3.3 V. Counting the pulses tells the ESP32 how far each wheel has turned. A and B are slightly out of step, which also tells it which way the wheel is turning.';
+
+// Why each wire is there, by wire ID.
+export const WHY = {
+  P1: 'Carries all the rover’s power from the battery. The 10 A fuse is right at the start, so a short anywhere after it blows the fuse instead of melting a wire.',
+  P2: 'Takes the fused battery + to the master switch, so one switch turns everything off.',
+  P3: 'SW+ (switched battery plus): battery + after the master switch. It enters the box and goes to the SW+ bus, where every part that needs battery voltage gets its feed.',
+  P4: 'The battery’s − side, the return path for every current in the rover. That’s why it’s as thick as the + wire.',
+  P5: 'Brings battery voltage to the relay’s switch contact (pin 30). The relay decides whether it goes on to the motors.',
+  P6: 'MOT+: it comes out of the relay (pin 87) only while the relay is on. Press the e-stop and this wire goes dead, along with everything after it.',
+  P7: 'Motor power into driver #1. The driver chops it up to set each wheel’s speed. Thick wire, because the motors draw several amps.',
+  P8: 'Motor power into driver #2, the same as P7.',
+  P9: 'Driver #1’s return path to the battery. The MDD10A has no protection if + and − are swapped: it would be destroyed, so check twice.',
+  P10: 'Driver #2’s return path, the same as P9.',
+  P11: 'Feeds the two bucks, the small boards that turn battery voltage into 12 V and 5 V. The 2 A fuse protects these thinner wires.',
+  P12: 'The two bucks’ return path to the battery.',
+  P13: 'BATTERY_SENSE',
+  C1: 'Takes 12 V up to the e-stop. The button is normally closed: while it’s up, the 12 V passes through it.',
+  C2: 'Brings the 12 V back from the e-stop to the relay coil (pin 86). Press the e-stop and this wire loses its 12 V. The coil lets go, the relay opens and the motors stop.',
+  C3: 'Closes the coil loop, back to the 12 V buck’s −. Current only flows around a complete loop.',
+  C4: 'The diode across the relay coil. When the coil turns off, it makes a short voltage spike, and the diode soaks it up so it can’t damage the buck or the e-stop contact.',
+  L1: 'Powers the ESP32 through its 5V pin. That pin is a power input with a 3.3 V regulator behind it. It’s not a GPIO pin, so 5 V is right here.',
+  L2: 'The ESP32’s power return.',
+  L3: 'Shares the ESP32’s ground with the drivers. A signal is a voltage measured from ground, so the ESP32 and the drivers have to agree on where 0 V is. Without this wire, the PWM and DIR signals would mean nothing.',
+  L4: 'Takes the ESP32’s own 3.3 V to the board, to power the encoders and their pull-ups. Because the power comes from the ESP32 itself, the encoder signals can never be higher than its pins can take.',
+  L5: 'Ground for the board: the pull-down resistors, the battery divider and the encoders all need it.',
+  S1: PWM, S3: PWM, S5: PWM, S7: PWM,
+  S2: DIR, S4: DIR, S6: DIR, S8: DIR,
+  M1: MOT, M2: MOT, M3: MOT, M4: MOT,
+  'E-pwr': 'Powers each encoder’s little sensor: 3.3 V on the blue wire, GND on the black one.',
+  E1: ENC, E2: ENC, E3: ENC, E4: ENC,
+};
+
+// The battery divider, drawn small: SW+ through 100k to the middle point (to GPIO32), then 15k to GND.
+export function dividerSVG(rTop = '100 kΩ', rBot = '15 kΩ') {
+  const res = (y, t) => `<rect x="52" y="${y}" width="16" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="76" y="${y + 26}" font-size="12" fill="currentColor">${t}</text>`;
+  return `<svg viewBox="0 0 300 250" role="img" aria-label="Battery divider: 100 kilohm and 15 kilohm in series, the middle point goes to GPIO32" style="max-width:300px;width:100%;height:auto;display:block;margin:6px 0">
+  <g font-family="inherit" fill="currentColor">
+    <text x="8" y="16" font-size="12" font-weight="600">SW+ bus: 18–20.5 V</text>
+    <path d="M60 22 V44 M60 88 V124 M60 168 V196" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    ${res(44, rTop)}${res(124, rBot)}
+    <circle cx="60" cy="106" r="4"/>
+    <path d="M60 106 H210" stroke="#0b8a94" stroke-width="2.4"/>
+    <text x="214" y="102" font-size="12" font-weight="600" fill="#0b8a94">GPIO32</text>
+    <text x="214" y="117" font-size="11">2.0–2.7 V</text>
+    <path d="M150 106 V128 M138 128 H162 M138 136 H162 M150 136 V196" stroke="#c8742c" stroke-width="1.8" fill="none"/>
+    <text x="166" y="136" font-size="11">0.1 µF</text>
+    <path d="M40 196 H170" stroke="currentColor" stroke-width="2"/>
+    <text x="60" y="214" font-size="12" text-anchor="middle" font-weight="600">GND</text>
+    <text x="150" y="240" font-size="11" text-anchor="middle">20.5 V × 15 ÷ (100 + 15) = 2.7 V</text>
+  </g></svg>`;
+}
+
+// The full explanation of P13, the wire people worry about.
+export function batterySenseHTML(rTop = '100 kΩ', rBot = '15 kΩ') {
+  return `<p><b>Does the full battery go into the ESP32?</b> No. The first half of P13, from the SW+ bus to the board, does carry the full 18–20.5 V. But it only goes into the top of a ${rTop} resistor. A ${rBot} resistor goes from there to GND.</p>` +
+    `<p>The two resistors share the voltage in proportion to their size, so the point between them sits at 15 ÷ (100 + 15) = <b>0.13 of the battery voltage</b>. A full 20.5 V battery gives 2.7 V there, 18 V gives 2.3 V, and 15 V, where the firmware disarms, gives 2.0 V. Only that middle point goes on to GPIO32, well below the ESP32’s 3.3 V limit. The current is tiny: 20 V ÷ 115 kΩ is about 0.2 mA.</p>` +
+    dividerSVG(rTop, rBot) +
+    `<p>The 0.1 µF capacitor smooths out the motors’ electrical noise, so the reading doesn’t jump around. GPIO32 is used because it’s on the ESP32’s first analog reader (ADC1), which keeps working while Wi-Fi is on.</p>` +
+    `<p><b>Safety check:</b> fit both resistors before you connect the GPIO32 wire. Then measure from the divider’s middle point to GND with the multimeter: you should see about 2.5 V. If you see the full battery voltage, the ${rBot} resistor is missing or in the wrong row. Don’t connect GPIO32 until that’s fixed.</p>`;
+}
+
+export function whyHTML(id) {
+  const t = WHY[id];
+  if (!t) return '';
+  return `<div class="why">${t === 'BATTERY_SENSE' ? batterySenseHTML() : `<p><b>Why it’s there:</b> ${esc(t)}</p>`}</div>`;
+}
+export function voltHTML(kinds) {
+  return [...new Set(kinds)].filter(k => KIND_V[k]).map(k => `<p class="volt"><i class="k-${k}"></i><b>${esc(KIND_V[k][0])}.</b> ${esc(KIND_V[k][1])}</p>`).join('');
+}
+
+// Voltages at each part, shown in its panel.
+export const CV = {
+  adapter: 'Gives 18–20.5 V. It’s a 20 V MAX pack: 20 V when full, about 18 V in use.',
+  xt: 'Carries all the current at battery voltage.',
+  fuse10: 'Carries all the current, and blows above 10 A.',
+  msw: 'Battery voltage in and out, with all the current.',
+  estop: 'Only the 12 V coil loop, about 0.15 A. It never switches the motor current itself: the relay does that.',
+  mFL: 'Motor: battery voltage from the driver, a few amps. Encoder: 3.3 V from the board.',
+  swb: '18–20.5 V. Feeds the relay, the bucks and the battery divider.',
+  motb: '18–20.5 V, only while the relay is on. Feeds both drivers.',
+  gndb: '0 V. Every return wire ends here.',
+  rly: 'Coil: 12 V, about 0.15 A. Contacts: battery voltage, rated for up to 40 A.',
+  diode: 'Does nothing while the coil is on. When the coil turns off, it absorbs the spike, which can briefly be over 100 V.',
+  fuse2: 'Battery voltage, and blows above 2 A.',
+  buck12: 'In: 18–20.5 V. Out: 12.0 V for the coil loop.',
+  buck5: 'In: 18–20.5 V. Out: 5.1 V for the ESP32’s 5V pin.',
+  mdd1: 'Power side: battery voltage in from MOT+, out to the motors. Signal side: PWM and DIR at 3.3 V from the ESP32, sharing its ground (L3).',
+  esp: 'Powered with 5.1 V on its 5V pin. Every GPIO pin takes 3.3 V at most. That’s why the battery reaches GPIO32 only through the divider, and why the encoders run on 3.3 V, not 5 V.',
+  bb: 'Small signals and 3.3 V only, except one row: the SW+ wire (P13) at battery voltage, which only touches the 100 kΩ resistor.',
+  perf: 'Small signals and 3.3 V only, except one hole: the SW+ wire (P13) at battery voltage, which only touches the 100 kΩ resistor.',
+};
+['mRL', 'mFR', 'mRR'].forEach(k => { CV[k] = CV.mFL; });
+CV.mdd2 = CV.mdd1;
+
+// What each part on a board does, and why. board: 'breadboard' | 'perfboard'.
+export function boardPartsHTML(board, enc) {
+  const bb = board === 'breadboard';
+  const n = bb ? {pd: 'R1–R4', pu: 'R7–R14', top: 'R5', bot: 'R6'} : {pd: 'R9–R12', pu: 'R1–R8', top: 'R13', bot: 'R14'};
+  const item = (t, d) => `<li><b>${t}</b> ${d}</li>`;
+  let h = `<h4>What each part on the ${bb ? 'breadboard' : 'perfboard'} does</h4><ul class="parts-why">`;
+  h += item(`PWM pull-downs, ${n.pd} (10 kΩ):`, 'one on each speed wire, from the wire to GND. While the ESP32 starts up, its pins float and can pick up noise, which a driver could read as “go”. The resistor gently holds each line at 0 V, so the wheels stay still until the code takes over. When the ESP32 drives the pin, it easily overpowers the resistor.');
+  if (enc) h += item(`Encoder pull-ups, ${n.pu} (10 kΩ):`, 'one on each encoder A and B wire, from the wire to 3.3 V. The encoder’s sensor can only pull its wire down to 0 V. The resistor pulls it back up to 3.3 V in between, which makes clean pulses. The ESP32’s input pins 34, 35, 36 and 39 have no built-in pull-ups, so these are needed. They go to 3.3 V, not 5 V, to keep the signals safe for the ESP32.');
+  h += item(`Battery divider, ${n.top} (100 kΩ) and ${n.bot} (15 kΩ):`, 'turns the battery’s voltage (15–20.5 V) into 2.0–2.7 V, which GPIO32 can safely measure. The full battery voltage only reaches the top of the 100 kΩ resistor, never the ESP32. Tap wire P13 for the full explanation.');
+  h += item('Capacitor C (0.1 µF):', 'across the 15 kΩ, from the divider’s middle point to GND. It smooths the motors’ electrical noise so the battery reading stays steady.');
+  h += item('GND rail:', `the ESP32’s ground (L5), shared by every pull-down, the divider and${enc ? ' the encoders' : ' later the encoders'}.`);
+  if (enc) h += item('3V3 rail:', 'the ESP32’s 3.3 V (L4), shared by the encoder pull-ups and the encoders’ power.');
+  if (enc && bb) h += item('Jumper J1:', 'joins the top blue rail to the bottom one, so both halves of the breadboard share one ground.');
+  return h + '</ul>';
+}
+
 // ---------- circuits: the wires grouped by what they do, in the order the current flows ----------
 // w = wire IDs (only those present in the chosen version light up), c = extra parts to light, only = one version.
 export const CIRCUITS = [
@@ -638,6 +768,8 @@ export function panelHTML(sel, ver, guide) {
     const c = C[sel.id];
     if (!c) return '';
     h += `<h3>${esc(c.n)}</h3><span class="where">${esc(c.at)}</span><p>${esc(c.d)}</p>`;
+    if (CV[sel.id]) h += `<p class="volt"><b>Voltages:</b> ${esc(CV[sel.id])}</p>`;
+    if (sel.id === 'bb' || sel.id === 'perf') h += `<div class="why">${boardPartsHTML(sel.id === 'bb' ? 'breadboard' : 'perfboard', ver === 'final')}</div>`;
     if (c.only && c.only !== ver) h += `<p class="note">Not used in this version: switch to “${esc(VERSIONS[c.only])}”.</p>`;
     if (c.part) h += `<p><a href="${guide}${c.part}">What is it? (parts guide)</a></p>`;
     const rows = [];
@@ -658,6 +790,7 @@ export function panelHTML(sel, ver, guide) {
     const first = segs[0] || rs[0];
     if (!first) return '';
     h += `<h3>Wire ${esc(sel.id)}</h3><span class="where">${esc(K[first[1]])}</span>`;
+    h += whyHTML(sel.id) + voltHTML(segs.map(w => w[1]).concat(rs.map(r => r[1])));
     const rows = rs.map(r => row(r[0], r[1], '', r[2].map(x => C[x].n).join(' → '), r[4], r[5], '<b>How:</b> ' + esc(r[6])))
       .concat(segs.map(w => row(w[0], w[1], pinLabel(w[2]), pinLabel(w[3]), w[5], w[6], how2('From', howEnd(w[2], w[7]), 'To', howEnd(w[3], w[7])))));
     h += `<table><tbody>${rows.join('')}</tbody></table>`;

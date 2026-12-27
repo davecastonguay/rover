@@ -348,3 +348,13 @@ h1 { font-weight: 800; }
 [data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .bd-3v3 { fill: #4a2523; stroke: #ff6b62; }
 :is(.jr-drawing, .jr-wl) svg .pb-empty { fill: rgba(255, 255, 255, .45); stroke: #9a7d3f; stroke-width: 1.5; stroke-dasharray: 6 5; }
 [data-theme='dark'] :is(.jr-drawing, .jr-wl) svg .pb-empty { fill: rgba(0, 0, 0, .35); stroke: #a88c4f; }
+
+/* Plain-language explanations in the wiring panels and book pages */
+.jr-wl-info .why, .jr-explain .why { background: var(--jr-accent-soft, var(--accs)); border-radius: 8px; padding: 8px 12px; margin: 8px 0 10px; font-size: 14px; }
+.jr-wl-info .why p, .jr-explain .why p { margin: 4px 0 8px; font-size: 14px; }
+.jr-wl-info .why h4, .jr-explain h4 { margin: 4px 0 6px; font-size: 15px; }
+.jr-wl-info ul.parts-why, .jr-explain ul.parts-why { padding-left: 18px; margin: 4px 0; }
+.jr-wl-info ul.parts-why li, .jr-explain ul.parts-why li { margin: 0 0 6px; font-size: 14px; }
+.jr-wl-info p.volt, .jr-explain p.volt { font-size: 13px; margin: 4px 0; }
+.jr-wl-info p.volt i, .jr-explain p.volt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.jr-explain svg { color: var(--ifm-font-color-base); }

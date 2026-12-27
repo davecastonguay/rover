@@ -6,6 +6,7 @@ description: Every part on the JellyRover first-build breadboard, hole by hole, 
 
 import Drawing from '@site/src/components/Drawing';
 import {breadboardSVG} from '@site/src/components/breadboardDrawing';
+import {BoardParts} from '@site/src/components/Explain';
 
 # Breadboard
 
@@ -40,6 +41,10 @@ The breadboard lies flat with column 1 on the left and rows a–e on top. Only t
 Breadboards differ: on some, the bottom rail next to row j is red (+) instead of blue. Use the **blue (−)** rail next to row j, or turn the board around. Some long breadboards also cut each rail in the middle. On a half-size board the rails run the whole length, but check with the multimeter (beep from one end to the other).
 
 :::
+
+### What each part does, and why
+
+<BoardParts board="breadboard" />
 
 ### Parts and where they go
 
@@ -117,6 +122,10 @@ The same breadboard, with the encoders added in the top half. The bottom half do
 | L4 | 22 AWG solid | Top red rail, column 2 → ESP32 3V3 | Powers the rail, the pull-ups and the encoders |
 
 The resistor names are the breadboard's own (R1–R6 are already used in the bottom half). Each pull-up steps over the top blue rail on its way to the red one: bend its legs so they don't touch the blue rail's holes.
+
+### What the new parts do
+
+<BoardParts board="breadboard" enc />
 
 ### Encoder wires
 

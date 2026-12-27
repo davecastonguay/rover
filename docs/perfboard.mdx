@@ -6,6 +6,7 @@ description: Every part on the JellyRover perfboard, where it goes hole by hole,
 
 import Drawing from '@site/src/components/Drawing';
 import {perfboardSVG} from '@site/src/components/perfboardDrawing';
+import {BoardParts} from '@site/src/components/Explain';
 
 # Perfboard
 
@@ -41,6 +42,10 @@ Seen from the **front** (the parts side), with the screw terminals along the top
 Seen from the back, left and right swap: column 0 is on your right. Turn the board over sideways (around its long edge) so the terminals stay at the top, and count columns from the right.
 
 :::
+
+### What each part does, and why
+
+<BoardParts board="perfboard" enc />
 
 ### Parts on the board
 
@@ -132,6 +137,10 @@ Then, in [stage 7](./stages/07-electronics.mdx), with the battery in: the GPIO32
 The first build, soldered on the perfboard instead of pushed into a breadboard. Use the same board and the same holes as above, but solder only the bottom part now. When the encoders arrive you add the top part without moving anything.
 
 <Drawing svg={perfboardSVG(false)} minWidth={760} caption="Without encoders. Only the GND rail (row 13), the PWM pull-downs R9–R12 and the battery divider (R13, R14, C). The dashed area is the encoder section, left empty for now." />
+
+### What each part does, and why
+
+<BoardParts board="perfboard" />
 
 ### What to solder now
 

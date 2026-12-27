@@ -6,6 +6,7 @@ description: An interactive drawing of every part, connector and wire on JellyRo
 
 import WiringLayout from '@site/src/components/WiringLayout';
 import Circuits from '@site/src/components/Circuits';
+import {VoltageGuide, BatterySense} from '@site/src/components/Explain';
 
 # Wiring layout
 
@@ -20,7 +21,23 @@ Everything outside the breadboard or perfboard is the same in both versions: pow
 
 **New to wiring?** Don't try to read all the wires at once. Use **Follow a circuit** above the drawing: it lights up one circuit at a time, in the order the current flows, and explains each wire, why it's there and how to check it. Start with circuit 1 and press → to go to the next. The same explanations are written out [below the drawing](#how-it-all-connects).
 
+**Worried about voltages?** Tap any wire: its panel says what it carries, why it's there and whether it's safe for the ESP32. The [voltages section](#voltages) below explains the whole box, including the battery wire to GPIO32.
+
 <WiringLayout view="box" version="first" />
+
+## Voltages in the box: is the ESP32 safe? {/* #voltages */}
+
+The ESP32's pins take **3.3 V at most**. Most wires in the box carry far less than the battery's 18–20.5 V, and the ones that carry the full battery voltage never touch an ESP32 pin. The colours match the drawing.
+
+<VoltageGuide />
+
+Two wires go into the ESP32 as power, and neither is a GPIO pin: **L1** (5.1 V into its 5V pin, which has a regulator behind it) and its ground **L2**. Everything else that touches the ESP32 is a 3.3 V signal or ground.
+
+### The battery wire to GPIO32 (P13)
+
+The ESP32 measures the battery so the phone can show its voltage, warn below 16.5 V and disarm the rover below 15 V, before the pack runs flat. It's the one place where the battery and the ESP32 meet, so here it is step by step.
+
+<BatterySense />
 
 ## How it all connects {/* #how-it-all-connects */}
 

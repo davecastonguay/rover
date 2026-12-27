@@ -1,6 +1,6 @@
 // The Breadboard and Perfboard tabs of the wiring layout, each with and without encoders.
 // Shared by src/components/WiringLayout.js and the artifact.
-import {panelHTML} from './wiringLayout/model.js';
+import {panelHTML, boardPartsHTML} from './wiringLayout/model.js';
 import {breadboardSVG, breadboardList, breadboardFix} from './breadboardDrawing.js';
 import {perfboardSVG, perfboardList} from './perfboardDrawing.js';
 
@@ -22,7 +22,7 @@ export function boardView(view, ver) {
     verLabels: {first: 'Without encoders', final: 'With encoders'},
     // Nothing selected: every wire on the board. A wire or part: its details, from the build whose wires the board carries.
     panel: (sel, guide) => {
-      if (!sel) return bb ? breadboardList(enc) : perfboardList(enc);
+      if (!sel) return (bb ? breadboardList(enc) : perfboardList(enc)).replace(/(<\/p><p class="note">)/, '</p>' + `<div class="why">${boardPartsHTML(view, enc)}</div>` + '<p class="note">');
       if (sel.t === 'k') return panelHTML(sel, ver, guide);
       const h = panelHTML(sel, bb && !enc ? 'first' : 'final', guide);
       return bb && enc ? breadboardFix(h) : h;
