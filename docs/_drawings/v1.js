@@ -1,6 +1,6 @@
 // SVG drawings for the V1 build book. Classes are styled in src/css/custom.css (.jr-drawing).
 
-export const topView = `<svg viewBox="0 0 720 660" role="img" aria-label="Top view of the frame with dimensions">
+export const topView = `<svg viewBox="-40 0 800 660" role="img" aria-label="Top view of the frame with dimensions">
   <g transform="translate(150,70)">
     <rect class="tire" x="-58" y="-5" width="50" height="130" rx="6"/>
     <rect class="tire" x="408" y="-5" width="50" height="130" rx="6"/>
@@ -29,13 +29,13 @@ export const topView = `<svg viewBox="0 0 720 660" role="img" aria-label="Top vi
     <text x="200" y="545" text-anchor="middle" font-weight="600">REAR · battery slides in here</text>
     <text x="-33" y="64" text-anchor="middle" style="fill:var(--jr-paper)" font-size="11">FL</text><text x="433" y="64" text-anchor="middle" style="fill:var(--jr-paper)" font-size="11">FR</text>
     <text x="-33" y="444" text-anchor="middle" style="fill:var(--jr-paper)" font-size="11">RL</text><text x="433" y="444" text-anchor="middle" style="fill:var(--jr-paper)" font-size="11">RR</text>
-    <path class="dim" d="M0 -18 H400 M0 -24 V-12 M400 -24 V-12"/><text x="200" y="-22" text-anchor="middle" class="small">400</text>
-    <path class="dim" d="M-80 0 V500 M-86 0 H-74 M-86 500 H-74"/><text x="-90" y="254" text-anchor="end" class="small">500</text>
+    <path class="dim" d="M0 -18 H400 M0 -24 V-12 M400 -24 V-12"/><text x="200" y="-22" text-anchor="middle" class="small">400 mm (${inch(400)})</text>
+    <path class="dim" d="M-80 0 V500 M-86 0 H-74 M-86 500 H-74"/><text x="-90" y="247" text-anchor="end" class="small">500 mm</text><text x="-90" y="261" text-anchor="end" class="small">(${inch(500)})</text>
     <path class="dim" d="M470 0 V30 M470 170 V330 M464 30 H476 M464 170 H476 M464 330 H476 M464 470 H476 M470 330 V470"/>
-    <text x="480" y="34" class="small">30</text><text x="480" y="174" class="small">170</text><text x="480" y="334" class="small">330</text><text x="480" y="474" class="small">470</text>
-    <text x="480" y="500" class="small">cross-member centres from front</text>
-    <path class="dim" d="M-62 60 H-100"/><text x="-104" y="64" text-anchor="end" class="small">axle 60</text>
-    <path class="dim" d="M-62 440 H-100"/><text x="-104" y="444" text-anchor="end" class="small">axle 440</text>
+    <text x="480" y="34" class="small">30 (${inch(30)})</text><text x="480" y="174" class="small">170 (${inch(170)})</text><text x="480" y="334" class="small">330 (${inch(330)})</text><text x="480" y="474" class="small">470 (${inch(470)})</text>
+    <text x="480" y="496" class="small">cross-member</text><text x="480" y="510" class="small">centres from</text><text x="480" y="524" class="small">front, mm</text>
+    <path class="dim" d="M-62 60 H-100"/><text x="-104" y="57" text-anchor="end" class="small">axle 60 mm</text><text x="-104" y="71" text-anchor="end" class="small">(${inch(60)})</text>
+    <path class="dim" d="M-62 440 H-100"/><text x="-104" y="437" text-anchor="end" class="small">axle 440 mm</text><text x="-104" y="451" text-anchor="end" class="small">(${inch(440)})</text>
   </g>
 </svg>`;
 

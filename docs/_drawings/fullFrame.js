@@ -5,8 +5,9 @@ import {barRows, inch} from './v1.js';
 
 const tri = (x, y, dx, dy) => `<polygon class="new" points="${x},${y} ${x + dx},${y} ${x},${y + dy}"/>`;
 
-/** Left side view, front on the left. opt: 'a' (posts 40 mm in) or 'b' (posts at the corners). */
+/** Left side view, front on the left. opt: 'base' (the V1 frame, no full frame), 'a' (posts 40 mm in) or 'b' (posts at the corners). */
 export function fullFrameSide(opt) {
+  if (opt === 'base') return baseSide();
   const b = opt === 'b';
   const fx = b ? [0, 480] : [40, 440];
   let s = '';
@@ -47,6 +48,34 @@ export function fullFrameSide(opt) {
     <path class="dim" d="M-40 135 V295 M-46 135 H-34 M-46 295 H-34"/><text x="-48" y="212" text-anchor="end" class="small">F 160</text><text x="-48" y="226" text-anchor="end" class="small">${inch(160)}</text>
     <path class="dim" d="M530 155 V295 M524 155 H536 M524 295 H536"/><text x="538" y="222" class="small">P 140</text><text x="538" y="236" class="small">${inch(140)}</text>
     <path class="dim" d="M590 109 V295 M584 109 H596 M584 295 H596"/><text x="598" y="186" class="small">186 mm</text><text x="598" y="200" class="small">(${inch(186)})</text><text x="598" y="214" class="small">to deck top</text><text x="598" y="232" class="small">D2 was 166</text><text x="598" y="246" class="small">(${inch(166)})</text>
+    <path class="dim" d="M0 428 H500 M0 422 V434 M500 422 V434"/><text x="250" y="446" text-anchor="middle" class="small">500 mm (${inch(500)})</text>
+  </g>
+</svg>`;
+}
+
+/** Left side view of the V1 base frame, front on the left: the cargo deck D2 on the posts, no full frame. */
+function baseSide() {
+  return `<svg viewBox="0 70 800 430" role="img" aria-label="Side view of the V1 base frame, front on the left">
+  <g transform="translate(120,50)">
+    <path class="dim" d="M-90 400 H580"/>
+    <text x="0" y="40" font-weight="600">FRONT</text><text x="500" y="40" text-anchor="end" font-weight="600">REAR</text>
+    <rect class="hidden" x="160" y="189" width="180" height="100"/><text x="250" y="244" text-anchor="middle" class="small">electronics box</text>
+    <rect class="hidden" x="378" y="199" width="96" height="90"/><text x="426" y="225" text-anchor="middle" class="small">battery</text>
+    <rect class="wood" x="0" y="289" width="500" height="6"/>
+    <rect class="alu" x="0" y="295" width="500" height="20"/>
+    <rect class="alu" x="160" y="155" width="20" height="140"/><rect class="alu" x="320" y="155" width="20" height="140"/>
+    <rect class="alu" x="160" y="135" width="20" height="20"/><rect class="alu" x="320" y="135" width="20" height="20"/>
+    <rect class="wood" x="130" y="129" width="240" height="6"/>
+    <rect class="box" x="322" y="101" width="36" height="28" rx="3"/><ellipse class="estop" cx="340" cy="96" rx="20" ry="7"/>
+    <circle class="tire" cx="60" cy="335" r="65"/><circle cx="60" cy="335" r="11" fill="var(--jr-paper)"/>
+    <circle class="tire" cx="440" cy="335" r="65"/><circle cx="440" cy="335" r="11" fill="var(--jr-paper)"/>
+    <text x="250" y="120" text-anchor="middle" class="lbl">D2 cargo deck</text>
+    <text x="186" y="230" class="small">P</text><text x="346" y="230" class="small">P</text>
+    <text x="186" y="150" class="small">U</text><text x="250" y="310" text-anchor="middle" class="small">R rail</text>
+    <text x="250" y="284" text-anchor="middle" class="small">D1 lower deck</text>
+    <text x="400" y="104" class="small">e-stop</text>
+    <path class="dim" d="M530 155 V295 M524 155 H536 M524 295 H536"/><text x="538" y="222" class="small">P 140</text><text x="538" y="236" class="small">${inch(140)}</text>
+    <path class="dim" d="M590 129 V295 M584 129 H596 M584 295 H596"/><text x="598" y="200" class="small">166 mm</text><text x="598" y="214" class="small">(${inch(166)})</text><text x="598" y="228" class="small">to deck top</text>
     <path class="dim" d="M0 428 H500 M0 422 V434 M500 422 V434"/><text x="250" y="446" text-anchor="middle" class="small">500 mm (${inch(500)})</text>
   </g>
 </svg>`;

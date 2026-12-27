@@ -358,3 +358,15 @@ h1 { font-weight: 800; }
 .jr-wl-info p.volt, .jr-explain p.volt { font-size: 13px; margin: 4px 0; }
 .jr-wl-info p.volt i, .jr-explain p.volt i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
 .jr-explain svg { color: var(--ifm-font-color-base); }
+
+/* Reference bar: one row of links at the top of every reference page */
+.jr-refnav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -.25rem 0 1.25rem; font-size: .85rem; }
+.jr-refnav .lbl { color: var(--jr-muted); font-weight: 600; margin-right: 2px; }
+.jr-refnav a { padding: 3px 10px; border: 1px solid var(--jr-line); border-radius: 999px; background: var(--jr-paper); color: var(--ifm-font-color-base); text-decoration: none; white-space: nowrap; }
+.jr-refnav a:hover { border-color: var(--ifm-color-primary); text-decoration: none; }
+.jr-refnav a.current { background: var(--ifm-color-primary); border-color: var(--ifm-color-primary); color: #fff; }
+/* Drawings page: tabs wrap on small screens and stay in view while you scroll */
+.jr-views .tabs { flex-wrap: wrap; position: sticky; top: var(--ifm-navbar-height); z-index: 2; background: var(--ifm-background-color); border-bottom: 1px solid var(--jr-line); }
+.jr-views .tabs__item { padding: 6px 12px; font-size: .9rem; }
+.jr-views .tabs + div { margin-top: 1rem; }
+[data-theme='dark'] .jr-refnav a.current { color: #0b1d1f; }

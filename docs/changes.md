@@ -25,3 +25,4 @@ V1 is the first JellyRover. Each later version of this book starts with this pag
 | 5 Dec 2026 | Moved from the single-page artifact to this website. |
 | 25 Dec 2026 | Added the optional [full frame](./full-frame.mdx) upgrade page. The V1 base frame doesn't change. |
 | 26 Dec 2026 | Full frame: build the base now, then choose option A (posts set in) or B (real corners, tap and bolt) later. Optional 4 corner holes in stage 2. Stage 6 explains how each motor attaches, with drawings. |
+| 27 Dec 2026 | Easier to find the reference pages: a new [All drawings](./drawings.mdx) page with every view in tabs (frame from above and from the side, full frame options, motor mount, bar cuts, wiring), a **Drawings** link and a **Reference** menu at the top, and a reference bar at the top of each reference page. Measurements are in mm and inches throughout. |

@@ -2,8 +2,11 @@
 title: Troubleshooting
 description: Symptoms, likely causes and fixes for JellyRover V1.
 ---
+import RefNav from '@site/src/components/RefNav';
 
 # Troubleshooting
+
+<RefNav />
 
 | Symptom | Likely cause and fix |
 |---|---|
