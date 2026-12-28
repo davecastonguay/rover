@@ -7,12 +7,15 @@ import RefNav from '@site/src/components/RefNav';
 
 import Drawing from '@site/src/components/Drawing';
 import {barCuts} from './_drawings/v1';
+import {fullVersionCuts} from './_drawings/fullFrame';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Cut list and how to cut
 
 <RefNav />
 
-You need 12 pieces of extrusion from 4 of the 1220 mm (48") VEVOR bars, plus two plywood panels. The other 6 bars are spare for V2 and the optional [full frame](./full-frame.mdx), which uses 2 of them.
+You need 12 pieces of extrusion from 4 of the 1220 mm (48") VEVOR bars, plus two plywood panels. The other 6 bars are spare for V2 and the optional [full frame](./full-frame.mdx), which uses 2 of them (option A) or 3 (option B). The [full version list](#full-version) below has everything for the base plus the full frame.
 
 | Piece | Qty | Length | Inches | Used for |
 |---|--:|--:|--:|---|
@@ -34,6 +37,56 @@ Every length is also given in inches, rounded to the nearest 1/16". On a square 
 
 :::
 
+
+## Full version: base frame plus full frame {/* #full-version */}
+
+The [full frame](./full-frame.mdx) is an optional upgrade that bolts on top of the base frame. This is everything you cut for the full version, all in one list. The base pieces are the same as above. The plan is still to build the base first and add the full frame later, but you can cut it all at once if you've already chosen A or B.
+
+<Tabs groupId="frame-option" queryString="frame">
+<TabItem value="a" label="Option A: posts set in" default>
+
+| Piece | Qty | Length | Inches | Used for |
+|---|--:|--:|--:|---|
+| `R` | 2 | 500 mm | 19 11/16" | Side rails (left and right) |
+| `X` | 4 | 360 mm | 14 3/16" | Cross members between the rails |
+| `P` | 4 | 140 mm | 5 1/2" | Posts in the middle of the rails |
+| `U` | 2 | 400 mm | 15 3/4" | Upper bars across the post tops |
+| `F` | 4 | 160 mm | 6 5/16" | Corner posts, 40 mm (1 9/16") in from each end |
+| `T` | 2 | 500 mm | 19 11/16" | Top rails, front to back, on the U bars and the corner posts |
+| `D1` | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" | Lower deck, 6 mm plywood |
+| `D3` | 1 | 500 × 400 mm | 19 11/16" × 15 3/4" | Top deck, 6 mm plywood, with a notch over the master switch. It replaces D2. |
+
+**18 extrusion pieces from 6 of the 10 bars.** Bars 1–4 are the base frame, and bars 5 and 6 are the full frame.
+
+<Drawing svg={fullVersionCuts('a')} caption="Full version, option A: how to cut all six bars, drawn to scale, with each length in mm and in inches." />
+
+</TabItem>
+<TabItem value="b" label="Option B: real corners">
+
+| Piece | Qty | Length | Inches | Used for |
+|---|--:|--:|--:|---|
+| `R` | 2 | 500 mm | 19 11/16" | Side rails (left and right) |
+| `X` | 4 | 360 mm | 14 3/16" | Cross members between the rails |
+| `P` | 4 | 140 mm | 5 1/2" | Posts in the middle of the rails |
+| `U` | 2 | 400 mm | 15 3/4" | Upper bars across the post tops |
+| `F` | 4 | 160 mm | 6 5/16" | Corner posts at the very ends of the rails, both ends tapped M5 |
+| `T` | 2 | 500 mm | 19 11/16" | Top rails, front to back, on the U bars and the corner posts |
+| `B` | 2 | 360 mm | 14 3/16" | Front and rear top bars, between the T rails |
+| `D1` | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" | Lower deck, 6 mm plywood |
+| `D3` | 1 | 500 × 400 mm | 19 11/16" × 15 3/4" | Top deck, 6 mm plywood, with a notch and 3 extra 10 mm (3/8") holes. It replaces D2. |
+
+**20 extrusion pieces from 7 of the 10 bars.** Bars 1–4 are the base frame, and bars 5 to 7 are the full frame.
+
+<Drawing svg={fullVersionCuts('b')} caption="Full version, option B: how to cut all seven bars, drawn to scale, with each length in mm and in inches." />
+
+</TabItem>
+</Tabs>
+
+:::note[Still cut D2]
+
+If you build the base first, as planned, cut D2 too. You drive with it until the upgrade, and you can put it back if you take the full frame off. D3's notch and holes are in [Cutting and drilling D3](./full-frame.mdx#cutting-and-drilling-d3).
+
+:::
 
 ## Cutting the extrusion
 

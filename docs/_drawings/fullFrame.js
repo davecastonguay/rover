@@ -147,3 +147,21 @@ export function fullFrameCuts(opt) {
   return barRows(rows, ['Drawn to scale, 1 px = 2 mm. Allow about 3 mm (1/8") per cut.' + (opt === 'b' ? ' B is the front or rear top bar.' : ''),
     'Bar 4’s ~790 mm (31 1/8") offcut stays untouched for V2.']);
 }
+
+/** Every bar for the full version (base frame plus option A or B), drawn to scale, 1 px = 2 mm, in mm and inches. */
+export function fullVersionCuts(opt) {
+  const base = [
+    ['Bar 1', [[500, 'R'], [500, 'R'], [140, 'P']], 74],
+    ['Bar 2', [[360, 'X'], [360, 'X'], [360, 'X']], 134],
+    ['Bar 3', [[360, 'X'], [400, 'U'], [400, 'U']], 54],
+    ['Bar 4', [[140, 'P'], [140, 'P'], [140, 'P']], 790, 'keep for V2'],
+  ];
+  const extra = opt === 'b'
+    ? [['Bar 5', [[500, 'T'], [500, 'T'], [160, 'F']], 50],
+       ['Bar 6', [[360, 'B'], [360, 'B'], [160, 'F'], [160, 'F']], 165],
+       ['Bar 7', [[160, 'F']], 1050, 'keep for later']]
+    : [['Bar 5', [[500, 'T'], [500, 'T'], [160, 'F']], 50],
+       ['Bar 6', [[160, 'F'], [160, 'F'], [160, 'F']], 730, 'keep for later']];
+  return barRows(base.concat(extra), ['Drawn to scale, 1 px = 2 mm. Each bar is 1220 mm (48"). Allow about 3 mm (1/8") per cut.',
+    'Bars 1–4: the base frame (stage 1). Bars ' + (opt === 'b' ? '5–7' : '5–6') + ': the full frame, option ' + opt.toUpperCase() + (opt === 'b' ? '. B is the front or rear top bar.' : '.')]);
+}

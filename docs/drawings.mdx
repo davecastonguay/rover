@@ -11,7 +11,7 @@ import Drawing from '@site/src/components/Drawing';
 import RefNav from '@site/src/components/RefNav';
 import WiringLayout from '@site/src/components/WiringLayout';
 import {topView, barCuts, powerWiring} from './_drawings/v1';
-import {fullFrameSide, cornerJoint} from './_drawings/fullFrame';
+import {fullFrameSide, cornerJoint, fullVersionCuts} from './_drawings/fullFrame';
 import {motorMountFront, motorMountSide} from './_drawings/motorMount';
 
 # All drawings
@@ -67,9 +67,13 @@ More: [stage 6, motors and wheels](./stages/06-motors-wheels.mdx)
 </TabItem>
 <TabItem value="cuts" label="Bar cuts">
 
-<Drawing svg={barCuts} caption="How to cut the four bars, drawn to scale, with each length in mm and in inches." />
+<Drawing svg={barCuts} caption="Base frame: how to cut the four bars, drawn to scale, with each length in mm and in inches." />
 
-More: [cut list](./cut-list.mdx), with the cutting method and the deck holes · [stage 1](./stages/01-cut.mdx)
+<Drawing svg={fullVersionCuts('a')} caption="Full version, option A: all six bars, base frame and full frame." />
+
+<Drawing svg={fullVersionCuts('b')} caption="Full version, option B: all seven bars, base frame and full frame." />
+
+More: [cut list](./cut-list.mdx), with the cutting method, the deck holes and the [full version list](./cut-list.mdx#full-version) · [stage 1](./stages/01-cut.mdx)
 
 </TabItem>
 <TabItem value="wiring" label="Wiring">
