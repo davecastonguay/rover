@@ -1,0 +1,79 @@
+---
+title: Electronics box options
+sidebar_label: Box options
+description: The standard JellyRover electronics box, and a compact box with the two motor drivers stacked. Both drawn to scale from the real part sizes.
+---
+
+import RefNav from '@site/src/components/RefNav';
+import Drawing from '@site/src/components/Drawing';
+import {boxLayout, driverStack} from './_drawings/boxOptions';
+
+# Electronics box options
+
+<RefNav />
+
+The electronics box sits on the lower deck between the posts. This page compares two sizes: the **standard** box the book uses, and a **compact** box with the two motor drivers stacked on top of each other. The drawings are to scale and use the real sizes of the parts.
+
+:::info[What stays outside the box]
+
+Only some parts go in the box. These stay outside it:
+
+- **At the rear of the lower deck:** the DeWalt battery and its adapter, the XT60 plug, the 10 A main fuse and the master switch.
+- **On the cargo deck:** the e-stop button.
+- **Under the frame:** the four motors.
+
+Six cable glands in the box walls bring the cables in: one for the battery, one for the e-stop and one per motor. Everything else is inside on a plywood tray: the two motor drivers, the ESP32, the perfboard (or the breadboard in the first build), the two bucks, the relay, the three WAGO connectors and the 2 A fuse.
+
+:::
+
+## Compare {/* #compare */}
+
+| | Standard (the book's plan) | Compact |
+|---|---|---|
+| Outside size | 250 × 180 × 100 mm (about 10 × 7 × 4 in). A 10 × 8 × 4 in box works too and gives more room. | 200 × 150 × 100 mm (about 8 × 6 × 4 in) |
+| Motor drivers | Side by side, flat on the tray | Stacked, one above the other, on 30 mm (1 3/16") standoffs |
+| Perfboard or breadboard | Flat on the tray | Standing on a plywood strip along the front wall |
+| Working inside | Easy: every screw terminal can be reached from above | Tight: to reach the bottom driver, you lift the top one off |
+| Weight | About the same as planned | About 100–150 g lighter |
+| Extra parts | None | 4 × M3 male-female standoffs, 30 mm, and a 100 × 75 mm (4 × 3") plywood offcut |
+| Space for V2 | Some, for the I²C multiplexer and the headlight switch | Very little |
+
+**Our pick: standard.** You'll open the box often during stages 7 to 9, and the compact box makes every fix slower. Pick compact only if the smaller box really matters to you, and decide **before you buy the box**: switching later means a new box and new gland holes.
+
+<Drawing svg={boxLayout('standard')} caption="Standard box from above, front at the top, to scale. Every board lies flat on the tray. Circles are the cable glands." />
+
+<Drawing svg={boxLayout('compact')} caption="Compact box at the same scale. Orange: what moves. Driver #2 sits right above driver #1, and the perfboard stands on the front wall." />
+
+## The compact box {/* #compact */}
+
+### How the stack works
+
+<Drawing svg={driverStack()} caption="The two motor drivers stacked, seen from the left side, to scale. The 30 mm standoffs screw into the bottom ones, through driver #1's mounting holes. The stack is about 65 mm tall, so the lid still closes." />
+
+The top driver has to sit **exactly** above the bottom one, because its standoffs screw into the bottom driver's mounting holes. That's why the bottom driver's screw terminals end up covered: you wire it before the top one goes on.
+
+### Parts to change
+
+| Part | Standard | Compact |
+|---|---|---|
+| IP65 ABS junction box | 250 × 180 × 100 mm | 200 × 150 × 100 mm (8 × 6 × 4 in) |
+| M3 nylon standoffs | The kit | The kit, plus 4 male-female standoffs, 30 mm. Or screw two 15 mm ones together. |
+| Plywood | Nothing extra | A 100 × 75 mm (4 × 3") offcut of the 6 mm plywood, for the perfboard |
+
+### Build it
+
+These steps replace the box parts of [stage 3](./stages/03-decks.mdx) and [stage 7](./stages/07-electronics.mdx). The wiring itself doesn't change: every wire goes to the same terminal.
+
+1. **Box position (stage 3):** centre the box on the deck, 100 mm (3 15/16") from the left rail and 175 mm (6 7/8") from the front.
+2. **Glands (stage 3):** same holes as the standard box. That's 2 × 12.5 mm (1/2") on each side wall, about 45 mm (1 3/4") from each end. The rear wall gets 1 × 15.5 mm (5/8") and 1 × 12.5 mm (1/2"). All of them are about 30 mm (1 3/16") above the bottom.
+3. **Perfboard strip:** glue the plywood offcut on its edge along the front of the tray, and add 2 wood screws up through the tray. Screw the perfboard to it on short standoffs. In the first build, stick the breadboard to it with its sticky back. There are no holes in the box itself, so it stays sealed.
+4. **Driver #1:** mount it on short standoffs at the left of the tray, then wire it completely: FL and RL motors, VB+ and VB−, and its signal cable. Leave about 10 cm (4") of slack in each wire so you can lift the stack later.
+5. **Test driver #1 before you cover it.** With everything else wired as in stage 7, run stage 7's direction test (step 5) on the two left wheels. That's the last easy moment to fix driver #1.
+6. **Stack:** take the nuts off driver #1's standoffs and screw the 4 × 30 mm standoffs on in their place. Wire driver #2, lower it onto the standoffs, and fix it with 4 M3 nuts.
+7. **Check:** the lid closes without pressing on driver #2, and no wire is pinched between the two boards.
+
+:::tip[Reaching the bottom driver later]
+
+Undo the 4 nuts on driver #2 and lift it to one side on its wires. That's why the slack in step 4 matters. Put it back the same way round.
+
+:::

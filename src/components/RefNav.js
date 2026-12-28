@@ -12,6 +12,7 @@ export const REF_PAGES = [
   ['perfboard', 'Perfboard'],
   ['cut-list', 'Cut list'],
   ['full-frame', 'Full frame options'],
+  ['box-options', 'Box options'],
   ['firmware', 'Firmware'],
   ['troubleshooting', 'Troubleshooting'],
 ];

@@ -25,7 +25,7 @@ const sidebars = {
       type: 'category',
       label: 'Reference and drawings',
       collapsed: false,
-      items: ['drawings', 'wiring-layout', 'wiring', 'breadboard', 'perfboard', 'cut-list', 'firmware', 'troubleshooting'],
+      items: ['drawings', 'wiring-layout', 'wiring', 'breadboard', 'perfboard', 'cut-list', 'box-options', 'firmware', 'troubleshooting'],
     },
     {
       type: 'category',

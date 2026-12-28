@@ -2,7 +2,7 @@
 title: All drawings
 sidebar_label: All drawings
 hide_table_of_contents: true
-description: Every JellyRover V1 drawing in one place, one tab each - the frame from above and from the side, the full frame options, the motor mount, the bar cuts and the wiring.
+description: Every JellyRover V1 drawing in one place, one tab each - the frame from above and from the side, the full frame options, the motor mount, the box options, the bar cuts and the wiring.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -13,6 +13,7 @@ import WiringLayout from '@site/src/components/WiringLayout';
 import {topView, barCuts, powerWiring} from './_drawings/v1';
 import {fullFrameSide, cornerJoint, fullVersionCuts} from './_drawings/fullFrame';
 import {motorMountFront, motorMountSide} from './_drawings/motorMount';
+import {boxLayout, driverStack} from './_drawings/boxOptions';
 
 # All drawings
 
@@ -63,6 +64,17 @@ More: [full frame page](./full-frame.mdx), with the cut list, parts and build st
 <Drawing svg={motorMountSide} caption="The left rail from outside, with the two bracket positions. The right rail is the mirror image." />
 
 More: [stage 6, motors and wheels](./stages/06-motors-wheels.mdx)
+
+</TabItem>
+<TabItem value="box" label="Box options">
+
+<Drawing svg={boxLayout('standard')} caption="Standard box, 250 × 180 × 100 mm (about 10 × 7 × 4 in), from above, to scale." />
+
+<Drawing svg={boxLayout('compact')} caption="Compact box, 200 × 150 × 100 mm (about 8 × 6 × 4 in), drivers stacked, same scale." />
+
+<Drawing svg={driverStack()} caption="Compact box: the two motor drivers stacked on 30 mm standoffs, seen from the side." />
+
+More: [box options](./box-options.mdx), with the comparison and the build steps
 
 </TabItem>
 <TabItem value="cuts" label="Bar cuts">

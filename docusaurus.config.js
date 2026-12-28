@@ -92,6 +92,7 @@ const config = {
               {type: 'doc', docId: 'perfboard', label: 'Perfboard'},
               {type: 'doc', docId: 'cut-list', label: 'Cut list'},
               {type: 'doc', docId: 'full-frame', label: 'Full frame options'},
+              {type: 'doc', docId: 'box-options', label: 'Box options'},
               {type: 'doc', docId: 'firmware', label: 'Firmware'},
               {type: 'doc', docId: 'troubleshooting', label: 'Troubleshooting'},
             ],
@@ -126,6 +127,7 @@ const config = {
               {label: 'Perfboard', to: '/book/perfboard'},
               {label: 'Cut list', to: '/book/cut-list'},
               {label: 'Full frame options', to: '/book/full-frame'},
+              {label: 'Box options', to: '/book/box-options'},
             ],
           },
           {
