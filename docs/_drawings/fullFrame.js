@@ -1,4 +1,4 @@
-// SVG drawings for the optional full frame upgrade (docs/full-frame.mdx), options A and B.
+// SVG drawings for the optional full frame upgrade (the Full frame section of docs/frame.mdx), options A and B.
 // The base frame is drawn in normal colours and the new parts in orange (.new), as in the stage drawings.
 
 import {barRows, inch} from './v1.js';

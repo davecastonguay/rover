@@ -1,21 +1,86 @@
 ---
-title: Wiring
-sidebar_label: Wiring table
-description: The power and control wiring for JellyRover V1, every connection with a tick box, and the box layout.
+title: Wiring and the box
+sidebar_label: Wiring
+hide_table_of_contents: true
+description: Every part, connector and wire on JellyRover V1 - the interactive wiring layout, the voltages, the power wiring, the wiring table with tick boxes, the box layout and the two box sizes.
 ---
-import RefNav from '@site/src/components/RefNav';
 
+import RefNav from '@site/src/components/RefNav';
+import WiringLayout from '@site/src/components/WiringLayout';
+import Circuits from '@site/src/components/Circuits';
+import {VoltageGuide, BatterySense} from '@site/src/components/Explain';
 import Drawing from '@site/src/components/Drawing';
 import WiringTable from '@site/src/components/WiringTable';
 import {powerWiring} from './_drawings/v1';
+import {boxLayout, driverStack} from './_drawings/boxOptions';
 import {VERSION} from './_data/version';
 import {wiring} from './_data/wiring';
 
-# Wiring
+# Wiring and the box
 
 <RefNav />
 
-To see where every part and wire sits in the box, and tap through each connection, open the interactive [wiring layout](./wiring-layout.mdx).
+All the wiring on one page. Scroll down, or jump to a part:
+
+- [Wiring layout](#layout): where every part sits, tap a wire to see both ends
+- [Voltages](#voltages) and [how it all connects](#how-it-all-connects), one circuit at a time
+- [Power wiring](#power) and [every connection](#every-connection), the table to tick as you wire
+- [Inside the box](#inside-the-box-layout), [how connections are made](#how-connections-are-made) and [wire gauges](#wire-gauges-fusing-and-connectors)
+- [Box options](#box-options): the standard box or a compact one
+
+## Wiring layout {/* #layout */}
+
+This drawing shows where every part sits: outside the box, through the glands, on the tray inside the box, or up on the cargo deck. Tap a part to light up every wire it touches, or tap a wire to see both of its ends. The IDs (P3, C2, S5…) match the [wiring table](#every-connection).
+
+There are two versions of the inside of the box:
+
+- **First build: no encoders.** The motors' encoder wires aren't connected yet, so you need no perfboard. A half-size **breadboard** holds the 4 pull-downs on the PWM lines and the battery divider; the [breadboard page](./breadboard.mdx) shows every hole. The firmware drives without encoders as it ships (`COUNTS_PER_WHEEL_REV = 0`, `USE_PID = false`), so this is enough for stages 7 and 8.
+- **Final: with encoders.** The perfboard replaces the breadboard. It keeps the 4 pull-downs and the divider, and adds 8 pull-ups and the encoder terminals. See the [perfboard page](./perfboard.mdx) for every part. Speed control in [stage 9](./stages/09-speed-control.mdx) needs this.
+
+Everything outside the breadboard or perfboard is the same in both versions: power, e-stop, drivers, motors and the ESP32.
+
+**New to wiring?** Don't try to read all the wires at once. Use **Follow a circuit** above the drawing: it lights up one circuit at a time, in the order the current flows, and explains each wire, why it's there and how to check it. Start with circuit 1 and press → to go to the next. The same explanations are written out [below the drawing](#how-it-all-connects).
+
+**Worried about voltages?** Tap any wire: its panel says what it carries, why it's there and whether it's safe for the ESP32. The [voltages section](#voltages) below explains the whole box, including the battery wire to GPIO32.
+
+<WiringLayout view="box" version="first" />
+
+## Voltages in the box: is the ESP32 safe? {/* #voltages */}
+
+The ESP32's pins take **3.3 V at most**. Most wires in the box carry far less than the battery's 18–20.5 V, and the ones that carry the full battery voltage never touch an ESP32 pin. The colours match the drawing.
+
+<VoltageGuide />
+
+Two wires go into the ESP32 as power, and neither is a GPIO pin: **L1** (5.1 V into its 5V pin, which has a regulator behind it) and its ground **L2**. Everything else that touches the ESP32 is a 3.3 V signal or ground.
+
+### The battery wire to GPIO32 (P13)
+
+The ESP32 measures the battery so the phone can show its voltage, warn below 16.5 V and disarm the rover below 15 V, before the pack runs flat. It's the one place where the battery and the ESP32 meet, so here it is step by step.
+
+<BatterySense />
+
+## How it all connects {/* #how-it-all-connects */}
+
+The rover has 8 circuits. Each one starts somewhere, goes through a few wires and parts, and comes back. The wire IDs match the drawing and the [wiring table](#every-connection).
+
+<Circuits />
+
+## Moving from the first build to the final build
+
+Do this before [stage 9](./stages/09-speed-control.mdx), with the battery out.
+
+1. Build the perfboard: every part, hole by hole, is on the [perfboard page](./perfboard.mdx).
+2. Move the 4 PWM pull-downs and the battery divider from the breadboard to the perfboard. Rewire S1, S3, S5, S7, L5 and P13 to their perfboard spots, and add L4 (3V3).
+3. Untape the motors' encoder wires and connect them: E-pwr to the 3V3 and GND rails, E1–E4 to the encoder terminals, then from the perfboard to their ESP32 pins.
+4. Do stage 7's encoder test (step 6) and set `COUNTS_PER_WHEEL_REV` (step 7).
+
+:::note[Drawn from the build book]
+
+The drawings follow the layout under [Inside the box](#inside-the-box-layout) and the wiring table, not exact sizes. Terminal order on your MDD10A and buck boards may differ, so match them by the printed labels. Wire colours in the drawing show what a wire carries, not its insulation colour.
+
+:::
+
+## Power wiring {/* #power */}
 
 Thick lines carry motor power. Dashed lines are low-voltage control. The fuse, master switch and e-stop work without the ESP32.
 
@@ -33,7 +98,7 @@ The MDD10A terminal names in the table (VB+, VB−, M1A, M1B, PWM1, DIR1, GND) f
 
 - Screw a 6 mm plywood tray (about 230 × 160 mm) to the bottom of the box, and mount everything on the tray. You can then lift the whole tray out to work on it.
 - **Left half:** both MDD10A boards (84.5 × 62 mm each), one behind the other, on M3 nylon standoffs, power terminals facing the WAGO buses.
-- **Right half:** the ESP32 on its screw-terminal breakout board, the perfboard next to it (a breadboard in the [first build](./wiring-layout.mdx)), and the two bucks on standoffs.
+- **Right half:** the ESP32 on its screw-terminal breakout board, the perfboard next to it (a breadboard in the [first build](#layout)), and the two bucks on standoffs.
 - **Rear wall:** the relay socket and the three WAGO buses. PG9 gland for battery power, PG7 for the e-stop cable.
 - **Side walls:** two PG7 glands each (12.5 mm holes, 30 mm above the bottom), one per motor cable, nearest its motor.
 - Leave a drip loop under each gland, with the cable dipping below the hole before it rises, so water drips off instead of running in.
@@ -52,7 +117,7 @@ The **How it connects** column above says this for every wire. There are six kin
 | **Ring or spade terminal** | The master switch | Crimp it on, then screw or push it onto the switch terminal. |
 | **Jumper or breadboard** | MDD10A signal header (female Dupont jumpers); first-build breadboard | Push on or push in. Tape them down so bumps can't pull them off. |
 
-The interactive [wiring layout](./wiring-layout.mdx) shows the same thing for each end when you tap a wire.
+The [wiring layout](#layout) at the top shows the same thing for each end when you tap a wire.
 
 ## Wire gauges, fusing and connectors
 
@@ -61,3 +126,71 @@ The interactive [wiring layout](./wiring-layout.mdx) shows the same thing for ea
 - Crimp ferrules on every stranded wire that goes into a screw terminal. Solder and heat-shrink every wire you extend.
 - XT60 at the battery adapter: female (the shrouded side) on the adapter side, because that side is live.
 - Zip-tie cables to the extrusion every 10–15 cm, with a little slack at each motor.
+
+## Box options {/* #box-options */}
+
+The electronics box sits on the lower deck between the posts. This section compares two sizes: the **standard** box the book uses, and a **compact** box with the two motor drivers stacked on top of each other. The drawings are to scale and use the real sizes of the parts.
+
+:::info[What stays outside the box]
+
+Only some parts go in the box. These stay outside it:
+
+- **At the rear of the lower deck:** the DeWalt battery and its adapter, the XT60 plug, the 10 A main fuse and the master switch.
+- **On the cargo deck:** the e-stop button.
+- **Under the frame:** the four motors.
+
+Six cable glands in the box walls bring the cables in: one for the battery, one for the e-stop and one per motor. Everything else is inside on a plywood tray: the two motor drivers, the ESP32, the perfboard (or the breadboard in the first build), the two bucks, the relay, the three WAGO connectors and the 2 A fuse.
+
+:::
+
+### Compare {/* #compare */}
+
+| | Standard (the book's plan) | Compact |
+|---|---|---|
+| Outside size | 250 × 180 × 100 mm (about 10 × 7 × 4 in). A 10 × 8 × 4 in box works too and gives more room. | 200 × 150 × 100 mm (about 8 × 6 × 4 in) |
+| Motor drivers | Side by side, flat on the tray | Stacked, one above the other, on 30 mm (1 3/16") standoffs |
+| Perfboard or breadboard | Flat on the tray | Standing on a plywood strip along the front wall |
+| Working inside | Easy: every screw terminal can be reached from above | Tight: to reach the bottom driver, you lift the top one off |
+| Weight | About the same as planned | About 100–150 g lighter |
+| Extra parts | None | 4 × M3 male-female standoffs, 30 mm, and a 100 × 75 mm (4 × 3") plywood offcut |
+| Space for V2 | Some, for the I²C multiplexer and the headlight switch | Very little |
+
+**Our pick: standard.** You'll open the box often during stages 7 to 9, and the compact box makes every fix slower. Pick compact only if the smaller box really matters to you, and decide **before you buy the box**: switching later means a new box and new gland holes.
+
+<Drawing svg={boxLayout('standard')} caption="Standard box from above, front at the top, to scale. Every board lies flat on the tray. Circles are the cable glands." />
+
+<Drawing svg={boxLayout('compact')} caption="Compact box at the same scale. Orange: what moves. Driver #2 sits right above driver #1, and the perfboard stands on the front wall." />
+
+### The compact box {/* #compact */}
+
+#### How the stack works
+
+<Drawing svg={driverStack()} caption="The two motor drivers stacked, seen from the left side, to scale. The 30 mm standoffs screw into the bottom ones, through driver #1's mounting holes. The stack is about 65 mm tall, so the lid still closes." />
+
+The top driver has to sit **exactly** above the bottom one, because its standoffs screw into the bottom driver's mounting holes. That's why the bottom driver's screw terminals end up covered: you wire it before the top one goes on.
+
+#### Parts to change
+
+| Part | Standard | Compact |
+|---|---|---|
+| IP65 ABS junction box | 250 × 180 × 100 mm | 200 × 150 × 100 mm (8 × 6 × 4 in) |
+| M3 nylon standoffs | The kit | The kit, plus 4 male-female standoffs, 30 mm. Or screw two 15 mm ones together. |
+| Plywood | Nothing extra | A 100 × 75 mm (4 × 3") offcut of the 6 mm plywood, for the perfboard |
+
+#### Build it
+
+These steps replace the box parts of [stage 3](./stages/03-decks.mdx) and [stage 7](./stages/07-electronics.mdx). The wiring itself doesn't change: every wire goes to the same terminal.
+
+1. **Box position (stage 3):** centre the box on the deck, 100 mm (3 15/16") from the left rail and 175 mm (6 7/8") from the front.
+2. **Glands (stage 3):** same holes as the standard box. That's 2 × 12.5 mm (1/2") on each side wall, about 45 mm (1 3/4") from each end. The rear wall gets 1 × 15.5 mm (5/8") and 1 × 12.5 mm (1/2"). All of them are about 30 mm (1 3/16") above the bottom.
+3. **Perfboard strip:** glue the plywood offcut on its edge along the front of the tray, and add 2 wood screws up through the tray. Screw the perfboard to it on short standoffs. In the first build, stick the breadboard to it with its sticky back. There are no holes in the box itself, so it stays sealed.
+4. **Driver #1:** mount it on short standoffs at the left of the tray, then wire it completely: FL and RL motors, VB+ and VB−, and its signal cable. Leave about 10 cm (4") of slack in each wire so you can lift the stack later.
+5. **Test driver #1 before you cover it.** With everything else wired as in stage 7, run stage 7's direction test (step 5) on the two left wheels. That's the last easy moment to fix driver #1.
+6. **Stack:** take the nuts off driver #1's standoffs and screw the 4 × 30 mm standoffs on in their place. Wire driver #2, lower it onto the standoffs, and fix it with 4 M3 nuts.
+7. **Check:** the lid closes without pressing on driver #2, and no wire is pinched between the two boards.
+
+:::tip[Reaching the bottom driver later]
+
+Undo the 4 nuts on driver #2 and lift it to one side on its wires. That's why the slack in step 4 matters. Put it back the same way round.
+
+:::

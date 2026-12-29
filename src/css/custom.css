@@ -370,3 +370,10 @@ h1 { font-weight: 800; }
 .jr-views .tabs__item { padding: 6px 12px; font-size: .9rem; }
 .jr-views .tabs + div { margin-top: 1rem; }
 [data-theme='dark'] .jr-refnav a.current { color: #0b1d1f; }
+/* Phone menu (src/theme/Navbar/MobileSidebar): the whole site, the same list on every page */
+.jr-mobilemenu-head { margin: .9rem 0 .2rem; padding: 0 var(--ifm-menu-link-padding-horizontal); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--jr-muted); }
+.jr-mobilemenu > .menu__list > .menu__list-item:first-child .jr-mobilemenu-head { margin-top: 0; }
+.jr-mobilemenu .menu__list .menu__list { padding-left: 0; margin: 0; }
+.jr-mobilemenu .menu__link { padding-top: .3rem; padding-bottom: .3rem; }
+/* Frame page: the views of one version, with small headings between them */
+.jr-views h4 { margin: 1.4rem 0 .4rem; }

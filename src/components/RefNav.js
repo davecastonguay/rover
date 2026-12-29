@@ -3,19 +3,11 @@ import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+import {SITE_MENU} from '../siteMenu';
+
 // Every reference page, in one row, so you can jump between them like tabs. Shown at the top of each reference page.
-export const REF_PAGES = [
-  ['drawings', 'All drawings'],
-  ['wiring-layout', 'Wiring layout'],
-  ['wiring', 'Wiring table'],
-  ['breadboard', 'Breadboard'],
-  ['perfboard', 'Perfboard'],
-  ['cut-list', 'Cut list'],
-  ['full-frame', 'Full frame options'],
-  ['box-options', 'Box options'],
-  ['firmware', 'Firmware'],
-  ['troubleshooting', 'Troubleshooting'],
-];
+// The list is the "Drawings and reference" section of the site menu.
+export const REF_PAGES = SITE_MENU.find((s) => s.label === 'Drawings and reference').items.map(([id, label]) => [id, label.split(':')[0]]);
 
 export default function RefNav() {
   const {pathname} = useLocation();

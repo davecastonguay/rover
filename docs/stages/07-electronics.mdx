@@ -58,7 +58,7 @@ Each chip also gets **GND → ESP32 GND** and **PWR → relay NO**. The battery 
 
 :::tip[First build: no encoders, on a breadboard]
 
-No perfboard yet? Build it simpler first. The [wiring layout](../wiring-layout.mdx) shows this version: pick **First build** there.
+No perfboard yet? Build it simpler first. The [wiring layout](../wiring.mdx#layout) shows this version: pick **First build** there.
 
 - Instead of step 1, build the breadboard as on the hole-by-hole [breadboard page](../breadboard.mdx): on a half-size breadboard, 4 × 10 kΩ, each from a PWM line (S1, S3, S5, S7) to the blue GND rail, and the battery divider (100 kΩ from SW+ to a node, 15 kΩ and 0.1 µF from the node to GND, the node to GPIO32). Connect ESP32 GND to the GND rail (L5). Skip L4: nothing needs 3V3 yet.
 - Use solid 22 AWG from the breakout's screw terminals to the breadboard, and female-to-male jumpers from the breadboard to the MDD10A headers. DIR lines (S2, S4, S6, S8) go straight from the ESP32 to the drivers.
@@ -66,7 +66,7 @@ No perfboard yet? Build it simpler first. The [wiring layout](../wiring-layout.m
 - Connect only each motor's red and white wires (M1–M4). Fold back the four encoder wires and tape the ends.
 - Skip step 6 (encoder test) and leave `COUNTS_PER_WHEEL_REV` at 0 in step 7. For this stage's check, all four wheels running forward and the battery reading are enough.
 
-Move to the final build before [stage 9](./09-speed-control.mdx): see [moving to the final build](../wiring-layout.mdx#moving-from-the-first-build-to-the-final-build).
+Move to the final build before [stage 9](./09-speed-control.mdx): see [moving to the final build](../wiring.mdx#moving-from-the-first-build-to-the-final-build).
 
 :::
 
@@ -77,7 +77,7 @@ Move to the final build before [stage 9](./09-speed-control.mdx): see [moving to
 5. Direction test, from the Serial Monitor: `m 0 0.3` through `m 3 0.3`. Each wheel should turn **forward** (the top of the tire moving toward the front). If one goes backward, flip its `invertMotor` in the firmware's wheel table and re-upload.
 6. Encoder test: `z`, then `m 0 0.3`, then `c`. That wheel's count should go up. If it goes down, flip its `invertEncoder`. Repeat for all four.
 7. Set `COUNTS_PER_WHEEL_REV` to the number from stage 5. Set `BATT_CAL`: type `b`, compare with the multimeter on SW+, and use meter ÷ reading. Re-upload.
-8. Close the box. If it hasn't arrived yet, the tray can stay on the bench until it does (see the [timeline](../timeline.md)).
+8. Close the box. If it hasn't arrived yet, the tray can stay on the bench until it does (see the [timeline](../how-to.md#timeline)).
 
 ## 📖 Read the code
 

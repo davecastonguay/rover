@@ -1,4 +1,4 @@
-// Electronics box options (docs/box-options.mdx): the standard box and the compact box with stacked drivers.
+// Electronics box options (the Box options section of docs/wiring.mdx): the standard box and the compact box with stacked drivers.
 // Everything is drawn to scale from the parts' real sizes, 2 px = 1 mm, seen from above, front at the top.
 // Parts that change place in the compact box are drawn in orange (.new).
 

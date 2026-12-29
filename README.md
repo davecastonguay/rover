@@ -16,6 +16,8 @@ Live site: https://davecastonguay.github.io/rover/
 | `sim/` | The Wokwi simulator: the full V1 circuit (`diagram.json`), the fake motor chip, and `sim/lessons/` with one lesson per electronics stage. See `sim/README.md`. |
 | `blog/` | The build journal. One folder per entry, with its photos. |
 | `src/pages/evolution.mdx` | The version timeline. |
+| `src/siteMenu.js` | The one site menu: the sidebar and the phone menu are both built from it, so add a new page here. |
+| `static/book/*.html` | Redirects from pages that were merged into longer ones, so old links still work. |
 | `src/components/` | Tick boxes, parts list, wiring table and progress page. Ticks are saved in the browser. |
 
 ## Run it on your computer

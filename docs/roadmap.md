@@ -66,7 +66,7 @@ The bearings carry the weight, and the motors only turn the wheels.
 
 ### Full frame · roll cage and big deck
 
-Build the base frame now, then choose later between two full frames that bolt on top: option A (posts set in) or option B (real corners, like the concept picture). [Read the full frame page →](./full-frame.mdx)
+Build the base frame now, then choose later between two full frames that bolt on top: option A (posts set in) or option B (real corners, like the concept picture). [Read about the full frame →](./frame.mdx#full-frame)
 
 - **Features:** protects the electronics in a bump or a roll, a 500 × 400 mm top deck for the camera and arm later, optional carry handles
 - **Hardware:** 4 corner posts, 2 top rails and a new top deck (plus 2 top bars for option B), cut from 2 or 3 of the spare extrusion bars

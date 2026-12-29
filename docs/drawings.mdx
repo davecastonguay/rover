@@ -2,7 +2,7 @@
 title: All drawings
 sidebar_label: All drawings
 hide_table_of_contents: true
-description: Every JellyRover V1 drawing in one place, one tab each - the frame from above and from the side, the full frame options, the motor mount, the box options, the bar cuts and the wiring.
+description: Every JellyRover drawing in one place, one tab each - the V1 frame and both full frame options from the top, side and front, the motor mount, the box options, the bar cuts and the wiring.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,8 +10,9 @@ import TabItem from '@theme/TabItem';
 import Drawing from '@site/src/components/Drawing';
 import RefNav from '@site/src/components/RefNav';
 import WiringLayout from '@site/src/components/WiringLayout';
-import {topView, barCuts, powerWiring} from './_drawings/v1';
-import {fullFrameSide, cornerJoint, fullVersionCuts} from './_drawings/fullFrame';
+import {FrameSet, FrameCompare} from '@site/src/components/FrameViews';
+import {barCuts, powerWiring} from './_drawings/v1';
+import {cornerJoint, fullVersionCuts} from './_drawings/fullFrame';
 import {motorMountFront, motorMountSide} from './_drawings/motorMount';
 import {boxLayout, driverStack} from './_drawings/boxOptions';
 
@@ -19,42 +20,38 @@ import {boxLayout, driverStack} from './_drawings/boxOptions';
 
 <RefNav />
 
-Every drawing of the rover in one place. Pick a tab to switch views. Each tab links to the page that explains it in detail. Measurements are in mm, with inches in brackets.
+Every drawing of the rover in one place. Pick a tab to switch views. The frame has one tab per version, each from the top, the side and the front. Each tab links to the page that explains it in detail. Measurements are in mm, with inches in brackets.
 
 <div className="jr-views">
 <Tabs queryString="view">
-<TabItem value="top" label="Frame from above" default>
+<TabItem value="frame" label="Frame V1" default>
 
-<Drawing svg={topView} caption="Top view, front at the top. Grey is extrusion, tan is the 6 mm lower deck D1, dark squares are the 140 mm posts, dashed blue shows the motors under the rails, and the long dashed outline is the cargo deck D2 above. Circles in the deck are the motor-cable holes." />
+<FrameSet v="base" />
 
-More: [overview](./index.mdx) · [cut list and deck holes](./cut-list.mdx) · [stage 2, the frame](./stages/02-frame.mdx)
-
-</TabItem>
-<TabItem value="side" label="Frame from the side">
-
-<Drawing svg={fullFrameSide('base')} caption="The V1 base frame from the left side, front on the left. The posts P carry the cargo deck D2 and the e-stop. The electronics box sits on the lower deck D1 between the posts, and the battery slides in at the back." />
-
-More: [stage 3, the decks](./stages/03-decks.mdx) · [wiring layout, side view](./wiring-layout.mdx)
+More: [frame page](./frame.mdx), with the cut list and the deck holes · [stage 2, the frame](./stages/02-frame.mdx) · [stage 3, the decks](./stages/03-decks.mdx)
 
 </TabItem>
-<TabItem value="full-frame" label="Full frame options">
+<TabItem value="frame-a" label="Full frame A">
 
-The optional full frame bolts on top of the base frame later. Option A sets the corner posts 40 mm (1 9/16") in. Option B puts them at the corners. New parts are in orange.
+<FrameSet v="a" />
 
-<Drawing svg={fullFrameSide('a')} caption="Option A from the left side: corner posts F 40 mm in, top rails T and the top deck D3." />
-
-<Drawing svg={fullFrameSide('b')} caption="Option B from the left side: corner posts F at the very ends, bolted through the rail and the top rail." />
-
-<div className="row">
-<div className="col col--6">
 <Drawing svg={cornerJoint('a')} caption="Option A corner: two brackets at each end of the post." />
-</div>
-<div className="col col--6">
-<Drawing svg={cornerJoint('b')} caption="Option B corner: an M5 bolt into a thread tapped in the post, plus one bracket." />
-</div>
-</div>
 
-More: [full frame page](./full-frame.mdx), with the cut list, parts and build steps for both options.
+More: [full frame upgrade](./frame.mdx#full-frame), with the cut list, parts and build steps
+
+</TabItem>
+<TabItem value="frame-b" label="Full frame B">
+
+<FrameSet v="b" />
+
+<Drawing svg={cornerJoint('b')} caption="Option B corner: an M5 bolt into a thread tapped in the post, plus one bracket." />
+
+More: [full frame upgrade](./frame.mdx#full-frame), with the cut list, parts and build steps
+
+</TabItem>
+<TabItem value="compare" label="Compare frames">
+
+<FrameCompare />
 
 </TabItem>
 <TabItem value="motors" label="Motor mount">
@@ -74,7 +71,7 @@ More: [stage 6, motors and wheels](./stages/06-motors-wheels.mdx)
 
 <Drawing svg={driverStack()} caption="Compact box: the two motor drivers stacked on 30 mm standoffs, seen from the side." />
 
-More: [box options](./box-options.mdx), with the comparison and the build steps
+More: [box options](./wiring.mdx#box-options), with the comparison and the build steps
 
 </TabItem>
 <TabItem value="cuts" label="Bar cuts">
@@ -85,7 +82,7 @@ More: [box options](./box-options.mdx), with the comparison and the build steps
 
 <Drawing svg={fullVersionCuts('b')} caption="Full version, option B: all seven bars, base frame and full frame." />
 
-More: [cut list](./cut-list.mdx), with the cutting method, the deck holes and the [full version list](./cut-list.mdx#full-version) · [stage 1](./stages/01-cut.mdx)
+More: [cut list](./frame.mdx#cut-list), with the cutting method, the deck holes and the [full version list](./frame.mdx#full-version) · [stage 1](./stages/01-cut.mdx)
 
 </TabItem>
 <TabItem value="wiring" label="Wiring">
@@ -94,14 +91,14 @@ Tap a part or a wire to see what it connects to. The tabs inside switch between 
 
 <WiringLayout view="rover" version="first" list={false} />
 
-More: [wiring layout](./wiring-layout.mdx), with the parts list and voltages · [wiring table](./wiring.mdx) · [breadboard](./breadboard.mdx) · [perfboard](./perfboard.mdx)
+More: [wiring layout](./wiring.mdx#layout), with the parts list and voltages · [wiring table](./wiring.mdx#every-connection) · [breadboard](./breadboard.mdx) · [perfboard](./perfboard.mdx)
 
 </TabItem>
 <TabItem value="power" label="Power wiring">
 
 <Drawing svg={powerWiring} minWidth={700} caption="Power wiring: battery, main fuse, master switch, the e-stop relay and the two motor drivers. Thick lines carry motor power. Dashed lines are low-voltage control." />
 
-More: [wiring table](./wiring.mdx) · [stage 4, power and safety](./stages/04-power-safety.mdx)
+More: [power wiring and the wiring table](./wiring.mdx#power) · [stage 4, power and safety](./stages/04-power-safety.mdx)
 
 </TabItem>
 </Tabs>

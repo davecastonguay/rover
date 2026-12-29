@@ -13,7 +13,7 @@ import {BoardParts} from '@site/src/components/Explain';
 
 <RefNav />
 
-In the [first build](./wiring-layout.mdx) (no encoders yet), a half-size breadboard replaces the perfboard. Nothing is soldered: parts and wires just push into the holes. It does two jobs:
+In the [first build](./wiring.mdx#layout) (no encoders yet), a half-size breadboard replaces the perfboard. Nothing is soldered: parts and wires just push into the holes. It does two jobs:
 
 1. **PWM pull-downs.** Each speed (PWM) wire from the ESP32 stops at the breadboard, and a jumper carries it on to the motor driver. A 10 kΩ resistor from that row to GND keeps the motors off while the ESP32 boots. 4 resistors, one per wheel.
 2. **Battery divider.** A 100 kΩ and a 15 kΩ resistor turn the 18–20 V battery into about 2.5 V for GPIO32. A 0.1 µF capacitor smooths it.
@@ -25,7 +25,7 @@ This page has two versions:
 - **[Without encoders](#without-encoders)**: the first build. Most of this page.
 - **[With encoders](#with-encoders)**: if you'd rather keep the breadboard when the encoders go in, instead of soldering the perfboard. The top half takes the 8 encoder pull-ups.
 
-The [wiring layout](./wiring-layout.mdx) has the same drawings in its **Breadboard** tab, with a **Without / With encoders** switch: tap any wire there to see both its ends.
+The [wiring layout](./wiring.mdx#layout) has the same drawings in its **Breadboard** tab, with a **Without / With encoders** switch: tap any wire there to see both its ends.
 
 ## Without encoders {/* #without-encoders */}
 
@@ -147,4 +147,4 @@ With nothing powered: each of 4b, 6b, 10b, 12b, 16b, 18b, 22b and 24b reads **10
 
 ## Moving to the perfboard
 
-When the encoders arrive, these 7 parts move to the [perfboard](./perfboard.mdx): R1–R4 become R9–R12, R5 becomes R13, R6 becomes R14. The [wiring layout](./wiring-layout.mdx) page lists the other changes.
+When the encoders arrive, these 7 parts move to the [perfboard](./perfboard.mdx): R1–R4 become R9–R12, R5 becomes R13, R6 becomes R14. The [wiring page](./wiring.mdx#moving-from-the-first-build-to-the-final-build) lists the other changes.

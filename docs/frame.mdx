@@ -1,16 +1,154 @@
 ---
-title: Full frame (optional upgrade)
-sidebar_label: Full frame
-description: Build the V1 base frame now, then choose later between two full-frame upgrades for JellyRover. Option A has posts set in, option B has real corners. Both bolt on without changing the base.
+title: "Frame: every version, cut list and full frame"
+sidebar_label: Frame
+description: The JellyRover frame in every version - the V1 base frame and the full frame options A and B - from the top, the side and the front, with the cut list, the motor mount and the full frame build steps.
 ---
+
 import RefNav from '@site/src/components/RefNav';
-
 import Drawing from '@site/src/components/Drawing';
-import {fullFrameSide, cornerJoint, topDeckD3, fullFrameCuts} from './_drawings/fullFrame';
+import FrameViews from '@site/src/components/FrameViews';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import {barCuts} from './_drawings/v1';
+import {cornerJoint, topDeckD3, fullFrameCuts, fullFrameSide, fullVersionCuts} from './_drawings/fullFrame';
+import {motorMountFront, motorMountSide} from './_drawings/motorMount';
 
-# Full frame (optional upgrade)
+# Frame: every version
 
 <RefNav />
+
+Everything about the frame on one page. Scroll down, or jump to a part:
+
+- [Every version from the top, the side and the front](#views): the V1 base frame you build now, and the two full frame options you can add later
+- [Cut list](#cut-list): every piece, in mm and inches, for the base frame and for the [full version](#full-version)
+- [Motor mount](#motor-mount): how each motor hangs under the rail
+- [Full frame upgrade](#full-frame): option A or B, parts and build steps
+
+## Every version, from the top, the side and the front {/* #views */}
+
+The frame grows in two steps. **Now:** the V1 base frame, built in [stages 1 to 3](./stages/01-cut.mdx). **Later, optional:** a full frame bolted on top, as option A or option B. Pick a tab to see one version from all three sides, or **Compare all three** to see them one after another. All the drawings are to the same scale, in mm with inches in brackets.
+
+<FrameViews />
+
+| | V1 base frame | Full frame A | Full frame B |
+|---|---|---|---|
+| When | Now, stages 1 to 3 | Optional, after stage 10 | Optional, after stage 10 |
+| Top deck | D2, 400 × 240 mm (15 3/4" × 9 7/16"), 166 mm (6 9/16") above the rails | D3, 500 × 400 mm (19 11/16" × 15 3/4"), 186 mm (7 5/16") above the rails | Same as A |
+| Corner posts | None | 4 × F, 40 mm (1 9/16") in from the ends | 4 × F, at the very corners |
+| Bars used | 4 of 10 | 6 of 10 | 7 of 10 |
+| Weight | About 6 kg in all | About 1.7 kg more | About 2.1 kg more |
+
+## Cut list {/* #cut-list */}
+
+### The base frame {/* #base-cut-list */}
+
+You need 12 pieces of extrusion from 4 of the 1220 mm (48") VEVOR bars, plus two plywood panels. The other 6 bars are spare for V2 and the optional [full frame](#full-frame), which uses 2 of them (option A) or 3 (option B). The [full version list](#full-version) below has everything for the base plus the full frame.
+
+| Piece | Qty | Length | Inches | Used for |
+|---|--:|--:|--:|---|
+| `R` | 2 | 500 mm | 19 11/16" | Side rails (left and right) |
+| `X` | 4 | 360 mm | 14 3/16" | Cross members between the rails (400 − 2 × 20) |
+| `P` | 4 | 140 mm | 5 1/2" | Posts for the cargo deck |
+| `U` | 2 | 400 mm | 15 3/4" | Upper bars across the post tops |
+| `D1` | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" | Lower deck, 6 mm plywood or HDPE (2 mm smaller than the 360 mm gap so it drops in) |
+| `D2` | 1 | 400 × 240 mm | 15 3/4" × 9 7/16" | Cargo deck, 6 mm plywood |
+
+<Drawing svg={barCuts} caption="How to cut the four bars, drawn to scale, with each length in mm and in inches." />
+
+:::tip[Measuring in inches]
+
+Every length is also given in inches, rounded to the nearest 1/16". On a square or tape marked in eighths, a 1/16" is halfway between two 1/8" marks. Two tips:
+
+- Measure every piece from its factory end, with the same square or tape, so all the pieces get the same small error.
+- Pieces in a set matter more than the exact number. Put the set side by side and file them until they match. The inch values are within 1 mm of the metric ones, which is plenty.
+
+:::
+
+
+### Full version: base frame plus full frame {/* #full-version */}
+
+The [full frame](#full-frame) is an optional upgrade that bolts on top of the base frame. This is everything you cut for the full version, all in one list. The base pieces are the same as above. The plan is still to build the base first and add the full frame later, but you can cut it all at once if you've already chosen A or B.
+
+<Tabs groupId="frame-option" queryString="frame">
+<TabItem value="a" label="Option A: posts set in" default>
+
+| Piece | Qty | Length | Inches | Used for |
+|---|--:|--:|--:|---|
+| `R` | 2 | 500 mm | 19 11/16" | Side rails (left and right) |
+| `X` | 4 | 360 mm | 14 3/16" | Cross members between the rails |
+| `P` | 4 | 140 mm | 5 1/2" | Posts in the middle of the rails |
+| `U` | 2 | 400 mm | 15 3/4" | Upper bars across the post tops |
+| `F` | 4 | 160 mm | 6 5/16" | Corner posts, 40 mm (1 9/16") in from each end |
+| `T` | 2 | 500 mm | 19 11/16" | Top rails, front to back, on the U bars and the corner posts |
+| `D1` | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" | Lower deck, 6 mm plywood |
+| `D3` | 1 | 500 × 400 mm | 19 11/16" × 15 3/4" | Top deck, 6 mm plywood, with a notch over the master switch. It replaces D2. |
+
+**18 extrusion pieces from 6 of the 10 bars.** Bars 1–4 are the base frame, and bars 5 and 6 are the full frame.
+
+<Drawing svg={fullVersionCuts('a')} caption="Full version, option A: how to cut all six bars, drawn to scale, with each length in mm and in inches." />
+
+</TabItem>
+<TabItem value="b" label="Option B: real corners">
+
+| Piece | Qty | Length | Inches | Used for |
+|---|--:|--:|--:|---|
+| `R` | 2 | 500 mm | 19 11/16" | Side rails (left and right) |
+| `X` | 4 | 360 mm | 14 3/16" | Cross members between the rails |
+| `P` | 4 | 140 mm | 5 1/2" | Posts in the middle of the rails |
+| `U` | 2 | 400 mm | 15 3/4" | Upper bars across the post tops |
+| `F` | 4 | 160 mm | 6 5/16" | Corner posts at the very ends of the rails, both ends tapped M5 |
+| `T` | 2 | 500 mm | 19 11/16" | Top rails, front to back, on the U bars and the corner posts |
+| `B` | 2 | 360 mm | 14 3/16" | Front and rear top bars, between the T rails |
+| `D1` | 1 | 500 × 358 mm | 19 11/16" × 14 1/8" | Lower deck, 6 mm plywood |
+| `D3` | 1 | 500 × 400 mm | 19 11/16" × 15 3/4" | Top deck, 6 mm plywood, with a notch and 3 extra 10 mm (3/8") holes. It replaces D2. |
+
+**20 extrusion pieces from 7 of the 10 bars.** Bars 1–4 are the base frame, and bars 5 to 7 are the full frame.
+
+<Drawing svg={fullVersionCuts('b')} caption="Full version, option B: how to cut all seven bars, drawn to scale, with each length in mm and in inches." />
+
+</TabItem>
+</Tabs>
+
+:::note[Still cut D2]
+
+If you build the base first, as planned, cut D2 too. You drive with it until the upgrade, and you can put it back if you take the full frame off. D3's notch and holes are in [Cutting and drilling D3](#cutting-and-drilling-d3).
+
+:::
+
+### Cutting the extrusion
+
+1. Clamp the bar to the bench or in a vise between two scraps of wood so the slots don't crush.
+2. Measure from the factory end and mark the length with a fine marker. With the combination square, carry the line around all four faces.
+3. Cut on the waste side of the line, about 1 mm (1/32") long. Let the hacksaw do the work, with long, steady strokes. A drop of WD-40 or candle wax on the blade helps.
+4. File the end down to the line. Check it with the square across two faces. A square end is what makes the frame flat.
+5. Deburr the cut edges and the slot openings so T-nuts slide in. Blow or brush the chips out of the slots.
+6. Pieces that work together must match each other more than they must hit the exact number. Stand the two R rails end to end against a flat block and compare. Do the same for the four X pieces, the four P posts and the two U bars. File the long ones until each set matches within 0.5 mm (less than 1/32": you can't feel a step when you run a finger across the ends).
+7. Label every piece on masking tape: R-left, R-right, X-front, X-mid1, X-mid2, X-rear, and so on.
+
+:::danger[Safety]
+
+Wear safety glasses. Aluminum chips are sharp, and they get into the slots and everywhere else.
+
+:::
+
+### Cutting and drilling the decks
+
+1. Cut D1 to 500 × 358 mm (19 11/16" × 14 1/8") and D2 to 400 × 240 mm (15 3/4" × 9 7/16"). Sand the edges.
+2. **D1 mounting holes, 5.5 mm or 7/32" (8).** Measure from the front edge and the left edge. They're at 30, 170, 330 and 470 mm (1 3/16", 6 11/16", 13" and 18 1/2") from the front, each at 40 and 318 mm (1 9/16" and 12 1/2") from the left. Those are the centrelines of the four cross members.
+3. **D1 motor-cable holes, 16 mm or 5/8" (4)**, drilled with the step bit: (50, 95), (308, 95), (50, 405) and (308, 405) mm, written as (from left, from front). In inches: (1 15/16", 3 3/4"), (12 1/8", 3 3/4"), (1 15/16", 15 15/16") and (12 1/8", 15 15/16"). Sand them smooth so they don't cut the cables.
+4. **D2 holes, 5.5 mm or 7/32" (4):** 40 mm and 200 mm (1 9/16" and 7 7/8") from the front edge, each 60 mm and 340 mm (2 3/8" and 13 3/8") from the left edge. These line up with the two U bars.
+5. Optional: paint or varnish both decks so they don't swell in wet grass.
+6. Don't drill the holes for the box, adapter or switch yet. You'll mark those from the real parts in [stage 3](./stages/03-decks.mdx).
+
+## Motor mount {/* #motor-mount */}
+
+Each motor hangs under a side rail in a stock bracket, with the wheel just outside the frame. [Stage 6](./stages/06-motors-wheels.mdx) has the steps.
+
+<Drawing svg={motorMountFront} caption="Front view of the front-left corner. The bracket hangs under the rail, with the motor inside and the wheel outside." />
+
+<Drawing svg={motorMountSide} caption="The left rail from outside, with the two bracket positions. The right rail is the mirror image." />
+
+## Full frame upgrade (optional) {/* #full-frame */}
 
 The JellyRover concept picture shows a tall box frame, with posts at every corner, a closed top and a full-size deck. Here is the plan:
 
@@ -19,7 +157,7 @@ The JellyRover concept picture shows a tall box frame, with posts at every corne
 
 Both options bolt on top of the base frame. Nothing gets moved or re-cut, and you can take the full frame off again and put D2 back.
 
-## The plan, step by step
+### The plan, step by step
 
 1. **Stages 1 to 10: build the base frame as planned.** Keep the 6 spare bars uncut.
 2. **Optional, 10 minutes in stage 2: keep option B easy.** Before you assemble the frame, drill a 5.5 mm (7/32") hole straight down through each R rail, centred on the top face, 10 mm (3/8") from each end. That's 4 holes, and [stage 2](./stages/02-frame.mdx) explains how. Nothing in V1 uses them or covers them, so they cost nothing if you pick A or never upgrade. If you skip them, you can still drill them later with the frame built. It's just harder to keep the drill straight.
@@ -29,7 +167,7 @@ Both options bolt on top of the base frame. Nothing gets moved or re-cut, and yo
 
 If you change your mind, unbolt the full frame and put D2 back. It takes about 15 minutes.
 
-## Option A or option B
+### Option A or option B
 
 At the very end of a rail, the usual bracket joint doesn't work:
 
@@ -65,11 +203,11 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 
 :::
 
-## Option A · posts set in
+### Option A · posts set in
 
 <Drawing svg={fullFrameSide('a')} caption="Option A, left side, front on the left. Base frame in normal colours, new parts in orange: 4 corner posts F, 2 top rails T, the D3 top deck and 24 brackets." />
 
-### Cut list
+#### Pieces to cut
 
 | Piece | Qty | Length | Used for |
 |---|--:|--:|---|
@@ -79,7 +217,7 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 
 <Drawing svg={fullFrameCuts('a')} caption="Option A: how to cut two of the spare bars." />
 
-### Parts
+#### Parts
 
 | Part | Qty | About | Notes |
 |---|--:|--:|---|
@@ -91,7 +229,7 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 | Handles for 2020 extrusion, M5 | 2 | $15 | Optional. Search for "2020 extrusion handle". |
 | **Total** | | **$40–60** | |
 
-### Build it
+#### Build it
 
 1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2 in case you ever take the full frame off.
 2. **T-nuts in the rails:** drop 2 T-nuts into each rail's top slot near 50 mm and near 450 mm from the front, one on each side of the mark. That's 8 in all.
@@ -104,11 +242,11 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 9. Screw the e-stop box to D3 on the centre line, 340 mm (13 3/8") from the front, the same spot it had on D2. Its cable now needs about 20 mm more slack. If it's tight, give it some from inside the box.
 10. Optional: fix a handle to the outer face of each T rail, centred 250 mm (9 13/16") from the front.
 
-## Option B · real corners
+### Option B · real corners
 
 <Drawing svg={fullFrameSide('b')} caption="Option B, left side, front on the left. The corner posts F stand at the very ends, bolted through the rail and the top rail (dashed), with one bracket behind each. The front and rear top bars sit behind the T rail in this view. Black end caps close the open ends." />
 
-### Cut list
+#### Pieces to cut
 
 | Piece | Qty | Length | Used for |
 |---|--:|--:|---|
@@ -119,7 +257,7 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 
 <Drawing svg={fullFrameCuts('b')} caption="Option B: how to cut three of the spare bars." />
 
-### Parts
+#### Parts
 
 | Part | Qty | About | Notes |
 |---|--:|--:|---|
@@ -134,14 +272,14 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 | Handles for 2020 extrusion, M5 | 2 | $15 | Optional |
 | **Total** | | **$60–80** | |
 
-### Tapping the posts
+#### Tapping the posts
 
 1. Clamp the F post upright in the vise, between two scraps of wood.
 2. Put a drop of oil on the tap and start it square in the centre hole. Check it from two sides with the square.
 3. Turn half a turn in, then a quarter turn back to break the chip. Repeat until the thread is at least **20 mm (13/16") deep**. If it gets stiff, back it out, clear the chips and add oil. Don't force it: a broken tap is very hard to remove.
 4. Tap both ends of all four posts. Blow out the chips and test each thread with an M5 bolt.
 
-### Build it
+#### Build it
 
 1. Take D2 off, and unscrew the e-stop box from it. Leave the e-stop cable connected. Keep D2.
 2. **Rail holes:** if you didn't drill them in stage 2, drill a 5.5 mm hole straight down through each R rail, centred, 10 mm (3/8") from each end. Use a square block of wood against the rail as a guide to keep the drill vertical.
@@ -156,7 +294,7 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 11. Screw the e-stop box to D3 on the centre line, 340 mm (13 3/8") from the front, and check its cable has slack.
 12. Optional: fix a handle to the outer face of each T rail, centred 250 mm (9 13/16") from the front.
 
-## Cutting and drilling D3
+### Cutting and drilling D3
 
 <Drawing svg={topDeckD3('b')} caption={'D3 seen from above, front at the top. The holes are measured from the front edge, in mm with inches in brackets. Option B adds the 3 orange-ringed 10 mm (3/8") holes. The fourth corner bolt is under the notch.'} />
 
@@ -166,7 +304,7 @@ Push a 4.2 mm drill bit into the centre hole of a spare offcut. It should just f
 4. **Option B only, 10 mm or 3/8" (3):** 10 mm in from the side and end edges at the front left, front right and rear right corners, so the deck sits flat over the bolt heads.
 5. Paint or varnish it like the other decks.
 
-## ✅ Check
+### ✅ Check
 
 - The frame doesn't rock on a flat floor, and it doesn't twist when you lift one top corner.
 - The battery still slides in and out from the rear, and you can reach the master switch through the notch.
