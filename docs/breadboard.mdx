@@ -61,6 +61,10 @@ Breadboards differ: on some, the bottom rail next to row j is red (+) instead of
 | R6 | 15 kΩ (brown-green-orange) | 26j and the GND rail | Divider, bottom half (to GND) |
 | C | 0.1 µF ceramic (marked 104) | 26i and the GND rail at column 28 | Smooths the battery reading. No + or −. |
 
+:::tip[No 15 kΩ? Use a 10 kΩ and a 5.1 kΩ in series]
+Together they make 15.1 kΩ, which works just like 15 kΩ. Push the **10 kΩ from 26j to 24j** (column 24's bottom half is free), then the **5.1 kΩ (green-brown-red) from 24i to the GND rail below column 24**. The order of the two doesn't matter, but they must be one after the other, not side by side: side by side they make only 3.4 kΩ. The firmware already expects 15.1 kΩ (`DIV_BOTTOM_K` in the sketch); with a real 15 kΩ, set it to `15.0f`. The checks below stay the same: 26f to the GND rail reads about 15 kΩ.
+:::
+
 ### Wires and where they go
 
 | Hole | Wire | Other end | Kind of wire |

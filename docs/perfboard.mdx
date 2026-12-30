@@ -67,6 +67,10 @@ Seen from the back, left and right swap: column 0 is on your right. Turn the boa
 
 That's 14 resistors (12 × 10k, 1 × 100k, 1 × 15k), 1 capacitor, 8 terminal blocks and 4 jumpers. Resistors lie flat, 4 holes long (10 mm).
 
+:::tip[No 15 kΩ? Use a 10 kΩ and a 5.1 kΩ in series]
+Together they make 15.1 kΩ, which works just like 15 kΩ. Twist one leg of the 10 kΩ to one leg of the 5.1 kΩ (green-brown-red), solder the joint and slide heat shrink over it. Fit this pair as R14, in the same holes (col 22, rows 13 → 17), arched a little above the board so it fits. One after the other, not side by side: side by side they make only 3.4 kΩ. The firmware already expects 15.1 kΩ (`DIV_BOTTOM_K` in the sketch); with a real 15 kΩ, set it to `15.0f`. The checks below stay the same: the GPIO32 hole to the GND rail reads about 15 kΩ.
+:::
+
 ### Traces on the back
 
 All bare wire: solid 22 AWG with the insulation stripped, or the legs you cut off the resistors. Solder it at least every second hole.

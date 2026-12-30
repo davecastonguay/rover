@@ -85,7 +85,7 @@ In the real firmware, read **State**, **Battery**, and the first part of **Contr
 
 Each encoder counts up as its wheel turns forward. `controlStep()` takes the change in count since the last step and turns it into RPM: counts ÷ counts per wheel turn × (60 ÷ time step). That's why `COUNTS_PER_WHEEL_REV` stays 0 until you've measured it: with 0, the code can't do the sum, so it reports 0 RPM.
 
-`readBattery()` reads the voltage on GPIO32, which is the battery seen through the 100 kΩ / 15 kΩ divider, and multiplies it back up by 115 ÷ 15. The line `battV = battV * 0.9f + v * 0.1f` is a **smoother**: each new reading only counts for 10%, so one noisy reading can't trigger a false low-battery cut.
+`readBattery()` reads the voltage on GPIO32, which is the battery seen through the 100 kΩ / 15 kΩ divider, and multiplies it back up by 115 ÷ 15 (`DIVIDER`; the sketch uses 15.1 kΩ because our rover has a 10 kΩ and a 5.1 kΩ in series in place of the 15 kΩ, see the [breadboard page](../breadboard.mdx)). The line `battV = battV * 0.9f + v * 0.1f` is a **smoother**: each new reading only counts for 10%, so one noisy reading can't trigger a false low-battery cut.
 
 **Try it:**
 

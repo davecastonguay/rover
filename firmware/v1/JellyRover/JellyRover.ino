@@ -67,7 +67,10 @@ const float RAMP_PER_S = 2.5;               // max change of wheel command per s
 // ---------------- Pins (match the wiring table in the build book) ----------
 const int PIN_BATT = 32;                    // 100k / 15k divider from switched battery
 const int PIN_LED  = 2;                     // on-board blue LED
-const float DIVIDER = (100.0f + 15.0f) / 15.0f;
+// Bottom resistor of the battery divider, in kOhm. Our rover uses a 10k and a
+// 5.1k in series (15.1k) in place of the 15k. With a single 15k, put 15.0f.
+const float DIV_BOTTOM_K = 15.1f;
+const float DIVIDER = (100.0f + DIV_BOTTOM_K) / DIV_BOTTOM_K;
 
 struct Wheel {
   const char* name;
