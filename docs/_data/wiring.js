@@ -5,7 +5,7 @@ export const wiring = [
   {id: 'P1', from: 'Adapter +', to: '10 A fuse holder', wire: '14 AWG', notes: 'Fuse within 10 cm of the adapter', how: "XT60: adapter lead soldered into the female half (adapter side); male half soldered to the fuse-holder lead. Heat-shrink both."},
   {id: 'P2', from: 'Fuse holder', to: 'Master switch, terminal 1', wire: '14 AWG red', notes: '~15 cm', how: "Solder + heat-shrink to the fuse-holder lead; crimped ring or spade terminal on the switch."},
   {id: 'P3', from: 'Master switch, terminal 2', to: 'SW+ bus (in box)', wire: '14 AWG red', notes: 'Enters the box through the PG9 gland. Label "SW+".', how: "Ring or spade terminal on the switch; WAGO lever at the bus."},
-  {id: 'P4', from: 'Adapter −', to: 'GND bus (in box)', wire: '14 AWG black', notes: 'Same gland as P3. XT60 at the adapter makes it unpluggable.', how: "XT60 at the adapter (soldered, heat-shrink); WAGO lever at the bus."},
+  {id: 'P4', from: 'Adapter −', to: 'GND bus (in box)', wire: '14 AWG black', notes: 'Same gland as P3: one adhesive heat-shrink sleeve over both, so the gland seals. XT60 at the adapter makes it unpluggable.', how: "XT60 at the adapter (soldered, heat-shrink); WAGO lever at the bus."},
   {id: 'P5', from: 'SW+ bus', to: 'Relay pin 30', wire: '14 AWG', notes: 'Relay socket lead', how: "The relay socket's own lead, straight into the WAGO."},
   {id: 'P6', from: 'Relay pin 87', to: 'MOT+ bus', wire: '14 AWG', notes: 'Label "MOT+"', how: "The relay socket's own lead, straight into the WAGO."},
   {id: 'P7, P8', from: 'MOT+ bus', to: 'MDD10A #1 VB+, #2 VB+', wire: '14 AWG red', notes: 'Screw terminals: strip 8 mm and crimp a ferrule', how: "WAGO lever at the bus; screw terminal with a crimped ferrule at the MDD10A."},

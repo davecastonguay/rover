@@ -280,7 +280,17 @@ A quick reference to every part on the [shopping list](./shopping.mdx): what it 
 
 **On JellyRover:** every cable enters the box through one: the main power through the PG9, and the e-stop and motor cables through the PG7s. They keep the box sealed.
 
+**Watch out:** a gland seals around one round cable, not a bundle of loose wires. Wrap the motor wires and the battery wires in adhesive heat-shrink where they pass through: see [waterproofing](./wiring.mdx#waterproofing).
+
 **Used in:** stages 3, 4.
+
+### Waterproofing supplies {/* #wp */}
+
+**What it is:** glue-lined (dual-wall) heat-shrink, whose glue melts and seals as it shrinks; conformal coating, a clear spray that protects a circuit board from moisture; clear silicone; and dielectric grease, which keeps water out of plugs.
+
+**On JellyRover:** the heat-shrink turns each bundle of loose wires into one round cable the gland can seal. The coating, a large heat-shrink cap and silicone protect the motor encoders. See [waterproofing](./wiring.mdx#waterproofing).
+
+**Used in:** stages 3, 4, 6.
 
 ## Optional: V1.5 bearing upgrade
 
